@@ -1,0 +1,184 @@
+.top-universities {
+  background-color: #1e1e1e;
+  padding: 2rem;
+  color: white;
+}
+
+.row-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.scroll-btn {
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  font-size: 2rem;
+  padding: 0.5rem;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.university-cards {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  gap: 1rem;
+  padding: 1rem;
+
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE and Edge */
+}
+
+.university-cards::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, and Opera */
+}
+.university-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 18px rgba(255, 255, 255, 0.2);
+}
+
+.university-name {
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 0.5rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  display: inline-block;
+}
+
+.university-name:hover {
+  color: #f97316; /* orange-500 */
+  text-decoration: underline;
+}
+
+
+.card {
+  flex: 0 0 calc(25% - 1rem); /* 4 cards in 100% width with 1rem gap */
+  min-width: 280px;           /* consistent min size */
+  max-width: 280px;
+  background-color: #1e1e1e;
+  color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-header,
+.card-body,
+.card-footer {
+  padding: 1rem;
+}
+
+.card-header {
+  height: 160px;
+  position: relative;
+}
+
+.card-header .overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+
+.card-header {
+  position: relative;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+}
+
+.card-header .overlay {
+  position: absolute;
+  top: 0; left: 0;
+  right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.badge {
+  background-color: orange;
+  color: black;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 5px;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  font-size: 0.75rem;
+}
+
+.uni-name {
+  position: relative;
+  z-index: 2;
+  font-weight: bold;
+  font-size: 1rem;
+  margin: 0;
+  color: #fff;
+}
+
+.location {
+  position: relative;
+  z-index: 2;
+  font-size: 0.85rem;
+  color: #ddd;
+}
+
+.card-body {
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+.highlight {
+  color: #4ade80; /* green */
+  font-weight: bold;
+}
+
+.reviews {
+  color: #ccc;
+  font-size: 0.85rem;
+}
+.card-footer {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #444;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.card-footer p {
+  margin: 0;
+  cursor: pointer;
+  color: #040200; /* Dark custom color */
+  transition: color 0.1s ease;
+  font-weight: bold; /* Makes the text bold */
+}
+
+
+.card-footer p:hover {
+  color: #f92104; /* Darker orange on hover */
+  text-decoration: underline;
+}
+
+
+.card-footer a {
+  margin: 0;
+  cursor: pointer;
+  color: #f60905;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.card-footer a:hover {
+  color: #ea580c;
+  text-decoration: underline;
+}
+

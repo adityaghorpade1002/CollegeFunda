@@ -1,0 +1,65 @@
+.college-header-container {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  padding: 2rem;
+}
+
+.college-header {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 3rem;
+  text-align: center;
+}
+
+.college-icon-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.college-location {
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+  color: #d1d5db;
+}
+
+.college-description {
+  margin: 1rem 0;
+  font-size: 1rem;
+  color: #cbd5e1;
+}
+
+.rating-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.stars i {
+  color: #fbbf24;
+  margin-right: 2px;
+}
+
+.full-star {
+  color: #facc15;
+}
+
+.half-star {
+  color: #facc15;
+}
+
+.empty-star {
+  color: #e5e7eb;
+}
+
+.rating-number,
+.total-ratings {
+  font-size: 1rem;
+  color: #f1f5f9;
+}

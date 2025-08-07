@@ -1,0 +1,300 @@
+.rankings-v2-container {
+ background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+ min-height: 50vh;
+ padding: 0;
+ }
+ /* Header Section */
+ .rankings-header-v2 {
+ text-align: center;
+ padding: 4rem 2rem;
+ background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+ color: white;
+ position: relative;
+ overflow: hidden;
+ }
+.rankings-header-v2::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('E:/react1/my-react-app/public/images/collegebg.jpeg'); /* Fixed path style */
+  background-size: cover;    /* Ensures only one image fills */
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.header-content-v2 {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-top: 6rem; /* adjust based on navbar height */
+}
+
+.main-title-v2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff; /* make sure it's visible */
+  margin-bottom: 1rem;
+}
+
+.subtitle-v2 {
+  font-size: 1.2rem;
+  color: #e2e8f0; /* lighter shade of white */
+}
+
+ .header-content-v2 {
+ position: relative;
+ z-index: 1;
+ max-width: 800px;
+ margin: 0 auto;
+ }
+ .header-badge {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.5rem;
+ background: rgba(59, 130, 246, 0.2);
+ border: 1px solid rgba(59, 130, 246, 0.3);
+ padding: 0.5rem 1rem;
+ border-radius: 2rem;
+ font-size: 0.9rem;
+ margin-bottom: 2rem;
+ backdrop-filter: blur(10px);
+ }
+ .header-badge i {
+ color: #fbbf24;
+ }
+
+ /* ---------- Search Bar Container ---------- */
+.elastic-search {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto 0;
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 30px;
+  padding: 5px 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.elastic-search:focus-within {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Input ---------- */
+.elastic-search .search-input {
+  flex: 1;
+  padding: 10px 15px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  border-radius: 30px;
+}
+
+/* ---------- Search Button ---------- */
+.elastic-search .search-btn {
+  background: #007bff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: white;
+  font-size: 18px;
+  transition: background 0.3s ease;
+}
+
+.elastic-search .search-btn:hover {
+  background: #0056b3;
+}
+
+/* ---------- Suggestions List ---------- */
+.suggestions-list {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border-radius: 8px;
+  margin-top: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-height: 250px;
+  overflow-y: auto;
+  z-index: 10;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+
+
+/* ---------- Scrollbar Styling ---------- */
+
+
+/* ---------- Animation ---------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* --- Drawer Overlay --- */
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+}
+
+/* --- Drawer Panel --- */
+.search-drawer {
+  position: fixed;
+  top: 0;
+  left: -350px; /* hidden */
+  height: 100vh;
+  width: 300px;
+  background: #fff;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+  transition: left 0.3s ease-in-out;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.search-drawer.open {
+  left: 0;
+}
+
+/* Drawer Header */
+.drawer-header {
+  padding: 15px 20px;
+  background: #007bff;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-header h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.close-btn {
+  font-size: 22px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.elastic-search {
+  position: relative;
+  display: flex;
+  margin-top: 20px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px 0 0 5px;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-btn {
+  background: #007bff;
+  border: none;
+  padding: 12px;
+  color: #fff;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+}
+
+.search-btn i {
+  font-size: 16px;
+}
+
+/* Drawer styles */
+.search-drawer {
+  position: fixed;
+  top: 0;
+  left: -300px;
+  width: 300px;
+  height: 100%;
+  background: #fff;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+  transition: left 0.3s ease;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.search-drawer.open {
+  left: 0;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+.drawer-content {
+  padding: 10px 0;
+}
+
+.trending-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #f90;
+  margin-bottom: 10px;
+}
+
+.trending-list {
+  list-style: disc;
+  padding-left: 20px;
+}
+
+.trending-list li {
+  margin-bottom: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.trending-list li:hover {
+  color: #007bff;
+}
+.result-list {
+  list-style: none;
+  padding: 0;
+}
+
+.result-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.result-list li:hover {
+  color: #007bff;
+}

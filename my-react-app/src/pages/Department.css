@@ -1,0 +1,41 @@
+.department-container {
+  padding: 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 1400px;   /* increased max-width */
+  width: 95%;          /* slightly wider overall */
+  margin: auto;
+}
+
+.admission-table-container {
+  width: 100%;
+  margin-top: 20px;
+  overflow-x: hidden; /* avoid scroll */
+}
+.admission-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse; /* ensures borders don't double */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #ddd; /* outer border */
+}
+
+.admission-table th,
+.admission-table td {
+  padding: 18px 28px;
+  text-align: center;
+  font-size: 17px;
+  white-space: nowrap;
+  border: 1px solid #ddd; /* column & row lines */
+}
+
+.admission-table th {
+  background: #3498db;
+  color: #fff;
+  font-weight: bold;
+}
+
+.admission-table tr:nth-child(even) {
+  background: #f8f9fa;
+}

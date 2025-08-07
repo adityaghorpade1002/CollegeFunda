@@ -1,0 +1,183 @@
+.feature-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: #f4f6f9; /* Light modern background */
+}
+
+.feature-card {
+  flex: 1 1 calc(33.33% - 1rem);
+  background-color: #444; /* Grey background */
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); /* Darker shadow for grey bg */
+  min-width: 300px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 5px solid #00bcd4; /* Cyan accent */
+  transition: transform 0.3s ease;
+  color: #ffffff;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 188, 212, 0.35); /* stronger glow on hover */
+}
+
+.feature-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.feature-card h3 {
+  color: #FFA500; /* Orange heading */
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.feature-header img {
+  width: 70px;
+  height: 70px;
+}
+
+.feature-card p {
+  margin: 1rem 0 0.8rem;
+  font-size: 0.95rem;
+  color: #dddddd; /* Light text on grey */
+}
+
+.feature-card:hover h3,
+.feature-card:hover p,
+.feature-card:hover a,
+.feature-card:hover .subtext {
+  color: #ff9800 !important;
+}
+
+
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.feature-card:hover .tags span {
+  background-color: #ff9800 !important;
+  color: #ffffff !important;
+  border-color: #ff9800 !important;
+}
+
+.tags span {
+  background: #fef4e7;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: #0a1f44;
+  border: 1px solid #ffb300;
+}
+
+.compare-list div {
+  background: #fafafa;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: #333;
+  border-left: 4px solid #ff9800;
+}
+
+.compare-list b {
+  margin: 0 8px;
+  color: #ff9800;
+}
+
+.subtext {
+  font-size: 0.8rem;
+  color: #ffcc80;
+  margin-top: 4px;
+}
+
+.feature-card a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: #ff9800;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.feature-card a:hover {
+  color: #e65100;
+  text-decoration: underline;
+}
+
+/* Section for explore programs */
+.explore-programs-section {
+  padding: 2rem;
+  background: #f8f7f7;
+  color: #fff;
+  text-align: center;
+}
+
+/* Heading styling */
+.explore-heading {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #070400;
+  margin-bottom: 1rem;
+}
+
+/* Scrollable program tags */
+.program-tags-scroll {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 1rem;
+  align-items: center;
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+}
+
+.program-tags-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.program-tag {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid #0e0800;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  color: #0a0600;
+  background: #ffffff;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.program-tag:hover {
+  background: #ff9800;
+  color: #fff;
+  border-color: #ff9800;
+}
+
+.scroll-arrow {
+  background: #1e1e1e;
+  border: 1px solid #ff9800;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #ff9800;
+  box-shadow: 0 2px 6px rgba(255, 152, 0, 0.4);
+  flex-shrink: 0;
+}

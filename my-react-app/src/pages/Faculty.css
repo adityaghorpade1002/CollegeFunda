@@ -1,0 +1,82 @@
+.faculty-container {
+  text-align: center;
+  padding: 40px 20px;
+  background: #f9fbff;
+}
+
+.faculty-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.faculty-subtitle {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+/* Horizontal scroll container */
+.faculty-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar */
+.faculty-scroll::-webkit-scrollbar {
+  display: none;
+}
+.faculty-scroll {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.faculty-card {
+  flex: 0 0 250px; /* fixed width card */
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.faculty-card:hover {
+  transform: translateY(-5px);
+}
+
+.faculty-image img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 3px solid #ddd;
+}
+
+.faculty-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 10px 0 5px;
+}
+
+.faculty-role {
+  color: #0073e6;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.faculty-description {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.faculty-contact {
+  font-size: 0.85rem;
+  color: #333;
+  line-height: 1.5;
+}
