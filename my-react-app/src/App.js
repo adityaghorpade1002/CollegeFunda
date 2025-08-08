@@ -5,14 +5,14 @@ import Navbarcollege from "./pages/Navbarcollege";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import StudentLogin from "./pages/StudentLogin";
+import LoginPage from "./components/LoginPage";
 import FacultyLogin from "./pages/FacultyLogin";
 import FeatureCards from "./pages/FeatureCards";
 import "./App.css";
 import HorizontalTabs from "./pages/studygoal";
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import TopColleges from "./pages/TopColleges";
-import StudentRegistrationForm from './components/StudentRegistrationForm';
+import StudentRegistrationForm from './components/LoginPage';
 import CollegeRanks from './pages/CollegeRanks';
 import TopUniversities from "./pages/TopUniversities";
 import RegisterPage from "./components/RegisterPage";
@@ -40,21 +40,32 @@ function Layout() {
     <>
       {!hideNavbar && <Navbar />}
       <Routes>
+        <Route path="/college-ranks" element={<CollegeRanks />} />
+<Route path="/top-universities" element={<TopUniversities />} />
+<Route path="/register" element={<RegisterPage />} />
+<Route path="/review" element={<ReviewPage />} />
+{/* Add more routes as needed */}
+
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/student-login" element={<StudentLogin />} />
+   
         <Route path="/faculty-login" element={<FacultyLogin />} />
         <Route path="/horizontal" element={<HorizontalTabs />} />
         <Route path="/btech" element={<TopColleges />} />
         <Route path="/college/:id" element={<CollegeInfoPage />} />
+        <Route path="/login" element={<LoginPage />} />
+
       </Routes>
+      
     </>
+    
   );
 }
 
 export default function App() {
   return (
+    
     <Router>
       <Layout />
     </Router>
