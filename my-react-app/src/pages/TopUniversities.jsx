@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import { useNavigate } from 'react-router-dom';
 
 import "./TopUniversities.css";
+import background from '../assets/background.jpeg'; // ✅ Import image
 
 const universities = [
   {
@@ -14,7 +15,7 @@ const universities = [
     rank: "Ranked 129 out of 1401 QS",
     badge: "10/10",
     feeNote: "First Year Fees",
-    image: "/images/background.jpeg",
+    image: background,
   },
   {
     name: "All India Institute of Medical Sciences - [AIIMS]",
@@ -26,7 +27,7 @@ const universities = [
     rank: "Ranked 889 out of 2000 CWUR",
     badge: "10/10",
     feeNote: "First Year Fees",
-     image: "/images/background.jpeg",
+    image: background,
   },
   {
     name: "Chandigarh University - [CU]",
@@ -38,7 +39,7 @@ const universities = [
     rank: "Ranked 27 out of 103 IIRF, Ranked 691 out of 1401",
     badge: "7.1/10",
     feeNote: "First Year Fees",
-    image: "/images/background.jpeg",
+    image: background,
   },
   {
     name: "Christian Medical College - [CMC]",
@@ -50,7 +51,7 @@ const universities = [
     rank: "Top 10 in India",
     badge: "10/10",
     feeNote: "First Year Fees",
-     image: "/images/background.jpeg",
+    image: background,
   },
   {
     name: "IIT Kanpur - Indian Institute of Technology - [IITK]",
@@ -62,9 +63,9 @@ const universities = [
     rank: "Top 5 in India",
     badge: "10/10",
     feeNote: "First Year Fees",
-    image: "/images/background.jpeg",
+    image: background,
   },
-   {
+  {
     name: "Dummy University 1",
     location: "Dummy City, State | UGC",
     course: "B.Tech",
@@ -74,7 +75,7 @@ const universities = [
     rank: "Top 150",
     badge: "9.0/10",
     feeNote: "First Year Fees",
-    image: "/images/background.jpeg",
+    image: background,
   },
   {
     name: "Dummy University 2",
@@ -86,7 +87,7 @@ const universities = [
     rank: "Top 200",
     badge: "8.5/10",
     feeNote: "First Year Fees",
-    image: "https://via.placeholder.com/150",
+    image: background,
   },
   {
     name: "Dummy University 3",
@@ -98,7 +99,7 @@ const universities = [
     rank: "Top 100",
     badge: "8.0/10",
     feeNote: "First Year Fees",
-    image: "https://via.placeholder.com/150",
+    image: background,
   },
   {
     name: "Dummy University 4",
@@ -110,7 +111,7 @@ const universities = [
     rank: "Top 300",
     badge: "7.5/10",
     feeNote: "First Year Fees",
-    image: "https://via.placeholder.com/150",
+    image: background,
   },
   {
     name: "Dummy University 5",
@@ -122,7 +123,7 @@ const universities = [
     rank: "Top 400",
     badge: "9.2/10",
     feeNote: "First Year Fees",
-    image: "https://via.placeholder.com/150",
+    image: background,
   },
   {
     name: "Dummy University 6",
@@ -134,26 +135,13 @@ const universities = [
     rank: "Top 250",
     badge: "8.0/10",
     feeNote: "First Year Fees",
-    image: "https://via.placeholder.com/150",
+    image: background,
   },
-  {
-    name: "Dummy University 7",
-    location: "Alpha City, Beta State | AICTE",
-    course: "BCA",
-    fees: "85.00 K",
-    rating: "3.8/5",
-    reviews: "67 reviews",
-    rank: "Top 350",
-    badge: "7.8/10",
-    feeNote: "First Year Fees",
-    image: "https://via.placeholder.com/150",
-  },
-
 ];
 
 const TopUniversities = () => {
-  const row1Ref = useRef(null);
-  const navigate = useNavigate(); // ✅ Hook
+  const rowRef = useRef(null);
+  const navigate = useNavigate();
 
   const scrollRow = (ref, direction) => {
     if (ref.current) {
@@ -169,25 +157,23 @@ const TopUniversities = () => {
   return (
     <div className="top-universities">
       <h2>Top Universities/Colleges</h2>
-
       <div className="row-wrapper">
-        <button className="scroll-btn left" onClick={() => scrollRow(row1Ref, "left")}>
+        <button className="scroll-btn left" onClick={() => scrollRow(rowRef, "left")}>
           &#10094;
         </button>
 
-        <div className="university-cards" ref={row1Ref}>
+        <div className="university-cards" ref={rowRef}>
           {universities.map((u, index) => (
             <div
               key={index}
               className="card"
-              onClick={() => goToCollegePage(index)} // ✅ Add click handler
+              onClick={() => goToCollegePage(index)}
               style={{ cursor: "pointer" }}
             >
               <div
                 className="card-header"
                 style={{
                   backgroundImage: `url(${u.image})`,
-                  backgroundRepeat: "no-repeat",
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                 }}
@@ -209,7 +195,7 @@ const TopUniversities = () => {
                 <div className="rank">{u.rank}</div>
               </div>
               <div className="card-footer">
-                <p>View All Courses and fees</p>
+                <p>View All Courses and Fees</p>
                 <p>Download Brochure</p>
                 <p>Compare</p>
               </div>
@@ -217,14 +203,13 @@ const TopUniversities = () => {
           ))}
         </div>
 
-        <button className="scroll-btn right" onClick={() => scrollRow(row1Ref, "right")}>
+        <button className="scroll-btn right" onClick={() => scrollRow(rowRef, "right")}>
           &#10095;
         </button>
       </div>
     </div>
   );
 };
-
 
 export default TopUniversities;
 export { universities };

@@ -1,6 +1,13 @@
 import React from "react";
 import "./Faculty.css";
 
+// Import images from assets
+import michael from "../assets/michael.jpeg";
+import sarah from "../assets/sarah.jpeg";
+import robert from "../assets/robert.jpeg";
+import emily from "../assets/emily.jpeg";
+import david from "../assets/david.jpeg";
+
 const facultyData = [
   {
     name: "Dr. Michael Chen",
@@ -10,7 +17,7 @@ const facultyData = [
     email: "m.chen@springfield.edu",
     phone: "(555) 123-4567",
     room: "Room 301, CS Building",
-    image: "/images/michael.jpeg",
+    image: michael,
   },
   {
     name: "Dr. Sarah Johnson",
@@ -20,7 +27,7 @@ const facultyData = [
     email: "s.johnson@springfield.edu",
     phone: "(555) 234-5678",
     room: "Room 205, Math Building",
-    image: "/images/sarah.jpeg",
+    image: sarah,
   },
   {
     name: "Dr. Robert Williams",
@@ -30,7 +37,7 @@ const facultyData = [
     email: "r.williams@springfield.edu",
     phone: "(555) 345-6789",
     room: "Room 401, Physics Lab",
-    image: "/images/robert.jpeg",
+    image: robert,
   },
   {
     name: "Dr. Emily Davis",
@@ -40,7 +47,7 @@ const facultyData = [
     email: "e.davis@springfield.edu",
     phone: "(555) 456-7890",
     room: "Room 102, English Dept",
-    image: "/images/emily.jpeg",
+    image: emily,
   },
   {
     name: "Dr. David Brown",
@@ -50,7 +57,7 @@ const facultyData = [
     email: "d.brown@springfield.edu",
     phone: "(555) 567-8901",
     room: "Room 210, Chemistry Lab",
-    image: "/images/david.jpeg",
+    image: david,
   },
 ];
 

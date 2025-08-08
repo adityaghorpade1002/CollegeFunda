@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import backgroundImage from "../assets/collegebg.jpeg"; // ✅ Import image
 import "./RankingsHeaderV2.css";
 
 const RankingsHeaderV2 = () => {
@@ -8,7 +9,6 @@ const RankingsHeaderV2 = () => {
   const [query, setQuery] = useState("");
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
-  // Example website data
   const websiteData = [
     { type: "College", name: "IIT Delhi" },
     { type: "College", name: "IIT Bombay" },
@@ -17,11 +17,11 @@ const RankingsHeaderV2 = () => {
     { type: "Exam", name: "CAT" },
     { type: "Course", name: "B.Tech in CSE" },
     { type: "Course", name: "MBA in Marketing" },
-    { type: "Course", name: "Data Science Bootcamp" }
+    { type: "Course", name: "Data Science Bootcamp" },
   ];
 
   const trendingSearches = [
-    'Upcoming Exams',
+    "Upcoming Exams",
     '"IIT" in Colleges',
     '"CAT" in Exams',
     '"CAT Cutoff" in News',
@@ -32,28 +32,29 @@ const RankingsHeaderV2 = () => {
   const handleSearchClick = () => setIsDrawerOpen(true);
   const closeDrawer = () => setIsDrawerOpen(false);
 
-  const searchResults = websiteData.filter(item =>
+  const searchResults = websiteData.filter((item) =>
     item.name.toLowerCase().includes(query.toLowerCase())
   );
 
   return (
-    <div className="rankings-v2-container">
+    <div
+      className="rankings-v2-container"
+      style={{
+        backgroundImage: `url(${backgroundImage})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+    >
       <div className="rankings-header-v2">
         <div className="header-content-v2">
-         <h1 className="main-title-v2">
-  Search Colleges, Courses and Exams
-</h1>
-<p className="subtitle-v2">
-  Explore colleges, compare courses, and find the right exams for your career path.
-</p>
-
-
+          <h1 className="main-title-v2">Search Colleges, Courses and Exams</h1>
+          <p className="subtitle-v2">
+            Explore colleges, compare courses, and find the right exams for your
+            career path.
+          </p>
 
           {/* Search Bar */}
-          <form
-            className="elastic-search"
-            onSubmit={(e) => e.preventDefault()}
-          >
+          <form className="elastic-search" onSubmit={(e) => e.preventDefault()}>
             <input
               type="text"
               className="search-input"
@@ -73,7 +74,9 @@ const RankingsHeaderV2 = () => {
       <div className={`search-drawer ${isDrawerOpen ? "open" : ""}`}>
         <div className="drawer-header">
           <h2>Search for Colleges, Exams, News and more</h2>
-          <button className="close-btn" onClick={closeDrawer}>×</button>
+          <button className="close-btn" onClick={closeDrawer}>
+            ×
+          </button>
         </div>
 
         <div className="drawer-content">
@@ -88,7 +91,9 @@ const RankingsHeaderV2 = () => {
             </>
           ) : searchResults.length > 0 ? (
             <>
-              <h3>Showing results for: <strong>{query}</strong></h3>
+              <h3>
+                Showing results for: <strong>{query}</strong>
+              </h3>
               <ul className="result-list">
                 {searchResults.map((item, index) => (
                   <li key={index}>
