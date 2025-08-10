@@ -1,12 +1,16 @@
 import React, { useState } from "react";
-
+import { useNavigate } from "react-router-dom";
 import "./RegisterPage.css";
 import {
   FaFileAlt, FaGraduationCap, FaClock, FaCertificate, FaCalendarAlt,
   FaUser, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaBookOpen, FaTimes
 } from "react-icons/fa";
 
-const RegisterPage = ({ onClose, setShowLogin }) => {
+// Import the LoginPage component
+import LoginPage from "./LoginPage";
+
+const RegisterPage = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -16,18 +20,20 @@ const RegisterPage = ({ onClose, setShowLogin }) => {
     course: ''
   });
 
- const handleSubmit = (e) => {
-  e.preventDefault();
-  const container = document.querySelector('.register-container');
-  container.classList.add('success-animation');
+  // Local state to toggle between Register and Login
+  const [showLogin, setShowLogin] = useState(false);
 
-  setTimeout(() => {
-    alert(`Registration successful! Welcome ${formData.fullName}!\n\nYour details have been submitted successfully.`);
-    container.classList.remove('success-animation');
-    onClose(); // 👈 close the registration modal after clicking OK
-  }, 1000);
-};
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const container = document.querySelector('.register-container');
+    container.classList.add('success-animation');
 
+    setTimeout(() => {
+      alert(`Registration successful! Welcome ${formData.fullName}!\n\nYour details have been submitted successfully.`);
+      container.classList.remove('success-animation');
+      navigate(-1);
+    }, 1000);
+  };
 
   const handleInputChange = (e) => {
     setFormData({
@@ -36,11 +42,13 @@ const RegisterPage = ({ onClose, setShowLogin }) => {
     });
   };
 
+  // Show login if toggled
+  if (showLogin) return <LoginPage />;
+
   return (
     <div className="registration-modal">
       <div className="register-container">
-        {/* Close Button */}
-        <button className="close-btn" onClick={onClose}>
+        <button className="close-btn" onClick={() => navigate(-1)}>
           <FaTimes />
         </button>
 
@@ -159,34 +167,18 @@ const RegisterPage = ({ onClose, setShowLogin }) => {
                   <FaUser style={{ marginRight: '8px' }} /> Gender *
                 </span>
                 <div style={{ display: 'flex', gap: '20px' }}>
-                  <label>
-                    <input
-                      type="radio"
-                      name="gender"
-                      value="Male"
-                      checked={formData.gender === "Male"}
-                      onChange={handleInputChange}
-                      required
-                    /> Male
-                  </label>
-                  <label>
-                    <input
-                      type="radio"
-                      name="gender"
-                      value="Female"
-                      checked={formData.gender === "Female"}
-                      onChange={handleInputChange}
-                    /> Female
-                  </label>
-                  <label>
-                    <input
-                      type="radio"
-                      name="gender"
-                      value="Other"
-                      checked={formData.gender === "Other"}
-                      onChange={handleInputChange}
-                    /> Other
-                  </label>
+                  {["Male", "Female", "Other"].map((g) => (
+                    <label key={g}>
+                      <input
+                        type="radio"
+                        name="gender"
+                        value={g}
+                        checked={formData.gender === g}
+                        onChange={handleInputChange}
+                        required
+                      /> {g}
+                    </label>
+                  ))}
                 </div>
               </label>
             </div>
@@ -213,11 +205,8 @@ const RegisterPage = ({ onClose, setShowLogin }) => {
             <p className="login-link">
               Already Registered?{" "}
               <span
-                onClick={() => {
-                  onClose();           // Close Register modal
-                  setShowLogin(true); // Open Login modal
-                }}
                 style={{ color: "#667eea", cursor: "pointer" }}
+                onClick={() => setShowLogin(true)}
               >
                 Click Here To Login.
               </span>

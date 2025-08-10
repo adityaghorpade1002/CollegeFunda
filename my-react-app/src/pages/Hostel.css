@@ -97,3 +97,15 @@
   list-style: disc;
   padding-left: 20px;
 }
+.register-popup {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #fff;
+  border: 2px solid #007bff;
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  z-index: 999;
+  font-size: 16px;
+}
