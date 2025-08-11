@@ -1,214 +1,134 @@
-/* Container for full-screen layout */
-/* Full-screen wrapper to center login page */
-.login-page-wrapper {
+.login-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.4);
   display: flex;
-  align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  background: #f0f2f5;
-  padding: 20px;
-  box-sizing: border-box;
+  align-items: center;
+  z-index: 999;
 }
 
-/* Register container */
-.register-container {
+.login-container {
   display: flex;
-  max-width: 1000px;
-  width: 100%;
-  background: #fff;
+  background: white;
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  position: relative;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  width: 800px;
+  max-width: 95%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
 }
 
-/* Optional: add padding when not used as modal */
-.page-mode {
-  padding-top: 60px;
-}
-
-/* Left branding panel */
-.register-left {
+/* Left Section */
+.login-left {
   flex: 1;
-  background: linear-gradient(to bottom right, #667eea, #764ba2);
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
   color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 40px;
-}
-
-.left-content {
-  text-align: center;
-  max-width: 400px;
-}
-
-.brand-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 15px;
-}
-
-.logo-icon {
-  font-size: 2.5rem;
-}
-
-.brand-section h1 {
-  font-size: 2rem;
-  margin: 0;
-}
-
-.brand-tagline {
-  font-size: 1rem;
-  margin-top: 5px;
-}
-
-.benefits-section h3 {
-  margin-top: 30px;
-  font-size: 1.5rem;
-}
-
-/* Right login panel */
-.register-right {
-  flex: 1;
-  background-color: #f8f9fa;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 40px;
+  text-align: center;
 }
 
-.register-header {
-  display: flex;
-  align-items: center;
-  gap: 15px;
+.login-left h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.login-left .subtitle {
+  font-size: 14px;
   margin-bottom: 30px;
 }
 
-.register-header img {
-  width: 50px;
-  height: 50px;
+.login-left h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
 }
 
-.register-header h2 {
-  margin: 0;
-  font-size: 1.5rem;
-  color: #333;
+.login-left .description {
+  font-size: 14px;
+  opacity: 0.9;
 }
 
-.register-header p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: #555;
-}
-
-/* Form styling */
-.register-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.form-field {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: white;
-  padding: 10px 15px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-}
-
-.form-field input {
+/* Right Section */
+.login-right {
   flex: 1;
-  border: none;
-  outline: none;
-  font-size: 1rem;
+  padding: 40px;
+  position: relative;
 }
-
-.form-field svg {
-  color: #888;
-  font-size: 1.1rem;
-}
-
-.full-width {
-  width: 100%;
-}
-
-/* Login link */
-.login-link {
-  font-size: 0.9rem;
-  text-align: center;
-  color: #555;
-}
-
-/* Submit button */
-.submit-btn {
-  background-color: #667eea;
-  color: white;
-  border: none;
-  padding: 12px;
-  font-size: 1rem;
-  font-weight: bold;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-.submit-btn:hover {
-  background-color: #5a67d8;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .register-container {
-    flex-direction: column;
-  }
-
-  .register-left {
-    flex: none;
-    padding: 30px;
-  }
-
-  .register-right {
-    flex: none;
-    padding: 30px;
-  }
-
-  .register-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-/* Full-screen wrapper to center login page */
-.login-page-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  background: #f0f2f5; /* optional background */
-  padding: 20px;
-}
-
-/* Make sure the container doesn't stretch too wide */
 
 .close-btn {
   position: absolute;
   top: 15px;
   right: 15px;
-  background: none;
+  background: #ff4d4d;
   border: none;
-  font-size: 20px;
+  color: white;
+  font-size: 18px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
   cursor: pointer;
+}
+
+.login-right h2 {
+  margin-bottom: 5px;
+}
+
+.form-subtitle {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.input-icon {
+  position: absolute;
+  top: 12px;
+  left: 10px;
   color: #888;
-  transition: color 0.2s ease;
 }
 
-.close-btn:hover {
-  color: #333;
+.input-group input {
+  width: 100%;
+  padding: 10px 10px 10px 35px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
 }
 
+.register-text {
+  font-size: 14px;
+  margin: 10px 0 20px;
+}
+
+.register-text a {
+  color: #6e8efb;
+  text-decoration: none;
+}
+
+.login-btn {
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  color: white;
+  border: none;
+  padding: 12px;
+  width: 100%;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.register-link {
+  color: #2575fc;
+  cursor: pointer;
+  font-weight: bold;
+}
+.register-link:hover {
+  text-decoration: underline;
+}

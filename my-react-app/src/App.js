@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
@@ -32,14 +32,17 @@ import CollegeSearch from "./pages/CollegeSearch";
 import './App.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
-// Layout component to wrap all routes and optionally hide Navbar
-const Layout = ({ setShowRegister, setShowLogin }) => {
+// Layout component
+const Layout = () => {
+  const [showLogin, setShowLogin] = useState(false);
+  const [showRegister, setShowRegister] = useState(false);
   const location = useLocation();
   const hideNavbar = location.pathname.startsWith("/college/");
 
   return (
     <>
-      {!hideNavbar && <Navbar setShowRegister={setShowRegister} setShowLogin={setShowLogin} />}
+      {!hideNavbar && <Navbar onLoginClick={() => setShowLogin(true)} />}
+
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -53,59 +56,35 @@ const Layout = ({ setShowRegister, setShowLogin }) => {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/login" element={<LoginPage />} />
-        {/* Add additional routes as needed */}
       </Routes>
+
+      {showLogin && (
+        <LoginPage
+          onClose={() => setShowLogin(false)}
+          onOpenRegister={() => {
+            setShowLogin(false);
+            setShowRegister(true);
+          }}
+        />
+      )}
+
+      {showRegister && (
+        <RegisterPage
+          onClose={() => setShowRegister(false)}
+          onOpenLogin={() => {
+            setShowRegister(false);
+            setShowLogin(true);
+          }}
+        />
+      )}
     </>
   );
 };
 
 const App = () => {
-  const [showRegister, setShowRegister] = useState(false);
-  const [showLogin, setShowLogin] = useState(false);
-
-  useEffect(() => {
-    // Check if popups were closed before in this session
-    const registerClosed = sessionStorage.getItem("registerClosed");
-    const loginClosed = sessionStorage.getItem("loginClosed");
-
-    if (!registerClosed && !loginClosed) {
-      const timer = setTimeout(() => {
-        setShowRegister(true);
-      }, 30000); // 30 seconds
-
-      return () => clearTimeout(timer);
-    }
-  }, []);
-
-  // Handle closing of Register
-  const handleCloseRegister = () => {
-    sessionStorage.setItem("registerClosed", "true");
-    setShowRegister(false);
-  };
-
-  // Handle closing of Login
-  const handleCloseLogin = () => {
-    sessionStorage.setItem("loginClosed", "true");
-    setShowLogin(false);
-  };
-
   return (
     <Router>
-      <Layout setShowRegister={setShowRegister} setShowLogin={setShowLogin} />
-
-      {showRegister && (
-        <RegisterPage
-          onClose={handleCloseRegister}
-          setShowLogin={setShowLogin}
-        />
-      )}
-
-      {showLogin && (
-        <LoginPage
-          onClose={handleCloseLogin}
-          setShowRegister={setShowRegister}
-        />
-      )}
+      <Layout />
     </Router>
   );
 };

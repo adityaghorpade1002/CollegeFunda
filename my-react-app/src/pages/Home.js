@@ -9,7 +9,7 @@ import ad3 from "../assets/ad3.jpg";
 import "./Home.css";
 
 import Footer from "./Footer";
-import RankingsHeaderV2 from '../pages/RankingsHeaderV2';
+import RankingsHeaderV2 from "../pages/RankingsHeaderV2";
 import TopUniversities from "./TopUniversities";
 import TopStudyPlaces from "./TopStudyPlaces";
 import CollegeSearch from "./CollegeSearch";
@@ -37,15 +37,6 @@ const Home = () => {
     mba: 0,
     mbaDm: 0,
   });
-
-  // ⏳ Timer to redirect after 30 seconds
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      navigate('/register');
-    }, 30000); // 30 seconds
-
-    return () => clearTimeout(timer); // Cleanup on unmount
-  }, [navigate]);
 
   // 👁️ Intersection observer for principal section animation
   useEffect(() => {
@@ -111,7 +102,7 @@ const Home = () => {
   return (
     <div className="home-container">
       {/* Hero Section */}
-     
+
       {/* Sections */}
       <RankingsHeaderV2 />
       <StudyGoals />
