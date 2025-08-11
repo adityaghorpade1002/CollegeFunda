@@ -24,13 +24,8 @@ const Home = () => {
 
   const [isVisible, setIsVisible] = useState(false);
   const [isPlacementVisible, setIsPlacementVisible] = useState(false);
-  const [currentAdIndex, setCurrentAdIndex] = useState(0);
 
-  const [placementStats, setPlacementStats] = useState({
-    studentsPlaced: 0,
-    companiesVisited: 0,
-    highestPackage: 0,
-  });
+  const [currentAdIndex, setCurrentAdIndex] = useState(0);
 
   const [enrollmentStats, setEnrollmentStats] = useState({
     mca: 0,
@@ -54,7 +49,7 @@ const Home = () => {
     };
   }, []);
 
-  // 📈 Intersection observer for placement section stats
+  // 📈 Intersection observer for enrollment stats
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -63,12 +58,6 @@ const Home = () => {
 
           let count = 0;
           const interval = setInterval(() => {
-            setPlacementStats({
-              studentsPlaced: Math.min(1000, count * 50),
-              companiesVisited: Math.min(150, count * 10),
-              highestPackage: Math.min(30, count * 2),
-            });
-
             setEnrollmentStats({
               mca: Math.min(400, count * 40),
               mba: Math.min(350, count * 35),
@@ -110,29 +99,6 @@ const Home = () => {
       <FeatureCards />
       <TopUniversities />
       <TopStudyPlaces />
-
-      {/* 📢 Advertisement Section */}
-      <div className="advertisement-section">
-        <h2 className="advertisement-title">🌟 Our Sponsors & Promotions</h2>
-        <div className="ad-container">
-          <img
-            src={adImages[currentAdIndex]}
-            alt="Advertisement"
-            className="ad-image"
-          />
-        </div>
-      </div>
-
-      {/* 📊 Placement Stats (if used visually elsewhere) */}
-      <div ref={placementSectionRef} className="placement-stats">
-        {isPlacementVisible && (
-          <div>
-            <p>Students Placed: {placementStats.studentsPlaced}</p>
-            <p>Companies Visited: {placementStats.companiesVisited}</p>
-            <p>Highest Package: ₹{placementStats.highestPackage} LPA</p>
-          </div>
-        )}
-      </div>
 
       {/* Footer */}
       <Footer />

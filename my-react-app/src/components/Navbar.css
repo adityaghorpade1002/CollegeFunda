@@ -1,93 +1,163 @@
-/* Fully Transparent Header */
+/* ====== General Reset ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ====== Force Minimum Width for Entire Page ====== */
+html, body {
+  min-width: 1024px; /* Prevent shrinking below desktop width */
+  overflow-x: auto;  /* Horizontal scroll if screen is too narrow */
+}
+
+/* ====== Header ====== */
 .header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 0.8rem 2rem;
+  background: white;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 20px;
-  background: transparent !important;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
+  z-index: 999;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid transparent;
 }
 
-/* Logo */
+.header.scrolled {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid #eee;
+}
+
+/* ====== Logo ====== */
 .logo {
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-
-.logo-text {
-  font-size: 22px;
+  font-size: 1.4rem;
   font-weight: bold;
-  color: white;
+  color: #222;
+  cursor: pointer;
 }
 
 .logo-icon {
-  color: white;
-  font-size: 26px;
+  margin-right: 8px;
+  color: #2a75f3;
+  font-size: 1.6rem;
 }
 
-/* Navigation Links */
+.logo-text {
+  white-space: nowrap;
+}
+
+/* ====== Desktop Nav ====== */
+.nav-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
 .nav-links {
   display: flex;
-  gap: 20px;
-  align-items: center;
+  gap: 1.5rem;
 }
 
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 5px;
-  text-decoration: none;
-  color: white;
-  font-weight: bold;
-  transition: color 0.3s ease;
+  gap: 6px;
+  font-size: 0.95rem;
+  padding: 6px 0;
+  color: #333;
+  transition: color 0.3s;
 }
 
 .nav-item:hover {
-  color: orange;
+  color: #2a75f3;
 }
 
-/* Right Section */
-.nav-right {
+/* ====== Desktop Login Button ====== */
+.nav-right .login-btn {
+  background: #2a75f3;
+  color: white;
+  border: none;
+  padding: 0.45rem 1rem;
   display: flex;
   align-items: center;
-  gap: 20px;
-}
-
-/* Login Button */
-.login-btn {
-  background: transparent;
-  border: 2px solid orange;
-  padding: 8px 15px;
-  color: white;
-  font-weight: bold;
-  border-radius: 5px;
+  gap: 6px;
+  border-radius: 4px;
+  font-size: 0.9rem;
   cursor: pointer;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.login-btn:hover {
-  background: orange;
-  color: white;
+  transition: background 0.3s;
 }
 
-/* Icons in Nav (white default → orange hover) */
-.nav-item svg, 
-.logo-icon, 
-.login-btn svg {
-  font-size: 18px;
-  color: white;
-  transition: color 0.3s ease;
+.nav-right .login-btn:hover {
+  background: #1f5ed1;
 }
 
-.nav-item:hover svg {
-  color: orange;
+/* ====== Mobile Menu Toggle ====== */
+.mobile-menu-toggle {
+  display: none;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: #333;
+  cursor: pointer;
+}
+
+/* ====== Mobile Overlay (Disabled) ====== */
+.mobile-menu-overlay {
+  display: none !important;
+}
+
+/* ====== Mobile Menu (Disabled) ====== */
+.mobile-menu {
+  display: none !important;
+}
+
+/* ====== Mobile Nav Links ====== */
+.mobile-nav-links {
+  display: none !important;
+}
+
+/* ====== Mobile Login Section ====== */
+.mobile-login-section {
+  display: none !important;
+}
+
+/* ====== Mobile Footer ====== */
+.mobile-menu-footer {
+  display: none !important;
+}
+
+/* ====== Responsive Breakpoints Override ====== */
+/* Keep desktop layout at all widths */
+@media (max-width: 1024px) {
+  .nav-center {
+    display: flex !important;
+  }
+
+  .nav-right {
+    display: flex !important;
+  }
+
+  .mobile-menu-toggle {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 0.8rem 2rem; /* Keep padding consistent */
+  }
+
+  .logo-text {
+    font-size: 1.4rem; /* Keep logo readable */
+  }
 }

@@ -124,11 +124,66 @@
   cursor: pointer;
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
+
 .register-link {
   color: #2575fc;
   cursor: pointer;
   font-weight: bold;
 }
+
 .register-link:hover {
   text-decoration: underline;
+}
+/* Responsive: Fullscreen Login for Small Screens */
+@media (max-width: 768px) {
+  .login-modal {
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Keep center alignment */
+    padding: 0;
+    background: white; /* Remove overlay look */
+  }
+
+  .login-container {
+    flex-direction: column; /* Stack vertically */
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    max-width: 100%;
+    box-shadow: none;
+    justify-content: center; /* Center content inside */
+  }
+
+  .login-left,
+  .login-right {
+    flex: none;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center each section’s content */
+  }
+
+  .login-left {
+    height: 35%;
+    border-radius: 0;
+    text-align: center;
+  }
+
+  .login-right {
+    height: 65%;
+  }
+
+  .login-left h1 {
+    font-size: 22px;
+  }
+
+  .login-left h2 {
+    font-size: 18px;
+  }
+
+  .close-btn {
+    top: 10px;
+    right: 10px;
+  }
 }
