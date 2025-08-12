@@ -1,181 +1,368 @@
-import React, { useState } from "react";
-import "./RegisterPage.css";
+import React, { useState, useEffect } from "react";
 import {
   FaUser,
   FaEnvelope,
-  FaLock,
   FaPhone,
   FaBook,
-  FaMapMarkerAlt,
+  FaTimes,
+  FaClipboardList,
+  FaCheckCircle,
+  FaClock,
 } from "react-icons/fa";
+
+import "./RegisterPage.css";
 
 const RegisterPage = ({ onClose, onOpenLogin }) => {
   const [formData, setFormData] = useState({
-    name: "",
+    firstName: "",
+    lastName: "",
     email: "",
-    password: "",
     mobile: "",
+    gender: "",
     course: "",
-    city: "",
+    acceptedTerms: false,
   });
 
+  const [errors, setErrors] = useState({});
   const [showPopup, setShowPopup] = useState(false);
 
-  // Handle input changes
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value, type, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+
+    // Clear error for this field as user types
+    setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
-  // Handle form submit
+  const validate = () => {
+    const newErrors = {};
+    const nameRegex = /^[A-Za-z]{2,30}$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+    const mobileRegex = /^[6-9]\d{9}$/;
+
+    if (!formData.firstName.trim()) {
+      newErrors.firstName = "First name is required.";
+    } else if (!nameRegex.test(formData.firstName.trim())) {
+      newErrors.firstName =
+        "First name must be 2-30 letters without spaces or special chars.";
+    }
+
+    if (!formData.lastName.trim()) {
+      newErrors.lastName = "Last name is required.";
+    } else if (!nameRegex.test(formData.lastName.trim())) {
+      newErrors.lastName =
+        "Last name must be 2-30 letters without spaces or special chars.";
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required.";
+    } else if (!emailRegex.test(formData.email.trim())) {
+      newErrors.email = "Please enter a valid email address.";
+    }
+
+    if (!formData.mobile.trim()) {
+      newErrors.mobile = "Mobile number is required.";
+    } else if (!mobileRegex.test(formData.mobile.trim())) {
+      newErrors.mobile = "Enter a valid 10-digit Indian mobile number.";
+    }
+
+    if (!formData.gender) {
+      newErrors.gender = "Please select your gender.";
+    }
+
+    if (!formData.course.trim()) {
+      newErrors.course = "Please enter your interested course.";
+    } else if (formData.course.trim().length < 3) {
+      newErrors.course = "Course name must be at least 3 characters.";
+    }
+
+    if (!formData.acceptedTerms) {
+      newErrors.acceptedTerms = "You must accept the terms.";
+    }
+
+    return newErrors;
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
+    const validationErrors = validate();
+
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+
+    setErrors({});
     console.log("Register Data:", formData);
-    setShowPopup(true); // Show thank-you popup
+    setShowPopup(true);
   };
 
-  // Handle popup close
+  useEffect(() => {
+    document.body.classList.add("modal-open");
+    return () => {
+      document.body.classList.remove("modal-open");
+    };
+  }, []);
+
   const handlePopupClose = () => {
-    setShowPopup(false); // Hide popup
+    setShowPopup(false);
     setFormData({
-      name: "",
+      firstName: "",
+      lastName: "",
       email: "",
-      password: "",
       mobile: "",
+      gender: "",
       course: "",
-      city: "",
-    }); // Reset form
-    onClose(); // Close registration modal
+      acceptedTerms: false,
+    });
+    setErrors({});
+    onClose();
   };
 
   return (
     <>
-      {/* Register Form Modal */}
       {!showPopup && (
         <div className="modal-overlay">
           <div className="register-container">
-            {/* Left Section */}
-            <div className="register-left">
+            {/* Left Side */}
+            <div className="left-panel">
               <div className="logo-section">
-                <img
-                  src="/logo192.png"
-                  alt="CollegeFunda Logo"
-                  className="logo-img"
-                />
+                <div className="logo-icon">🎓</div>
                 <h1>CollegeFunda</h1>
                 <p>Your Gateway to Higher Education</p>
               </div>
-              <h2>Join Us Today!</h2>
-              <p>Create your account to start your journey.</p>
+
+              <h3>Why Choose CollegeFunda?</h3>
+              <div className="info-box">
+                <FaClipboardList className="info-icon" />
+                <div>
+                  <strong>Easy Application Process</strong>
+                  <p>Streamlined forms and quick submissions</p>
+                </div>
+              </div>
+              <div className="info-box">
+                <FaCheckCircle className="info-icon" />
+                <div>
+                  <strong>Verified Colleges</strong>
+                  <p>Only authentic and accredited institutions</p>
+                </div>
+              </div>
+              <div className="info-box">
+                <FaClock className="info-icon" />
+                <div>
+                  <strong>24/7 Support</strong>
+                  <p>Round-the-clock assistance for students</p>
+                </div>
+              </div>
             </div>
 
-            {/* Right Section */}
-            <div className="register-right">
-              {/* Close Button */}
-              <button className="close-btn" onClick={onClose}>
-                &times;
+            {/* Right Side */}
+            <div className="right-panel">
+              <button
+                className="close-btn"
+                onClick={onClose}
+                aria-label="Close registration form"
+              >
+                <FaTimes size={20} />
               </button>
+              <h2>Register Now To Apply</h2>
+              <p className="subheading">Get details and latest updates</p>
 
-              <h2 className="form-title">
-                <FaUser /> Create Account
-              </h2>
-              <p>Fill in your details to register</p>
+              <form onSubmit={handleSubmit} className="register-form" noValidate>
+                <div className="row">
+                  <div className="input-group half-width">
+                    <FaUser className="input-icon" />
+                    <input
+                      className={errors.firstName ? "error" : ""}
+                      type="text"
+                      name="firstName"
+                      placeholder="First Name *"
+                      value={formData.firstName}
+                      onChange={handleChange}
+                      aria-describedby="firstNameError"
+                    />
+                    {errors.firstName && (
+                      <span id="firstNameError" className="error-text">
+                        {errors.firstName}
+                      </span>
+                    )}
+                  </div>
 
-              <form onSubmit={handleSubmit}>
-                <div className="input-group">
-                  <FaUser className="input-icon" />
-                  <input
-                    type="text"
-                    name="name"
-                    placeholder="Full Name *"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                  />
+                  <div className="input-group half-width">
+                    <FaUser className="input-icon" />
+                    <input
+                      className={errors.lastName ? "error" : ""}
+                      type="text"
+                      name="lastName"
+                      placeholder="Last Name *"
+                      value={formData.lastName}
+                      onChange={handleChange}
+                      aria-describedby="lastNameError"
+                    />
+                    {errors.lastName && (
+                      <span id="lastNameError" className="error-text">
+                        {errors.lastName}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <div className="input-group">
                   <FaEnvelope className="input-icon" />
                   <input
+                    className={errors.email ? "error" : ""}
                     type="email"
                     name="email"
                     placeholder="Email Address *"
                     value={formData.email}
                     onChange={handleChange}
-                    required
+                    aria-describedby="emailError"
                   />
-                </div>
-
-                <div className="input-group">
-                  <FaLock className="input-icon" />
-                  <input
-                    type="password"
-                    name="password"
-                    placeholder="Password *"
-                    value={formData.password}
-                    onChange={handleChange}
-                    required
-                  />
+                  {errors.email && (
+                    <span id="emailError" className="error-text">
+                      {errors.email}
+                    </span>
+                  )}
                 </div>
 
                 <div className="input-group">
                   <FaPhone className="input-icon" />
                   <input
+                    className={errors.mobile ? "error" : ""}
                     type="tel"
                     name="mobile"
                     placeholder="Mobile Number *"
                     value={formData.mobile}
                     onChange={handleChange}
-                    required
+                    aria-describedby="mobileError"
                   />
+                  {errors.mobile && (
+                    <span id="mobileError" className="error-text">
+                      {errors.mobile}
+                    </span>
+                  )}
+                </div>
+
+                <div
+                  className={`gender-group ${errors.gender ? "error" : ""}`}
+                  aria-describedby="genderError"
+                >
+                  <label>
+                    <input
+                      type="radio"
+                      name="gender"
+                      value="Male"
+                      checked={formData.gender === "Male"}
+                      onChange={handleChange}
+                    />
+                    Male
+                  </label>
+                  <label>
+                    <input
+                      type="radio"
+                      name="gender"
+                      value="Female"
+                      checked={formData.gender === "Female"}
+                      onChange={handleChange}
+                    />
+                    Female
+                  </label>
+                  <label>
+                    <input
+                      type="radio"
+                      name="gender"
+                      value="Other"
+                      checked={formData.gender === "Other"}
+                      onChange={handleChange}
+                    />
+                    Other
+                  </label>
+                  {errors.gender && (
+                    <span id="genderError" className="error-text">
+                      {errors.gender}
+                    </span>
+                  )}
                 </div>
 
                 <div className="input-group">
                   <FaBook className="input-icon" />
                   <input
+                    className={errors.course ? "error" : ""}
                     type="text"
                     name="course"
                     placeholder="Course Interested In *"
                     value={formData.course}
                     onChange={handleChange}
-                    required
+                    aria-describedby="courseError"
                   />
+                  {errors.course && (
+                    <span id="courseError" className="error-text">
+                      {errors.course}
+                    </span>
+                  )}
                 </div>
 
-                <div className="input-group">
-                  <FaMapMarkerAlt className="input-icon" />
+                <div className={`terms-checkbox ${errors.acceptedTerms ? "error" : ""}`}>
                   <input
-                    type="text"
-                    name="city"
-                    placeholder="Current City *"
-                    value={formData.city}
+                    type="checkbox"
+                    name="acceptedTerms"
+                    checked={formData.acceptedTerms}
                     onChange={handleChange}
-                    required
+                    id="terms"
+                    aria-describedby="termsError"
                   />
+                  <label htmlFor="terms">
+                    By submitting this form, you accept and agree to our{" "}
+                    <a href="/terms" target="_blank" rel="noopener noreferrer">
+                      Terms of Use
+                    </a>
+                    .
+                  </label>
+                  {errors.acceptedTerms && (
+                    <span id="termsError" className="error-text">
+                      {errors.acceptedTerms}
+                    </span>
+                  )}
                 </div>
 
                 <button type="submit" className="register-btn">
-                  REGISTER
+                  Register
                 </button>
               </form>
 
-              <p className="login-link">
+              {/* LOGIN LINK */}
+              <p
+                style={{
+                  marginTop: "15px",
+                  fontSize: "14px",
+                  textAlign: "center",
+                }}
+              >
                 Already have an account?{" "}
-                <span
-                  onClick={() => {
-                    onClose();
-                    onOpenLogin && onOpenLogin();
+                <button
+                  onClick={onOpenLogin}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    color: "#667eea",
+                    cursor: "pointer",
+                    textDecoration: "underline",
+                    fontWeight: "600",
+                    padding: 0,
+                    fontSize: "14px",
                   }}
-                  className="link-text"
                 >
                   Login
-                </span>
+                </button>
               </p>
             </div>
           </div>
         </div>
       )}
 
-      {/* Thank You Popup Modal */}
       {showPopup && (
         <div className="popup-overlay">
           <div className="popup-content">

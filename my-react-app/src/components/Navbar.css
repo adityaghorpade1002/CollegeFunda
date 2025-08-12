@@ -1,190 +1,310 @@
-/* ====== General Reset ====== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-html, body {
-  width: 100%;
-  overflow-x: hidden;
-  font-family: Arial, sans-serif;
-}
-
-/* ====== Header ====== */
 .header {
   position: fixed;
   top: 0;
-  width: 100%;
-  padding: 0.8rem 2rem;
-  background: white;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: transparent; /* Initially transparent */
   display: flex;
   align-items: center;
   justify-content: space-between;
-  z-index: 999;
-  transition: all 0.3s ease;
-  border-bottom: 1px solid transparent;
+  padding: 0 20px;
+  z-index: 9999;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: none;
 }
 
+/* Scrolled state on homepage */
 .header.scrolled {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  border-bottom: 1px solid #eee;
+  background-color: #2c5dbf;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
 
-/* ====== Logo ====== */
+/* For other pages - always purple */
+.header.purple {
+  background-color: #2c5dbf;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+
+/* Logo styling - aligned right */
 .logo {
   display: flex;
   align-items: center;
-  font-size: 1.4rem;
-  font-weight: bold;
-  color: #222;
   cursor: pointer;
+  color: white;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-decoration: none;
+  user-select: none;
+  transition: color 0.3s ease;
+  margin-left: 20px; /* adds space from the left edge of header */
+  outline: none; /* REMOVE default outline */
+}
+
+.logo:hover {
+  color: #ffd54f;
+}
+
+/* Remove blue outline on mouse click/focus */
+.logo:focus {
+  outline: none;
+}
+
+/* Show custom outline only on keyboard focus */
+.logo:focus-visible {
+  outline: 2px solid #ffd54f;
+  outline-offset: 2px;
+}
+
+
+/* Nav center - desktop menu */
+.nav-center {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.logo {
+  outline: none;
+}
+
+.logo:focus-visible {
+  outline: 2px solid #ffd54f;
+  outline-offset: 2px;
+}
+
+.logo:hover {
+  color: #ffd54f;
 }
 
 .logo-icon {
   margin-right: 8px;
-  color: #2a75f3;
-  font-size: 1.6rem;
+  font-size: 1.8rem;
 }
 
-.logo-text {
-  white-space: nowrap;
-}
-
-/* ====== Desktop Nav ====== */
+/* Nav center - desktop menu */
 .nav-center {
-  flex: 1;
+  flex-grow: 1;
   display: flex;
   justify-content: center;
 }
 
 .nav-links {
   display: flex;
-  gap: 1.5rem;
+  gap: 25px;
 }
 
 .nav-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.95rem;
-  padding: 6px 0;
-  color: #333;
-  transition: color 0.3s;
-}
-
-.nav-item:hover {
-  color: #2a75f3;
-}
-
-/* ====== Desktop Login Button ====== */
-.nav-right .login-btn {
-  background: #2a75f3;
   color: white;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  gap: 6px;
+  padding: 8px 12px;
+  border: none; /* no border */
+  border-radius: 4px;
+  outline: none; /* remove default outline */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Remove blue outline on mouse click/focus */
+.nav-item:focus {
+  outline: none;
+}
+
+/* Custom focus style only for keyboard users */
+.nav-item:focus-visible {
+  outline: 2px solid #ffd54f;
+  outline-offset: 2px;
+}
+
+.nav-item:hover,
+.nav-item:focus-visible {
+  background-color: transparent;
+  color: #ffd54f;
+  text-decoration: underline;
+}
+
+
+/* Login button */
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.login-btn {
+  background-color: #ffd54f;
   border: none;
-  padding: 0.45rem 1rem;
+  padding: 8px 15px;
+  font-weight: 600;
+  border-radius: 20px;
+  color: #2c3e50;
   display: flex;
   align-items: center;
   gap: 6px;
-  border-radius: 4px;
-  font-size: 0.9rem;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: background-color 0.3s ease;
 }
 
-.nav-right .login-btn:hover {
-  background: #1f5ed1;
+.login-btn svg {
+  font-size: 1.1rem;
 }
 
-/* ====== Mobile Menu Toggle ====== */
+.login-btn:hover,
+.login-btn:focus {
+  background-color: #fbc02d;
+}
+
+/* Mobile menu toggle */
 .mobile-menu-toggle {
-  display: none;
-  font-size: 1.5rem;
-  background: none;
+  background: transparent;
   border: none;
-  color: #333;
+  color: white;
+  font-size: 1.8rem;
   cursor: pointer;
-  z-index: 1001; /* Ensure toggle stays above menu */
+  display: none;
 }
 
-/* ====== Mobile Menu ====== */
+/* Mobile Menu Overlay */
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+}
+
+/* Mobile Menu */
 .mobile-menu {
   position: fixed;
-  top: 0;
-  right: -100%;
-  width: 80%;
-  height: 100%;
-  background: white;
-  box-shadow: -2px 0 10px rgba(0,0,0,0.1);
-  transition: right 0.3s ease-in-out;
-  padding: 1rem;
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
+  top: 60px;
+  right: -300px;
+  width: 260px;
+  height: calc(100vh - 60px);
+  background: #357ABD;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  z-index: 999;
+  transition: right 0.3s ease;
+  overflow-y: auto;
 }
 
-.mobile-menu.open {
+.mobile-menu.active {
   right: 0;
 }
 
-.mobile-nav-links {
-  list-style: none;
+.mobile-menu-content {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  height: 100%;
+  justify-content: space-between;
 }
 
-.mobile-nav-links li {
-  font-size: 1.1rem;
-  padding: 0.5rem 0;
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
-.mobile-nav-links a:hover {
-  color: #2a75f3;
-}
-
-.mobile-login-section {
-  margin-top: auto;
-}
-
-.mobile-login-section .login-btn {
-  width: 100%;
-  background: #2a75f3;
+.mobile-nav-item {
   color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+  outline: none; /* remove default outline */
+}
+
+/* Remove blue outline on mouse click/focus for mobile nav */
+.mobile-nav-item:focus {
+  outline: none;
+}
+
+/* Custom focus style only for keyboard users on mobile nav */
+.mobile-nav-item:focus-visible {
+  outline: 2px solid #ffd54f;
+  outline-offset: 2px;
+}
+
+.mobile-nav-item:hover {
+  background-color: #ffd54f;
+  color: #2c3e50;
+}
+
+.mobile-nav-icon {
+  font-size: 1.3rem;
+}
+
+.mobile-nav-arrow {
+  margin-left: auto;
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+.mobile-login-btn {
+  background-color: #ffd54f;
   border: none;
-  padding: 0.6rem;
-  font-size: 1rem;
-  border-radius: 4px;
+  padding: 12px;
+  border-radius: 25px;
+  font-weight: 700;
+  color: #2c3e50;
   cursor: pointer;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  transition: background-color 0.3s ease;
 }
 
-.mobile-login-section .login-btn:hover {
-  background: #1f5ed1;
+.mobile-login-btn:hover {
+  background-color: #fbc02d;
 }
 
-/* ====== Responsive Breakpoints ====== */
+.mobile-login-icon {
+  font-size: 1.2rem;
+}
+
+.mobile-menu-footer {
+  margin-top: 30px;
+  color: white;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.mobile-menu-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.mobile-brand-icon {
+  font-size: 1.6rem;
+}
+
+.mobile-menu-tagline {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* Responsive: show mobile toggle on smaller screens */
 @media (max-width: 1024px) {
   .nav-center,
   .nav-right {
     display: none;
   }
-
   .mobile-menu-toggle {
     display: block;
-  }
-}
-
-@media (max-width: 480px) {
-  .header {
-    padding: 0.8rem 1rem;
-  }
-
-  .logo-text {
-    font-size: 1.2rem;
   }
 }

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "./Navbar.css";
 import {
   FaGraduationCap,
@@ -17,71 +17,42 @@ import {
 const Navbar = ({ onLoginClick }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const location = useLocation();
 
-  // Handle scroll effect
   useEffect(() => {
+    const isHomePage = location.pathname.toLowerCase() === "/home";
+
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      if (isHomePage) {
+        setIsScrolled(window.scrollY > 50);
+      } else {
+        setIsScrolled(true);
+      }
     };
+
+    // Set initial scroll state
+    handleScroll();
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [location.pathname]);
 
-  // Handle window resize and zoom to manage mobile view
   useEffect(() => {
     const handleResize = () => {
-      // Get the actual viewport width (accounts for zoom)
       const viewportWidth = window.innerWidth;
-      
-      // Close mobile menu if viewport becomes wide enough
       if (viewportWidth > 1024 && isMobileMenuOpen) {
         setIsMobileMenuOpen(false);
       }
     };
-
-    // Initial check
     handleResize();
-    
     window.addEventListener('resize', handleResize);
     window.addEventListener('orientationchange', handleResize);
-    
     return () => {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('orientationchange', handleResize);
     };
   }, [isMobileMenuOpen]);
 
-  // Toggle mobile menu
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
-
-  // Close mobile menu
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-  };
-
-  // Handle clicks outside menu
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (isMobileMenuOpen && !event.target.closest('.header') && !event.target.closest('.mobile-menu')) {
-        closeMobileMenu();
-      }
-    };
-
-    if (isMobileMenuOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-      document.addEventListener('touchstart', handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('touchstart', handleClickOutside);
-    };
-  }, [isMobileMenuOpen]);
-
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     if (isMobileMenuOpen) {
       const scrollY = window.scrollY;
@@ -99,7 +70,6 @@ const Navbar = ({ onLoginClick }) => {
         window.scrollTo(0, parseInt(scrollY || '0') * -1);
       }
     }
-
     return () => {
       document.body.style.position = '';
       document.body.style.top = '';
@@ -108,20 +78,31 @@ const Navbar = ({ onLoginClick }) => {
     };
   }, [isMobileMenuOpen]);
 
-  // Handle escape key
   useEffect(() => {
     const handleEscape = (event) => {
       if (event.key === 'Escape' && isMobileMenuOpen) {
-        closeMobileMenu();
+        setIsMobileMenuOpen(false);
       }
     };
-
     document.addEventListener('keydown', handleEscape);
     return () => document.removeEventListener('keydown', handleEscape);
   }, [isMobileMenuOpen]);
 
+  useEffect(() => {
+    // Close mobile menu on route change
+    setIsMobileMenuOpen(false);
+  }, [location]);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
+
   const navItems = [
-    { to: "/", icon: FaHome, text: "Home" },
+    { to: "/home", icon: FaHome, text: "Home" },
     { to: "/about", icon: FaInfoCircle, text: "About" },
     { to: "/courses", icon: FaBook, text: "Courses" },
     { to: "/admissions", icon: FaUsers, text: "Admissions" },
@@ -131,49 +112,44 @@ const Navbar = ({ onLoginClick }) => {
 
   const handleLoginClick = () => {
     closeMobileMenu();
-    if (onLoginClick) {
-      onLoginClick();
-    }
+    if (onLoginClick) onLoginClick();
   };
 
   return (
     <>
       <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
         {/* Logo Section */}
-        <div className="logo" onClick={closeMobileMenu}>
+        <Link to="/home" className="logo" onClick={closeMobileMenu} aria-label="Go to Home">
           <FaGraduationCap className="logo-icon" />
-          <span className="logo-text">CollegeFunda</span>
-        </div>
+        <span className="logo-text">CollegeFunda</span>
+
+        </Link>
 
         {/* Desktop Navigation */}
-        <div className="nav-center">
-          <nav className="nav-links">
-            {navItems.map((item, index) => {
-              const IconComponent = item.icon;
-              return (
-                <Link 
-                  key={index}
-                  to={item.to} 
-                  className="nav-item"
-                >
-                  <IconComponent /> 
-                  <span>{item.text}</span>
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
+        <nav className="nav-center">
+          {navItems.map(({ to, icon: IconComponent, text }, index) => (
+            <Link
+              key={index}
+              to={to}
+              className="nav-item"
+              onClick={closeMobileMenu}
+            >
+              <IconComponent />
+              <span>{text}</span>
+            </Link>
+          ))}
+        </nav>
 
         {/* Desktop Login Button */}
         <div className="nav-right">
-          <button onClick={handleLoginClick} className="login-btn">
-            <FaLock /> 
+          <button onClick={handleLoginClick} className="login-btn" aria-label="Login">
+            <FaLock />
             <span>Login</span>
           </button>
         </div>
 
         {/* Mobile Menu Toggle */}
-        <button 
+        <button
           className={`mobile-menu-toggle ${isMobileMenuOpen ? 'active' : ''}`}
           onClick={toggleMobileMenu}
           aria-label="Toggle mobile menu"
@@ -184,47 +160,33 @@ const Navbar = ({ onLoginClick }) => {
       </header>
 
       {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
-        <div 
-          className="mobile-menu-overlay" 
-          onClick={closeMobileMenu}
-        />
-      )}
+      {isMobileMenuOpen && <div className="mobile-menu-overlay" onClick={closeMobileMenu} />}
 
       {/* Mobile Dropdown Menu */}
       <div className={`mobile-menu ${isMobileMenuOpen ? 'active' : ''}`}>
-        <div className="mobile-menu-content">
-          {/* Mobile Navigation Links */}
-          <nav className="mobile-nav-links">
-            {navItems.map((item, index) => {
-              const IconComponent = item.icon;
-              return (
-                <Link 
-                  key={index}
-                  to={item.to} 
-                  className="mobile-nav-item"
-                  onClick={closeMobileMenu}
-                >
-                  <IconComponent className="mobile-nav-icon" />
-                  <span className="mobile-nav-text">{item.text}</span>
-                  <div className="mobile-nav-arrow">→</div>
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Mobile Login Button */}
-          <div className="mobile-login-section">
-            <button 
-              onClick={handleLoginClick} 
-              className="mobile-login-btn"
+        <nav className="mobile-menu-content">
+          {navItems.map(({ to, icon: IconComponent, text }, index) => (
+            <Link
+              key={index}
+              to={to}
+              className="mobile-nav-item"
+              onClick={closeMobileMenu}
             >
-              <FaLock className="mobile-login-icon" />
-              <span>Login to Account</span>
-            </button>
-          </div>
+              <IconComponent className="mobile-nav-icon" />
+              <span className="mobile-nav-text">{text}</span>
+              <div className="mobile-nav-arrow">→</div>
+            </Link>
+          ))}
 
-          {/* Mobile Menu Footer */}
+          <button
+            onClick={handleLoginClick}
+            className="mobile-login-btn"
+            aria-label="Login to Account"
+          >
+            <FaLock className="mobile-login-icon" />
+            <span>Login to Account</span>
+          </button>
+
           <div className="mobile-menu-footer">
             <div className="mobile-menu-brand">
               <FaGraduationCap className="mobile-brand-icon" />
@@ -232,7 +194,7 @@ const Navbar = ({ onLoginClick }) => {
             </div>
             <p className="mobile-menu-tagline">Your Gateway to Higher Education</p>
           </div>
-        </div>
+        </nav>
       </div>
     </>
   );

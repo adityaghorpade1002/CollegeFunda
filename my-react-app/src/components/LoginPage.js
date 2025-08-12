@@ -1,67 +1,140 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { FaTimes, FaEnvelope, FaLock } from "react-icons/fa";
 import "./LoginPage.css";
 
 const LoginPage = ({ onClose, onOpenRegister }) => {
-  const [email, setEmail] = useState("");
-  const [showPopup, setShowPopup] = useState(false);
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
 
-  const handleLoginSubmit = (e) => {
-    e.preventDefault();
-    // Here you can add actual login API call
-    setShowPopup(true); // Show thank you popup after submit
+  const [errors, setErrors] = useState({});
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    setErrors((prev) => ({ ...prev, [name]: "" }));
   };
+
+  const validate = () => {
+    const newErrors = {};
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required.";
+    } else if (!emailRegex.test(formData.email.trim())) {
+      newErrors.email = "Please enter a valid email address.";
+    }
+
+    if (!formData.password) {
+      newErrors.password = "Password is required.";
+    } else if (formData.password.length < 6) {
+      newErrors.password = "Password must be at least 6 characters.";
+    }
+
+    return newErrors;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+
+    setErrors({});
+    console.log("Login Data:", formData);
+    // TODO: Add login action
+  };
+
+  useEffect(() => {
+    document.body.classList.add("modal-open");
+    return () => {
+      document.body.classList.remove("modal-open");
+    };
+  }, []);
 
   return (
     <div className="login-modal">
       <div className="login-container">
-        {/* Left Side */}
+        {/* Left panel */}
         <div className="login-left">
-          <div className="logo-icon">🎓</div>
-          <h1>CollegeFunda</h1>
-          <p className="subtitle">Your Gateway to Higher Education</p>
-          <h2>Welcome Back!</h2>
+          <div className="logo-section">
+            <div className="logo-icon">🎓</div>
+            <h1>CollegeFunda</h1>
+            <p>Your Gateway to Higher Education</p>
+          </div>
+          <h3>Welcome Back!</h3>
           <p className="description">
             Login to check your status, view applications, and more.
           </p>
         </div>
 
-        {/* Right Side */}
+        {/* Right panel */}
         <div className="login-right">
-          <button className="close-btn" onClick={onClose}>
+          <button
+            className="close-btn"
+            onClick={onClose}
+            aria-label="Close login form"
+          >
             <FaTimes />
           </button>
-          <h2>Student Login</h2>
-          <p className="form-subtitle">Enter your credentials to continue</p>
 
-          <form onSubmit={handleLoginSubmit}>
+          <div className="login-header">
+            <div className="login-icon">👤</div>
+            <h2>Student Login</h2>
+            <p className="form-subtitle">Enter your credentials to continue</p>
+          </div>
+
+          <form onSubmit={handleSubmit} noValidate>
             <div className="input-group">
               <FaEnvelope className="input-icon" />
               <input
                 type="email"
+                name="email"
                 placeholder="Email Address *"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
+                value={formData.email}
+                onChange={handleChange}
+                className={errors.email ? "error" : ""}
+                aria-describedby="emailError"
               />
+              {errors.email && (
+                <span id="emailError" className="error-text">
+                  {errors.email}
+                </span>
+              )}
             </div>
+
             <div className="input-group">
               <FaLock className="input-icon" />
-              <input type="password" placeholder="Password *" required />
+              <input
+                type="password"
+                name="password"
+                placeholder="Password *"
+                value={formData.password}
+                onChange={handleChange}
+                className={errors.password ? "error" : ""}
+                aria-describedby="passwordError"
+              />
+              {errors.password && (
+                <span id="passwordError" className="error-text">
+                  {errors.password}
+                </span>
+              )}
             </div>
 
             <p className="register-text">
-              Don’t have an account?{" "}
-              <span
-                className="register-link"
-                onClick={() => {
-                  onClose();
-                  onOpenRegister();
-                }}
-              >
-                Register Now
-              </span>
-            </p>
+  Don’t have an account?{" "}
+  <a href="#register" className="register-link" onClick={onOpenRegister}>
+    Register Now
+  </a>
+</p>
+
 
             <button type="submit" className="login-btn">
               LOGIN
@@ -69,25 +142,6 @@ const LoginPage = ({ onClose, onOpenRegister }) => {
           </form>
         </div>
       </div>
-
-      {/* Thank You Popup */}
-      {showPopup && (
-        <div className="popup-overlay">
-          <div className="popup-content">
-            <h2>✅ Welcome!</h2>
-            <p>Thank you <strong>{email}</strong> for logging in.</p>
-            <button
-              className="popup-close-btn"
-              onClick={() => {
-                setShowPopup(false);
-                onClose(); // Close login modal after popup
-              }}
-            >
-              OK
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
