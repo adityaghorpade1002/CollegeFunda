@@ -107,7 +107,6 @@
   justify-content: center;
 }
 
-
 /* Rest of the form styling */
 
 .right-panel h2 {
@@ -285,6 +284,7 @@ input[type="tel"]:focus {
     border-radius: 0 0 15px 15px;
   }
 }
+
 /* Red border on error inputs */
 input.error,
 input.error:focus,
@@ -342,4 +342,36 @@ input,
 .terms-checkbox.error input[type="checkbox"] {
   outline: 2px solid #e63946;
   outline-offset: 2px;
+}
+
+/* Mobile friendly adjustments for small screens */
+@media (max-width: 700px) {
+  .register-container {
+    flex-direction: column; /* stack panels vertically */
+    width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+    overflow-y: auto;
+  }
+
+  .left-panel {
+    display: none; /* hide left panel */
+  }
+
+  .right-panel {
+    flex: none;
+    width: 100%;
+    height: 100vh; /* take full height */
+    border-radius: 0;
+    padding: 30px 20px;
+  }
+
+  /* Adjust modal overlay to take full screen */
+  .modal-overlay {
+    top: 0;
+    height: 100vh;
+    padding: 0;
+    align-items: center; /* center vertically */
+  }
 }

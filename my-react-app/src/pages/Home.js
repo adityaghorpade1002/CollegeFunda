@@ -98,7 +98,7 @@ const Home = () => {
       <RankingsHeaderV2 />
       <StudyGoals />
       <CollegeSearch />
-      <CollegesDirectory />
+      {/* <CollegesDirectory /> */}
       <TopUniversities />
       <TopStudyPlaces />
 

@@ -20,7 +20,7 @@ const Navbar = ({ onLoginClick }) => {
   const location = useLocation();
 
   useEffect(() => {
-    const isHomePage = location.pathname.toLowerCase() === "/home";
+    const isHomePage = location.pathname.toLowerCase() === "/" || location.pathname.toLowerCase() === "/home";
 
     const handleScroll = () => {
       if (isHomePage) {
@@ -39,12 +39,10 @@ const Navbar = ({ onLoginClick }) => {
 
   useEffect(() => {
     const handleResize = () => {
-      const viewportWidth = window.innerWidth;
-      if (viewportWidth > 1024 && isMobileMenuOpen) {
+      if (window.innerWidth > 1024 && isMobileMenuOpen) {
         setIsMobileMenuOpen(false);
       }
     };
-    handleResize();
     window.addEventListener('resize', handleResize);
     window.addEventListener('orientationchange', handleResize);
     return () => {
@@ -89,8 +87,8 @@ const Navbar = ({ onLoginClick }) => {
   }, [isMobileMenuOpen]);
 
   useEffect(() => {
-    // Close mobile menu on route change
     setIsMobileMenuOpen(false);
+    window.scrollTo(0, 0);
   }, [location]);
 
   const toggleMobileMenu = () => {
@@ -102,7 +100,7 @@ const Navbar = ({ onLoginClick }) => {
   };
 
   const navItems = [
-    { to: "/home", icon: FaHome, text: "Home" },
+    { to: "/", icon: FaHome, text: "Home" },
     { to: "/about", icon: FaInfoCircle, text: "About" },
     { to: "/courses", icon: FaBook, text: "Courses" },
     { to: "/admissions", icon: FaUsers, text: "Admissions" },
@@ -119,10 +117,9 @@ const Navbar = ({ onLoginClick }) => {
     <>
       <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
         {/* Logo Section */}
-        <Link to="/home" className="logo" onClick={closeMobileMenu} aria-label="Go to Home">
+        <Link to="/" className="logo" onClick={closeMobileMenu} aria-label="Go to Home">
           <FaGraduationCap className="logo-icon" />
-        <span className="logo-text">CollegeFunda</span>
-
+          <span className="logo-text">CollegeFunda</span>
         </Link>
 
         {/* Desktop Navigation */}
