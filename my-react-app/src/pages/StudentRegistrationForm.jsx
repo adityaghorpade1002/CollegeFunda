@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import "./StudentRegistrationForm.css";
 
 export default function StudentRegistrationForm() {
@@ -13,15 +13,40 @@ export default function StudentRegistrationForm() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Registration Data:", formData);
-    setSuccess(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    setTimeout(() => {
-      setSuccess(false);
-      setFormData({});
-    }, 3000);
+
+    try {
+      const response = await fetch("http://localhost:5000/api/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        // Ensure boolean values & empty strings are handled
+        body: JSON.stringify({
+          ...formData,
+          terms: !!formData.terms,
+          newsletter: !!formData.newsletter,
+        }),
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        setSuccess(true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        // Reset form after success
+        setTimeout(() => {
+          setSuccess(false);
+          setFormData({});
+        }, 3000);
+      } else {
+        alert("Registration failed: " + result.message);
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      alert("Something went wrong.");
+    }
   };
 
   return (
@@ -86,7 +111,7 @@ function FormGroup({ label, name, type = "text", required, value, onChange, opti
         <select id={name} name={name} required={required} value={value} onChange={onChange}>
           <option value="">Select {label}</option>
           {options.map((opt, idx) => (
-            <option value={opt.toLowerCase().replace(/ /g, "-")} key={idx}>
+            <option value={opt} key={idx}>
               {opt}
             </option>
           ))}

@@ -1,93 +1,126 @@
-/* Fully Transparent Header */
+/* === Global Theme Colors === */
+:root {
+  --primary-color: #667eea; /* Soft Indigo */
+  --secondary-color: #764ba2; /* Deep Purple */
+  --accent-color: #ffb347; /* Warm Orange */
+  --text-light: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.75);
+}
+
+/* === Navbar Container === */
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 20px;
-  background: transparent !important;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  position: absolute;
+  padding: 7px 40px;
+  background: rgba(102, 126, 234, 0.15); /* Light tinted glass */
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  position: sticky; /* Stays at top on scroll */
   top: 0;
   left: 0;
   width: 100%;
   z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* Logo */
+/* === Logo === */
 .logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  margin-top: 10px;
+}
+.logo-icon {
+  font-size: 48px;
+  color: #fff;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
 }
 
 .logo-text {
-  font-size: 22px;
-  font-weight: bold;
-  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
 }
 
 .logo-icon {
-  color: white;
-  font-size: 26px;
+  color: var(--accent-color);
+  font-size: 28px;
+  filter: drop-shadow(0px 2px 4px rgba(255, 179, 71, 0.4));
 }
 
-/* Navigation Links */
+/* === Navigation Links === */
 .nav-links {
   display: flex;
-  gap: 20px;
+  gap: 25px;
   align-items: center;
 }
 
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   text-decoration: none;
-  color: white;
-  font-weight: bold;
+  color: #000; /* Black text */
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+/* Icon Colors on Hover */
+.nav-item svg {
+  font-size: 18px;
+  color: #000; /* Black icons */
   transition: color 0.3s ease;
 }
 
-.nav-item:hover {
-  color: orange;
+.nav-item:hover svg {
+  color: var(--accent-color);
 }
 
-/* Right Section */
+/* === Right Section === */
 .nav-right {
   display: flex;
   align-items: center;
   gap: 20px;
 }
 
-/* Login Button */
+/* === Login Button === */
 .login-btn {
-  background: transparent;
-  border: 2px solid orange;
-  padding: 8px 15px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border: none;
+  padding: 10px 18px;
   color: white;
   font-weight: bold;
-  border-radius: 5px;
+  border-radius: 25px;
   cursor: pointer;
-  transition: all 0.3s ease;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  box-shadow: 0 4px 14px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
 }
+
 .login-btn:hover {
-  background: orange;
-  color: white;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 18px rgba(102, 126, 234, 0.6);
 }
 
-/* Icons in Nav (white default → orange hover) */
-.nav-item svg, 
-.logo-icon, 
-.login-btn svg {
-  font-size: 18px;
-  color: white;
-  transition: color 0.3s ease;
-}
-
-.nav-item:hover svg {
-  color: orange;
+/* === Responsive Design === */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* Can be replaced with hamburger menu logic */
+  }
 }

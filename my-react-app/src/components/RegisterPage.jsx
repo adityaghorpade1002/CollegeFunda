@@ -1,32 +1,36 @@
 import React, { useState } from "react";
-
-import "./RegisterPage.css";
+import { useNavigate } from "react-router-dom";
+import "./register.css";
+import { register } from "../api/register";
 import {
   FaFileAlt, FaGraduationCap, FaClock, FaCertificate, FaCalendarAlt,
   FaUser, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaBookOpen, FaTimes
 } from "react-icons/fa";
 
-const RegisterPage = ({ onClose, setShowLogin }) => {
+// Import the LoginPage component
+import LoginPage from "./LoginPage";
+
+const RegisterPage = () => {
+  const navigate = useNavigate();
+  const [apiResponse, setApiResponse] = useState(null);
   const [formData, setFormData] = useState({
-    fullName: '',
+    firstname: '',
     email: '',
-    mobile: '',
+    phone: '',
     city: '',
     gender: '',
-    course: ''
+    course_interested: ''
   });
 
- const handleSubmit = (e) => {
-  e.preventDefault();
-  const container = document.querySelector('.register-container');
-  container.classList.add('success-animation');
+  // Local state to toggle between Register and Login
+  const [showLogin, setShowLogin] = useState(false);
 
-  setTimeout(() => {
-    alert(`Registration successful! Welcome ${formData.fullName}!\n\nYour details have been submitted successfully.`);
-    container.classList.remove('success-animation');
-    onClose(); // 👈 close the registration modal after clicking OK
-  }, 1000);
+   const handleSubmit = async (e) => {
+  e.preventDefault();
+  const resp = await register(formData);
+  setApiResponse(resp); // Store success or error message
 };
+
 
 
   const handleInputChange = (e) => {
@@ -36,13 +40,21 @@ const RegisterPage = ({ onClose, setShowLogin }) => {
     });
   };
 
+  const [isOpen, setIsOpen] = useState(true);
+
+// At top-level before return
+if (!isOpen) return null;
+  // Show login if toggled
+  if (showLogin) return <LoginPage />;
+
   return (
     <div className="registration-modal">
       <div className="register-container">
-        {/* Close Button */}
-        <button className="close-btn" onClick={onClose}>
-          <FaTimes />
-        </button>
+      <button
+  className="close-btn-register"
+  onClick={() => navigate("/")}
+ >x
+</button>
 
         {/* Left Panel */}
         <div className="register-left">
@@ -107,13 +119,26 @@ const RegisterPage = ({ onClose, setShowLogin }) => {
                 <FaUser />
                 <input
                   type="text"
-                  name="fullName"
-                  placeholder="Full Name *"
+                  name="firstname"
+                  placeholder="First Name *"
                   required
-                  value={formData.fullName}
+                  value={formData.firstname}
                   onChange={handleInputChange}
                 />
               </div>
+              <div className="form-field">
+                <FaUser />
+                <input
+                  type="text"
+                  name="lastname"
+                  placeholder="Last Name *"
+                  required
+                  value={formData.lasttname}
+                  onChange={handleInputChange}
+                />
+              </div>
+              </div>
+              
               <div className="form-field">
                 <FaEnvelope />
                 <input
@@ -124,30 +149,17 @@ const RegisterPage = ({ onClose, setShowLogin }) => {
                   value={formData.email}
                   onChange={handleInputChange}
                 />
-              </div>
             </div>
 
             <div className="form-row">
               <div className="form-field">
-                <span className="country-code">+91</span>
                 <FaPhoneAlt />
                 <input
                   type="tel"
-                  name="mobile"
+                  name="phone"
                   placeholder="Mobile Number *"
                   required
-                  value={formData.mobile}
-                  onChange={handleInputChange}
-                />
-              </div>
-              <div className="form-field">
-                <FaMapMarkerAlt />
-                <input
-                  type="text"
-                  name="city"
-                  placeholder="City You Live In *"
-                  required
-                  value={formData.city}
+                  value={formData.phone}
                   onChange={handleInputChange}
                 />
               </div>
@@ -159,34 +171,18 @@ const RegisterPage = ({ onClose, setShowLogin }) => {
                   <FaUser style={{ marginRight: '8px' }} /> Gender *
                 </span>
                 <div style={{ display: 'flex', gap: '20px' }}>
-                  <label>
-                    <input
-                      type="radio"
-                      name="gender"
-                      value="Male"
-                      checked={formData.gender === "Male"}
-                      onChange={handleInputChange}
-                      required
-                    /> Male
-                  </label>
-                  <label>
-                    <input
-                      type="radio"
-                      name="gender"
-                      value="Female"
-                      checked={formData.gender === "Female"}
-                      onChange={handleInputChange}
-                    /> Female
-                  </label>
-                  <label>
-                    <input
-                      type="radio"
-                      name="gender"
-                      value="Other"
-                      checked={formData.gender === "Other"}
-                      onChange={handleInputChange}
-                    /> Other
-                  </label>
+                  {["Male", "Female", "Other"].map((g) => (
+                    <label key={g}>
+                      <input
+                        type="radio"
+                        name="gender"
+                        value={g}
+                        checked={formData.gender === g}
+                        onChange={handleInputChange}
+                        required
+                      /> {g}
+                    </label>
+                  ))}
                 </div>
               </label>
             </div>
@@ -195,10 +191,10 @@ const RegisterPage = ({ onClose, setShowLogin }) => {
               <FaBookOpen />
               <input
                 type="text"
-                name="course"
+                name="course_interested"
                 placeholder="Course Interested In *"
                 required
-                value={formData.course}
+                value={formData.course_interested}
                 onChange={handleInputChange}
               />
             </div>
@@ -213,11 +209,8 @@ const RegisterPage = ({ onClose, setShowLogin }) => {
             <p className="login-link">
               Already Registered?{" "}
               <span
-                onClick={() => {
-                  onClose();           // Close Register modal
-                  setShowLogin(true); // Open Login modal
-                }}
                 style={{ color: "#667eea", cursor: "pointer" }}
+                onClick={() => setShowLogin(true)}
               >
                 Click Here To Login.
               </span>
@@ -225,9 +218,28 @@ const RegisterPage = ({ onClose, setShowLogin }) => {
 
             <button type="submit" className="submit-btn">SUBMIT</button>
           </form>
+       {apiResponse && (
+  <div 
+    style={{
+      marginBottom: "15px",
+      padding: "10px",
+      borderRadius: "6px",
+      backgroundColor: apiResponse.success ? "#d4edda" : "#f8d7da",
+      color: apiResponse.success ? "#155724" : "#721c24",
+      border: apiResponse.success ? "1px solid #c3e6cb" : "1px solid #f5c6cb"
+    }}
+  >
+    {apiResponse.message}
+  </div>
+)}
         </div>
+
+
+
       </div>
+
     </div>
+    
   );
 };
 

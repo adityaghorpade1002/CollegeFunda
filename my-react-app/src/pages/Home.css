@@ -174,7 +174,7 @@
 /* Wrapper that holds the background image */
 .placement-wrapper {
   width: 100%;
-  background-image: url('E:\react1\my-react-app\public\images\background.jpeg'); /* Replace with your actual image URL */
+  background-image: url('background.jpeg'); /* Replace with your actual image URL */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

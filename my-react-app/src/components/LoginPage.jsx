@@ -1,13 +1,16 @@
 // LoginPage.jsx
 import React, { useState } from "react";
-import "./RegisterPage.css"; // Reuse same styles
+import "./LoginPage.css";
 import { FaGraduationCap, FaEnvelope, FaLock, FaTimes } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
-const LoginPage = ({ onClose, setShowRegister }) => {
+const LoginPage = ({ setShowRegister, setShowLogin }) => {
   const [loginData, setLoginData] = useState({
     email: '',
     password: ''
   });
+
+  const navigate = useNavigate();
 
   const handleLoginChange = (e) => {
     setLoginData({
@@ -19,16 +22,26 @@ const LoginPage = ({ onClose, setShowRegister }) => {
   const handleLoginSubmit = (e) => {
     e.preventDefault();
     alert(`Login Successful!\nWelcome back, ${loginData.email}`);
+    navigate("/"); 
+  };
+
+  // Close button handler — hide login and store flag
+  const handleClose = () => {
+    sessionStorage.setItem("loginClosed", "true"); // store flag in session
+    if (setShowLogin) {
+      setShowLogin(false); // close modal if opened as modal
+    } else {
+      navigate("/"); // fallback redirect
+    }
   };
 
   return (
-    <div className="registration-modal">
+    <div className="login-page-wrapper">
       <div className="register-container">
-        <button className="close-btn" onClick={onClose}>
+        <button className="close-btn" onClick={handleClose}>
           <FaTimes />
         </button>
 
-        {/* Left Panel */}
         <div className="register-left">
           <div className="left-content">
             <div className="brand-section">
@@ -47,10 +60,12 @@ const LoginPage = ({ onClose, setShowRegister }) => {
           </div>
         </div>
 
-        {/* Right Panel */}
         <div className="register-right">
           <div className="register-header">
-            <img src="https://cdn-icons-png.flaticon.com/512/929/929564.png" alt="icon" />
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/929/929564.png"
+              alt="icon"
+            />
             <div>
               <h2>Student Login</h2>
               <p>Enter your credentials to continue</p>
@@ -85,15 +100,11 @@ const LoginPage = ({ onClose, setShowRegister }) => {
             <p className="login-link">
               Don’t have an account?{" "}
               <span
-  onClick={() => {
-    onClose();             // Close the Login modal
-    setShowRegister(true); // Open the Register modal
-  }}
-  style={{ color: "#667eea", cursor: "pointer" }}
->
-  Register Now
-</span>
-
+                onClick={() => navigate("/register")}
+                style={{ color: "#667eea", cursor: "pointer" }}
+              >
+                Register Now
+              </span>
             </p>
 
             <button type="submit" className="submit-btn">LOGIN</button>
