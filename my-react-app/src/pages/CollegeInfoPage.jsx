@@ -20,6 +20,7 @@ import Hostel  from "./Hostel";
 import Faculty  from "./Faculty";
 
 
+
 import { Info as InfoIcon, BookOpen, UserCheck, Star as StarIcon, Layers, TrendingUp, Briefcase, Award, Image, Gift, Users, Home } from "lucide-react";
 
 
@@ -93,6 +94,8 @@ export default function CollegeInfoPage() {
          {(showAll || activeTab === "Info") && (
   <Info university={university} activeTab={activeTab} showAll={showAll} />
 )}
+
+
 
         {(showAll || activeTab === "Courses & Fees") && (
 

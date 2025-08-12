@@ -1,14 +1,13 @@
 .rankings-header-v2 {
   padding: 60px 20px;
-  background-color: rgba(0, 0, 0, 0.5); /* dark overlay */
+  background-color: rgba(0, 0, 0, 0.5);
   color: white;
   text-align: center;
-  min-height: 400px; /* You can adjust this as needed */
+  min-height: 400px;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
-
 
 .header-content-v2 {
   max-width: 800px;
@@ -29,6 +28,7 @@
   display: flex;
   justify-content: center;
   margin-top: 30px;
+  flex-wrap: wrap; /* Helps in mobile view */
 }
 
 .search-input {
@@ -104,4 +104,60 @@
   bottom: 0;
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 999;
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
+@media (max-width: 768px) {
+  .main-title-v2 {
+    font-size: 1.8rem;
+  }
+
+  .subtitle-v2 {
+    font-size: 1rem;
+  }
+
+  .search-input {
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+
+  .search-btn {
+    width: 100%;
+    border-radius: 4px;
+  }
+
+  .elastic-search {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .search-drawer {
+    width: 100%; /* Full width on mobile */
+  }
+
+  .drawer-overlay {
+    right: 0; /* Adjust for full-width drawer */
+  }
+
+  .rankings-header-v2 {
+    padding: 40px 15px;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title-v2 {
+    font-size: 1.5rem;
+  }
+
+  .subtitle-v2 {
+    font-size: 0.9rem;
+  }
+
+  .rankings-header-v2 {
+    padding: 30px 10px;
+  }
 }

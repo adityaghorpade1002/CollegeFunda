@@ -12,7 +12,8 @@ h1 {
   font-size: 28px;
 }
 
-.filter-container, .advanced-filters {
+.filter-container,
+.advanced-filters {
   display: flex;
   gap: 15px;
   margin-bottom: 20px;
@@ -20,11 +21,12 @@ h1 {
   justify-content: center;
 }
 
-select, button {
+select,
+button {
   padding: 10px 18px;
   font-size: 14px;
   border: none;
-  border-radius: 25px; /* OVAL SHAPE */
+  border-radius: 25px;
   outline: none;
   cursor: pointer;
   transition: 0.3s ease-in-out;
@@ -67,7 +69,8 @@ button:hover {
   overflow: hidden;
 }
 
-.college-table th, .college-table td {
+.college-table th,
+.college-table td {
   border: none;
   padding: 12px 10px;
   text-align: center;
@@ -108,4 +111,67 @@ button:hover {
   font-size: 16px;
   color: #555;
   margin-top: 20px;
+}
+
+/* ========================= */
+/* Mobile Responsive Styles  */
+/* ========================= */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .filter-container,
+  .advanced-filters {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  select,
+  button {
+    width: 100%;
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+
+  .college-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .college-table th,
+  .college-table td {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .college-table td button {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 20px;
+  }
+
+  .filter-container,
+  .advanced-filters {
+    gap: 8px;
+  }
+
+  .college-table th,
+  .college-table td {
+    font-size: 11px;
+    padding: 6px;
+  }
+
+  .college-table td button {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
 }

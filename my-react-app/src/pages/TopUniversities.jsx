@@ -139,16 +139,9 @@ const universities = [
   },
 ];
 
-const TopUniversities = () => {
-  const rowRef = useRef(null);
-  const navigate = useNavigate();
 
-  const scrollRow = (ref, direction) => {
-    if (ref.current) {
-      const scrollAmount = direction === "left" ? -320 : 320;
-      ref.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
-    }
-  };
+const TopUniversities = () => {
+  const navigate = useNavigate();
 
   const goToCollegePage = (index) => {
     navigate(`/college/${index}`);
@@ -158,11 +151,7 @@ const TopUniversities = () => {
     <div className="top-universities">
       <h2>Top Universities/Colleges</h2>
       <div className="row-wrapper">
-        <button className="scroll-btn left" onClick={() => scrollRow(rowRef, "left")}>
-          &#10094;
-        </button>
-
-        <div className="university-cards" ref={rowRef}>
+        <div className="university-cards">
           {universities.map((u, index) => (
             <div
               key={index}
@@ -202,10 +191,6 @@ const TopUniversities = () => {
             </div>
           ))}
         </div>
-
-        <button className="scroll-btn right" onClick={() => scrollRow(rowRef, "right")}>
-          &#10095;
-        </button>
       </div>
     </div>
   );

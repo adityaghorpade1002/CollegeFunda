@@ -28,6 +28,7 @@ import Department from "./pages/Department";
 import Hostel from "./pages/Hostel";
 import Faculty from "./pages/Faculty";
 import CollegeSearch from "./pages/CollegeSearch";
+import CollegesDirectory  from  "./pages/CollegesDirectory";              
 
 import './App.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';

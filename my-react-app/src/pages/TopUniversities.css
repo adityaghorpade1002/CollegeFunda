@@ -8,16 +8,7 @@
   position: relative;
   display: flex;
   align-items: center;
-}
-
-.scroll-btn {
-  background: rgba(0, 0, 0, 0.6);
-  color: white;
-  border: none;
-  font-size: 2rem;
-  padding: 0.5rem;
-  cursor: pointer;
-  z-index: 1;
+  flex-wrap: nowrap;
 }
 
 .university-cards {
@@ -26,14 +17,14 @@
   scroll-behavior: smooth;
   gap: 1rem;
   padding: 1rem;
-
   scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none;  /* IE and Edge */
+  -ms-overflow-style: none; /* IE and Edge */
 }
 
 .university-cards::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, and Opera */
+  display: none; /* Chrome, Safari, Opera */
 }
+
 .university-card:hover {
   transform: scale(1.03);
   box-shadow: 0 6px 18px rgba(255, 255, 255, 0.2);
@@ -50,14 +41,13 @@
 }
 
 .university-name:hover {
-  color: #f97316; /* orange-500 */
+  color: #f97316;
   text-decoration: underline;
 }
 
-
 .card {
-  flex: 0 0 calc(25% - 1rem); /* 4 cards in 100% width with 1rem gap */
-  min-width: 280px;           /* consistent min size */
+  flex: 0 0 calc(25% - 1rem);
+  min-width: 280px;
   max-width: 280px;
   background-color: #1e1e1e;
   color: white;
@@ -76,20 +66,8 @@
 }
 
 .card-header {
-  height: 160px;
-  position: relative;
-}
-
-.card-header .overlay {
-  position: absolute;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.4);
-}
-
-
-.card-header {
-  position: relative;
   height: 150px;
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -98,9 +76,8 @@
 
 .card-header .overlay {
   position: absolute;
-  top: 0; left: 0;
-  right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
 }
 
 .badge {
@@ -138,7 +115,7 @@
 }
 
 .highlight {
-  color: #4ade80; /* green */
+  color: #4ade80;
   font-weight: bold;
 }
 
@@ -146,6 +123,7 @@
   color: #ccc;
   font-size: 0.85rem;
 }
+
 .card-footer {
   padding: 0.75rem 1rem;
   border-top: 1px solid #444;
@@ -154,20 +132,19 @@
   flex-direction: column;
   gap: 0.25rem;
 }
+
 .card-footer p {
   margin: 0;
   cursor: pointer;
-  color: #040200; /* Dark custom color */
+  color: #040200;
   transition: color 0.1s ease;
-  font-weight: bold; /* Makes the text bold */
+  font-weight: bold;
 }
-
 
 .card-footer p:hover {
-  color: #f92104; /* Darker orange on hover */
+  color: #f92104;
   text-decoration: underline;
 }
-
 
 .card-footer a {
   margin: 0;
@@ -182,3 +159,72 @@
   text-decoration: underline;
 }
 
+/* ====== RESPONSIVE DESIGN ====== */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .card {
+    flex: 0 0 calc(33.333% - 1rem);
+    min-width: 240px;
+    max-width: 240px;
+  }
+
+  .university-name {
+    font-size: 0.95rem;
+  }
+
+  .uni-name {
+    font-size: 0.95rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .top-universities {
+    padding: 1rem;
+  }
+
+  .card {
+    flex: 0 0 calc(80% - 1rem);
+    min-width: 220px;
+    max-width: 220px;
+  }
+
+  .university-cards {
+    gap: 0.75rem;
+  }
+
+  .uni-name {
+    font-size: 0.9rem;
+  }
+
+  .location {
+    font-size: 0.8rem;
+  }
+
+  .card-body {
+    font-size: 0.85rem;
+  }
+}
+
+/* Very Small Screens */
+@media (max-width: 480px) {
+  .card {
+    flex: 0 0 90%;
+    min-width: 200px;
+    max-width: 200px;
+  }
+
+  .badge {
+    font-size: 0.65rem;
+    padding: 1px 4px;
+  }
+
+  .card-body {
+    font-size: 0.8rem;
+  }
+
+  .card-footer {
+    font-size: 0.75rem;
+  }
+}

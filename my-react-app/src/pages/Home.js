@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+
 import StudyGoals from "./studygoal";
 import FeatureCards from "../pages/FeatureCards";
 import ad1 from "../assets/ad1.jpg";
@@ -13,6 +14,7 @@ import RankingsHeaderV2 from "../pages/RankingsHeaderV2";
 import TopUniversities from "./TopUniversities";
 import TopStudyPlaces from "./TopStudyPlaces";
 import CollegeSearch from "./CollegeSearch";
+import CollegesDirectory  from "./CollegesDirectory";
 
 const adImages = [ad1, ad2, ad3];
 
@@ -96,7 +98,7 @@ const Home = () => {
       <RankingsHeaderV2 />
       <StudyGoals />
       <CollegeSearch />
-      <FeatureCards />
+      <CollegesDirectory />
       <TopUniversities />
       <TopStudyPlaces />
 
