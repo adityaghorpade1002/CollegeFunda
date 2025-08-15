@@ -119,6 +119,7 @@ const Navbar = ({ onLoginClick }) => {
         {/* Logo Section */}
         <Link to="/" className="logo" onClick={closeMobileMenu} aria-label="Go to Home">
           <FaGraduationCap className="logo-icon" />
+             <div className="logo-icon" style={{ marginLeft: "70px" }}>🎓</div>
           <span className="logo-text">CollegeFunda</span>
         </Link>
 
@@ -139,9 +140,9 @@ const Navbar = ({ onLoginClick }) => {
 
         {/* Desktop Login Button */}
         <div className="nav-right">
-          <button onClick={handleLoginClick} className="login-btn" aria-label="Login">
+          <button onClick={handleLoginClick} className="login-btn" aria-label="Login" style={{ display: "flex", alignItems: "center", gap: "5px", padding: "14px 20px", fontSize: "17px",backgroundColor: "#007bff", color: "white", border: "none", borderRadius: "9px", cursor: "pointer" }}>
             <FaLock />
-            <span>Login</span>
+              <span>Login</span>
           </button>
         </div>
 

@@ -65,11 +65,14 @@ const LoginPage = ({ onClose, onOpenRegister }) => {
         {/* Left panel */}
         <div className="login-left">
           <div className="logo-section">
-            <div className="logo-icon">🎓</div>
-            <h1>CollegeFunda</h1>
-            <p>Your Gateway to Higher Education</p>
+            <div className="logo-icon" style={{ marginBottom: "10px" }}>🎓</div>
+            <div style={{ textAlign: "center" }}>
+              <h1 style={{ marginBottom: "10px" }}>CollegeFunda</h1>
+              <p style={{ marginTop: 0 }}>Your Gateway to Higher Education</p>
+            </div>
+
           </div>
-          <h3>Welcome Back!</h3>
+          <h3>Welcome Back !</h3>
           <p className="description">
             Login to check your status, view applications, and more.
           </p>
@@ -88,8 +91,8 @@ const LoginPage = ({ onClose, onOpenRegister }) => {
           <div className="login-header">
             <div className="login-icon">👤</div>
             <h2>Student Login</h2>
-            <p className="form-subtitle">Enter your credentials to continue</p>
           </div>
+          <p className="form-subtitle" style={{ marginLeft: "90px" }}>Enter your credentials to continue</p>
 
           <form onSubmit={handleSubmit} noValidate>
             <div className="input-group">
@@ -128,17 +131,17 @@ const LoginPage = ({ onClose, onOpenRegister }) => {
               )}
             </div>
 
+
+            <button type="submit" className="login-btn">
+              LOGIN
+            </button>
+              <br />
             <p className="register-text">
   Don’t have an account?{" "}
   <a href="#register" className="register-link" onClick={onOpenRegister}>
     Register Now
   </a>
 </p>
-
-
-            <button type="submit" className="login-btn">
-              LOGIN
-            </button>
           </form>
         </div>
       </div>

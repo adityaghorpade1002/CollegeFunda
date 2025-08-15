@@ -133,7 +133,6 @@
 .input-icon {
   position: absolute;
   top: 50%;
-  left: 12px;
   transform: translateY(-50%);
   color: #999;
   font-size: 16px;
@@ -350,9 +349,14 @@ input,
     flex-direction: column; /* stack panels vertically */
     width: 100vw;
     height: 100vh;
+    margin-top: 100px;
     max-height: 100vh;
     border-radius: 0;
     overflow-y: auto;
+  }
+  
+  .close-btn{
+    display: none;
   }
 
   .left-panel {

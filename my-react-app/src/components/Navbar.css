@@ -3,8 +3,8 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 60px;
-  background: transparent; /* Initially transparent */
+  height: 70px;
+  background-color: rgba(44, 93, 191, 0.5);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -12,20 +12,28 @@
   z-index: 9999;
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
   box-shadow: none;
+
+  /* Glass effect base */
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 /* Scrolled state on homepage */
 .header.scrolled {
-  background-color: #2c5dbf;
+  background-color: rgba(44, 93, 191, 0.6); /* semi-transparent blue */
   box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
 }
 
 /* For other pages - always purple */
 .header.purple {
-  background-color: #2c5dbf;
+  background-color: rgba(44, 93, 191, 0.6);
   box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
 }
-
 
 /* Logo styling - aligned right */
 .logo {
@@ -42,8 +50,8 @@
   outline: none; /* REMOVE default outline */
 }
 
-.logo:hover {
-  color: #ffd54f;
+.logo-text:hover {
+  color: #03074b;
 }
 
 /* Remove blue outline on mouse click/focus */
@@ -53,10 +61,9 @@
 
 /* Show custom outline only on keyboard focus */
 .logo:focus-visible {
-  outline: 2px solid #ffd54f;
+  outline: 2px solid #03074b;
   outline-offset: 2px;
 }
-
 
 /* Nav center - desktop menu */
 .nav-center {
@@ -69,14 +76,6 @@
   outline: none;
 }
 
-.logo:focus-visible {
-  outline: 2px solid #ffd54f;
-  outline-offset: 2px;
-}
-
-.logo:hover {
-  color: #ffd54f;
-}
 
 .logo-icon {
   margin-right: 8px;
@@ -117,17 +116,16 @@
 
 /* Custom focus style only for keyboard users */
 .nav-item:focus-visible {
-  outline: 2px solid #ffd54f;
+  outline: 2px solid #03074b;
   outline-offset: 2px;
 }
 
 .nav-item:hover,
 .nav-item:focus-visible {
-  background-color: transparent;
-  color: #ffd54f;
-  text-decoration: underline;
+  background-color: rgba(255, 255, 255, 0.1); /* glass hover */
+  color: #03074b;
+  text-decoration: none;
 }
-
 
 /* Login button */
 .nav-right {
@@ -136,26 +134,28 @@
 }
 
 .login-btn {
-  background-color: #ffd54f;
+  background-color: rgba(255, 213, 79, 0.9); /* semi-transparent */
   border: none;
-  padding: 8px 15px;
+  padding: 6px 5px; /* slightly smaller */
   font-weight: 600;
-  border-radius: 20px;
+  border-radius: 16px;
   color: #2c3e50;
   display: flex;
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .login-btn svg {
-  font-size: 1.1rem;
+  font-size: 1rem;
 }
 
 .login-btn:hover,
 .login-btn:focus {
-  background-color: #fbc02d;
+  background-color: rgba(251, 192, 45, 0.9);
 }
 
 /* Mobile menu toggle */
@@ -166,27 +166,37 @@
   font-size: 1.8rem;
   cursor: pointer;
   display: none;
+  padding: 0.3rem; /* less padding for smaller clickable area */
+  width: auto; /* ensures it fits icon size */
+  height: auto;
+  position: absolute;
+  top: 10px; /* stick to the top corner */
+  right: 20px; /* stick to the right corner */
 }
 
+
+/* Mobile Menu Overlay */
 /* Mobile Menu Overlay */
 .mobile-menu-overlay {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.5);
-  z-index: 998;
+  z-index: 10000; /* higher than any page content */
 }
 
 /* Mobile Menu */
 .mobile-menu {
   position: fixed;
-  top: 60px;
+  top: 70px; /* match .header height */
   right: -300px;
   width: 260px;
-  height: calc(100vh - 60px);
-  background: #357ABD;
+  height: calc(100vh - 70px);
+  background: rgba(53, 122, 189, 0.95); /* more solid for better readability */
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
   box-shadow: -2px 0 8px rgba(0, 0, 0, 0.2);
   padding: 20px;
-  z-index: 999;
+  z-index: 10001; /* on top of overlay and all content */
   transition: right 0.3s ease;
   overflow-y: auto;
 }
@@ -234,7 +244,7 @@
 }
 
 .mobile-nav-item:hover {
-  background-color: #ffd54f;
+  background-color: rgba(255, 213, 79, 0.9);
   color: #2c3e50;
 }
 
@@ -249,11 +259,12 @@
 }
 
 .mobile-login-btn {
-  background-color: #ffd54f;
+  background-color: rgba(255, 213, 79, 0.9);
   border: none;
-  padding: 12px;
-  border-radius: 25px;
+  padding: 10px;
+  border-radius: 20px;
   font-weight: 700;
+  font-size: 0.9rem;
   color: #2c3e50;
   cursor: pointer;
   width: 100%;
@@ -261,11 +272,13 @@
   justify-content: center;
   gap: 8px;
   margin-top: 20px;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .mobile-login-btn:hover {
-  background-color: #fbc02d;
+  background-color: rgba(251, 192, 45, 0.9);
 }
 
 .mobile-login-icon {

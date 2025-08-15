@@ -3,14 +3,14 @@ import { useNavigate } from "react-router-dom";
 
 
 import StudyGoals from "./studygoal";
-import FeatureCards from "../pages/FeatureCards";
+import FeatureCards from "./FeatureCards";
 import ad1 from "../assets/ad1.jpg";
 import ad2 from "../assets/ad2.jpg";
 import ad3 from "../assets/ad3.jpg";
 import "./Home.css";
 
 import Footer from "./Footer";
-import RankingsHeaderV2 from "../pages/RankingsHeaderV2";
+import RankingsHeaderV2 from "./RankingsHeaderV2";
 import TopUniversities from "./TopUniversities";
 import TopStudyPlaces from "./TopStudyPlaces";
 import CollegeSearch from "./CollegeSearch";

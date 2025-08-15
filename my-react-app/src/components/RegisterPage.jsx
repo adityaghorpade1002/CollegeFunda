@@ -11,31 +11,51 @@ import {
 } from "react-icons/fa";
 
 import "./RegisterPage.css";
+import { register } from "../api/register";
 
 const RegisterPage = ({ onClose, onOpenLogin }) => {
+  const [apiResponse, setApiResponse] = useState(null);
   const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
+    firstname: "",
+    lastname: "",
     email: "",
-    mobile: "",
+    phone: "",
     gender: "",
-    course: "",
-    acceptedTerms: false,
+    course_interested: ""
   });
 
   const [errors, setErrors] = useState({});
   const [showPopup, setShowPopup] = useState(false);
 
   const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
+    const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: type === "checkbox" ? checked : value,
+      [name] : value,
     }));
 
     // Clear error for this field as user types
     setErrors((prev) => ({ ...prev, [name]: "" }));
   };
+
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+  const resp = await register(formData);
+  setApiResponse(resp);
+
+if (resp.success) {
+  setShowPopup(true);
+} else {
+  console.error("Registration failed:", resp.message);
+}
+
+   const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+      setErrors({});
+    }
+};
 
   const validate = () => {
     const newErrors = {};
@@ -43,17 +63,17 @@ const RegisterPage = ({ onClose, onOpenLogin }) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
     const mobileRegex = /^[6-9]\d{9}$/;
 
-    if (!formData.firstName.trim()) {
-      newErrors.firstName = "First name is required.";
-    } else if (!nameRegex.test(formData.firstName.trim())) {
-      newErrors.firstName =
+    if (!formData.firstname.trim()) {
+      newErrors.firstname = "First name is required.";
+    } else if (!nameRegex.test(formData.firstname.trim())) {
+      newErrors.firstname =
         "First name must be 2-30 letters without spaces or special chars.";
     }
 
-    if (!formData.lastName.trim()) {
-      newErrors.lastName = "Last name is required.";
-    } else if (!nameRegex.test(formData.lastName.trim())) {
-      newErrors.lastName =
+    if (!formData.lastname.trim()) {
+      newErrors.lastname = "Last name is required.";
+    } else if (!nameRegex.test(formData.lastname.trim())) {
+      newErrors.lastname =
         "Last name must be 2-30 letters without spaces or special chars.";
     }
 
@@ -63,42 +83,27 @@ const RegisterPage = ({ onClose, onOpenLogin }) => {
       newErrors.email = "Please enter a valid email address.";
     }
 
-    if (!formData.mobile.trim()) {
-      newErrors.mobile = "Mobile number is required.";
-    } else if (!mobileRegex.test(formData.mobile.trim())) {
-      newErrors.mobile = "Enter a valid 10-digit Indian mobile number.";
+    if (!formData.phone.trim()) {
+      newErrors.phone = "Mobile number is required.";
+    } else if (!mobileRegex.test(formData.phone.trim())) {
+      newErrors.phone = "Enter a valid 10-digit Indian mobile number.";
     }
 
     if (!formData.gender) {
       newErrors.gender = "Please select your gender.";
     }
 
-    if (!formData.course.trim()) {
-      newErrors.course = "Please enter your interested course.";
-    } else if (formData.course.trim().length < 3) {
-      newErrors.course = "Course name must be at least 3 characters.";
+    if (!formData.course_interested.trim()) {
+      newErrors.course_interested = "Please enter your interested course.";
+    } else if (formData.course_interested.trim().length < 3) {
+      newErrors.course_interested = "Course name must be at least 3 characters.";
     }
 
-    if (!formData.acceptedTerms) {
-      newErrors.acceptedTerms = "You must accept the terms.";
-    }
+    
 
     return newErrors;
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const validationErrors = validate();
-
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      return;
-    }
-
-    setErrors({});
-    console.log("Register Data:", formData);
-    setShowPopup(true);
-  };
 
   useEffect(() => {
     document.body.classList.add("modal-open");
@@ -110,13 +115,12 @@ const RegisterPage = ({ onClose, onOpenLogin }) => {
   const handlePopupClose = () => {
     setShowPopup(false);
     setFormData({
-      firstName: "",
-      lastName: "",
+      firstname: "",
+      lastname: "",
       email: "",
-      mobile: "",
+      phone: "",
       gender: "",
-      course: "",
-      acceptedTerms: false,
+      course_interested: "",
     });
     setErrors({});
     onClose();
@@ -131,11 +135,13 @@ const RegisterPage = ({ onClose, onOpenLogin }) => {
             <div className="left-panel">
               <div className="logo-section">
                 <div className="logo-icon">🎓</div>
-                <h1>CollegeFunda</h1>
-                <p>Your Gateway to Higher Education</p>
+                 <div style={{ display: "flex", flexDirection: "column", marginTop: "17px"}}>
+                    <h1>CollegeFunda</h1>
+                    <p>Your Gateway to Higher Education</p>
+                </div>
               </div>
 
-              <h3>Why Choose CollegeFunda?</h3>
+              <h3 style={{marginTop: "-34px"}}>Why Choose CollegeFunda?</h3>
               <div className="info-box">
                 <FaClipboardList className="info-icon" />
                 <div>
@@ -174,37 +180,37 @@ const RegisterPage = ({ onClose, onOpenLogin }) => {
               <form onSubmit={handleSubmit} className="register-form" noValidate>
                 <div className="row">
                   <div className="input-group half-width">
-                    <FaUser className="input-icon" />
+                    <FaUser className="input-icon" style={{marginLeft: "10px"}}/>
                     <input
-                      className={errors.firstName ? "error" : ""}
+                      className={errors.firstname ? "error" : ""}
                       type="text"
-                      name="firstName"
+                      name="firstname"
                       placeholder="First Name *"
-                      value={formData.firstName}
+                      value={formData.firstname}
                       onChange={handleChange}
                       aria-describedby="firstNameError"
                     />
-                    {errors.firstName && (
+                    {errors.firstname && (
                       <span id="firstNameError" className="error-text">
-                        {errors.firstName}
+                        {errors.firstname}
                       </span>
                     )}
                   </div>
 
                   <div className="input-group half-width">
-                    <FaUser className="input-icon" />
+                    <FaUser className="input-icon" style={{marginLeft: "10px"}}/>
                     <input
-                      className={errors.lastName ? "error" : ""}
+                      className={errors.lastname ? "error" : ""}
                       type="text"
-                      name="lastName"
+                      name="lastname"
                       placeholder="Last Name *"
-                      value={formData.lastName}
+                      value={formData.lastname}
                       onChange={handleChange}
                       aria-describedby="lastNameError"
                     />
-                    {errors.lastName && (
+                    {errors.lastname && (
                       <span id="lastNameError" className="error-text">
-                        {errors.lastName}
+                        {errors.lastname}
                       </span>
                     )}
                   </div>
@@ -231,17 +237,17 @@ const RegisterPage = ({ onClose, onOpenLogin }) => {
                 <div className="input-group">
                   <FaPhone className="input-icon" />
                   <input
-                    className={errors.mobile ? "error" : ""}
+                    className={errors.phone ? "error" : ""}
                     type="tel"
-                    name="mobile"
+                    name="phone"
                     placeholder="Mobile Number *"
-                    value={formData.mobile}
+                    value={formData.phone}
                     onChange={handleChange}
                     aria-describedby="mobileError"
                   />
-                  {errors.mobile && (
+                  {errors.phone && (
                     <span id="mobileError" className="error-text">
-                      {errors.mobile}
+                      {errors.phone}
                     </span>
                   )}
                 </div>
@@ -292,29 +298,30 @@ const RegisterPage = ({ onClose, onOpenLogin }) => {
                   <input
                     className={errors.course ? "error" : ""}
                     type="text"
-                    name="course"
-                    placeholder="Course Interested In *"
-                    value={formData.course}
+                    name="course_interested"
+                    placeholder="   Course Interested In *"
+                    value={formData.course_interested}
                     onChange={handleChange}
                     aria-describedby="courseError"
                   />
-                  {errors.course && (
+                  {errors.course_interested && (
                     <span id="courseError" className="error-text">
-                      {errors.course}
+                      {errors.course_interested}
                     </span>
                   )}
                 </div>
 
-                <div className={`terms-checkbox ${errors.acceptedTerms ? "error" : ""}`}>
+                <div className={`terms-checkbox ${errors.acceptedTerms ? "error" : ""}`} style={{display: "flex"}}>
                   <input
                     type="checkbox"
                     name="acceptedTerms"
-                    checked={formData.acceptedTerms}
-                    onChange={handleChange}
+                    // checked={formData.acceptedTerms}
+                    // onChange={handleChange}
                     id="terms"
                     aria-describedby="termsError"
+                    style={{marginTop: "5px"}}
                   />
-                  <label htmlFor="terms">
+                  <label htmlFor="terms" style={{marginLeft: "5px"}}>
                     By submitting this form, you accept and agree to our{" "}
                     <a href="/terms" target="_blank" rel="noopener noreferrer">
                       Terms of Use
@@ -329,7 +336,7 @@ const RegisterPage = ({ onClose, onOpenLogin }) => {
                 </div>
 
                 <button type="submit" className="register-btn">
-                  Register
+                  REGISTER
                 </button>
               </form>
 
@@ -342,7 +349,7 @@ const RegisterPage = ({ onClose, onOpenLogin }) => {
                 }}
               >
                 Already have an account?{" "}
-                <button
+                <a
                   onClick={onOpenLogin}
                   style={{
                     background: "none",
@@ -356,7 +363,7 @@ const RegisterPage = ({ onClose, onOpenLogin }) => {
                   }}
                 >
                   Login
-                </button>
+                </a>
               </p>
             </div>
           </div>
