@@ -1,6 +1,6 @@
 // src/pages/FacultyLogin.js
 import React from "react";
-import LoginForm from "../components/LoginPage";
+import LoginForm from "./LoginPage";
 
 const FacultyLogin = () => {
   return (

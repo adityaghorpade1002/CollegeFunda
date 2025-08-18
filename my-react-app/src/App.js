@@ -1,18 +1,18 @@
 import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 
-import Navbar from "./components/Navbar";
+import Navbar from "./pages/Navbar";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import LoginPage from "./components/LoginPage";
+import LoginPage from "./pages/LoginPage";
 import FacultyLogin from "./pages/FacultyLogin";
 import FeatureCards from "./pages/FeatureCards";
 import HorizontalTabs from "./pages/studygoal";
 import TopColleges from "./pages/TopColleges";
 import CollegeRanks from './pages/CollegeRanks';
 import TopUniversities from "./pages/TopUniversities";
-import RegisterPage from "./components/RegisterPage";
+import RegisterPage from "./pages/RegisterPage";
 import TopStudyPlaces from "./pages/TopStudyPlaces";
 import CollegeInfoPage from "./pages/CollegeInfoPage";
 import StatRank from "./pages/StatRank";

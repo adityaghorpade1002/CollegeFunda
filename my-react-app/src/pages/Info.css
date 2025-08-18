@@ -1,3 +1,4 @@
+/* Default (Large screens, desktops) */
 .info-section {
   background: #f8fafc;
   padding: 2rem;
@@ -15,16 +16,21 @@
   border-left: 5px solid #0ea5e9;
   padding-left: 1rem;
 }
-
+/* Grid Layout: 3 rows × 2 columns, scrollable */
 .info-list {
-  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columns */
+  grid-auto-rows: minmax(100px, auto);   /* rows height adjust */
+  gap: 1rem;
+  max-height: 500px; /* 👈 3 rows दिसतील इतका max height */
+  overflow-y: auto;  /* vertical scroll */
   padding-left: 0;
   margin: 0;
+  list-style: none;
 }
 
 .info-list li {
   background: #ffffff;
-  margin-bottom: 1rem;
   padding: 1rem 1.2rem;
   border-left: 4px solid #3b82f6;
   border-radius: 8px;
@@ -32,6 +38,7 @@
   line-height: 1.6;
   transition: all 0.2s ease;
 }
+
 
 .info-list li:hover {
   background: #e0f2fe;
@@ -44,6 +51,7 @@
   display: inline-block;
 }
 
+/* Fade In Animation */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -52,5 +60,114 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* ================= RESPONSIVENESS ================= */
+
+/* Large tablets and small laptops (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .info-section {
+    padding: 1.5rem;
+  }
+
+  .info-heading {
+    font-size: 1.5rem;
+  }
+
+  .info-list li {
+    font-size: 0.95rem;
+    padding: 0.9rem 1rem;
+  }
+}
+
+/* Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+  .info-section {
+    padding: 1.2rem;
+  }
+
+  .info-heading {
+    font-size: 1.4rem;
+    padding-left: 0.8rem;
+    border-left: 4px solid #0ea5e9;
+  }
+
+  .info-list li {
+    font-size: 0.9rem;
+    padding: 0.8rem 0.9rem;
+  }
+
+  .info-date {
+    font-size: 0.9rem;
+  }
+}
+
+/* Large mobile phones (max-width: 480px) */
+@media (max-width: 480px) {
+  .info-section {
+    padding: 1rem;
+    border-radius: 10px;
+  }
+
+  .info-heading {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    border-left: 3px solid #0ea5e9;
+    padding-left: 0.6rem;
+  }
+
+  .info-list li {
+    font-size: 0.85rem;
+    padding: 0.7rem 0.8rem;
+    border-left: 3px solid #3b82f6;
+    margin-bottom: 0.8rem;
+  }
+
+  .info-date {
+    font-size: 0.85rem;
+  }
+}
+
+/* Small mobile phones (max-width: 360px) */
+@media (max-width: 360px) {
+  .info-section {
+    padding: 0.8rem;
+    border-radius: 8px;
+  }
+
+  .info-heading {
+    font-size: 1.1rem;
+    padding-left: 0.5rem;
+  }
+
+  .info-list li {
+    font-size: 0.8rem;
+    padding: 0.6rem 0.7rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .info-date {
+    font-size: 0.8rem;
+  }
+}
+
+/* Extra small devices (max-width: 320px) */
+@media (max-width: 320px) {
+  .info-section {
+    padding: 0.6rem;
+  }
+
+  .info-heading {
+    font-size: 1rem;
+  }
+
+  .info-list li {
+    font-size: 0.75rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .info-date {
+    font-size: 0.75rem;
   }
 }

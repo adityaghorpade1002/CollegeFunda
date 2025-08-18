@@ -1,7 +1,8 @@
 import { useParams } from "react-router-dom";
 import { useState } from "react";
 import { Star } from "lucide-react";
-import Navbarcollege from "./Navbarcollege";
+import Navbar from "./Navbar";
+
 
 import './CollegeInfoPage.css';
 import { universities } from "./TopUniversities";
@@ -57,7 +58,7 @@ export default function CollegeInfoPage() {
 
   return (
     <div className="college-page">
-      <Navbarcollege />
+      <Navbar />
       <CollegeCard />
       
 

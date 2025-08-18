@@ -500,8 +500,13 @@ const getFilteredCourses = () => {
 {selectedProgram && (
   <div className="popup-overlay">
     <div className="popup-box">
+      {/* Top sticky X button */}
+      <button className="popup-close top" onClick={handleClosePopup} aria-label="Close">
+        &times;
+      </button>
+
       <h2>{selectedProgram} - All Courses</h2>
-      <button className="close-btn" onClick={handleClosePopup}>Close</button>
+
       <table className="course-table popup-table">
         <thead>
           <tr>
@@ -548,6 +553,9 @@ const getFilteredCourses = () => {
             ))}
         </tbody>
       </table>
+
+      {/* Bottom Close Button */}
+     
     </div>
   </div>
 )}
