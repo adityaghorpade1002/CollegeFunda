@@ -1,0 +1,246 @@
+/* ========================= */
+/* Base Styles               */
+.college-search-container {
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, #f8faff, #eef3ff);
+  min-height: 100vh;
+  box-sizing: border-box;
+
+  /* ✅ Center the container */
+  max-width: 1200px;   /* prevent too wide stretch */
+  margin: 0 auto;      /* auto margins centers it */
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #2a2a2a;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ========================= */
+/* Filters Section           */
+/* ========================= */
+.filter-container,
+.advanced-filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+select,
+button {
+  padding: 10px 18px;
+  font-size: 14px;
+  border: none;
+  border-radius: 25px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+select {
+  background: #ffffff;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+  min-width: 150px;
+}
+
+select:hover {
+  background: #f0f4ff;
+}
+
+button {
+  background: #4a90e2;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+button:hover {
+  background: #357ac8;
+  transform: translateY(-2px);
+}
+
+.advanced-filters {
+  background: #fff;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* ========================= */
+/* Table Section             */
+/* ========================= */
+/* Table Wrapper for Responsiveness */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;       /* Enables horizontal scroll */
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  margin-top: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 3px 12px rgba(0,0,0,0.1);
+}
+
+/* Keep table styling */
+.college-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;  /* Ensures horizontal scroll on small screens */
+  background: #fff;
+}
+
+
+.college-table th,
+.college-table td {
+  border: none;
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.college-table th {
+  background: #4a90e2;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.college-table tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+.college-table tr:hover {
+  background: #eef4ff;
+  transition: 0.2s ease-in-out;
+}
+
+.college-table td button {
+  padding: 6px 14px;
+  font-size: 13px;
+  margin: 2px;
+  border-radius: 20px;
+  background: #6c63ff;
+  color: #fff;
+  border: none;
+  transition: 0.3s ease;
+}
+
+.college-table td button:hover {
+  background: #5146d6;
+  transform: scale(1.05);
+}
+
+.no-data {
+  text-align: center;
+  font-size: 16px;
+  color: #555;
+  margin-top: 20px;
+  font-style: italic;
+}
+
+/* ========================= */
+/* Animations                */
+/* ========================= */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-5px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* ========================= */
+/* Responsive Media Queries  */
+/* ========================= */
+
+/* Tablets */
+@media (max-width: 992px) {
+  h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  select, button {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .college-table th,
+  .college-table td {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .college-table td button {
+    font-size: 12px;
+    padding: 5px 12px;
+  }
+}
+
+/* Mobile (Small Screens) */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  .filter-container,
+  .advanced-filters {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  select,
+  button {
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  .college-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-radius: 8px;
+  }
+
+  .college-table th,
+  .college-table td {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .college-table td button {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+}
+
+/* Very Small Mobile */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 20px;
+  }
+
+  .filter-container,
+  .advanced-filters {
+    gap: 8px;
+  }
+
+  .college-table th,
+  .college-table td {
+    font-size: 11px;
+    padding: 6px;
+  }
+
+  .college-table td button {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+}

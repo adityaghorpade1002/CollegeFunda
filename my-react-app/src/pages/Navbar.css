@@ -1,0 +1,323 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background-color: rgba(74, 3, 205, 0.93);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 9999;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: none;
+
+  /* Glass effect base */
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Scrolled state on homepage */
+.header.scrolled {
+  background-color: rgba(44, 93, 191, 0.6); /* semi-transparent blue */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+}
+
+/* For other pages - always purple */
+.header.purple {
+  background-color: rgba(44, 93, 191, 0.6);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+}
+
+/* Logo styling - aligned right */
+.logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: white;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-decoration: none;
+  user-select: none;
+  transition: color 0.3s ease;
+  margin-left: 20px; /* adds space from the left edge of header */
+  outline: none; /* REMOVE default outline */
+}
+
+.logo-text:hover {
+  color: #03074b;
+}
+
+/* Remove blue outline on mouse click/focus */
+.logo:focus {
+  outline: none;
+}
+
+/* Show custom outline only on keyboard focus */
+.logo:focus-visible {
+  outline: 2px solid #03074b;
+  outline-offset: 2px;
+}
+
+/* Nav center - desktop menu */
+.nav-center {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.logo {
+  outline: none;
+}
+
+
+.logo-icon {
+  margin-right: 8px;
+  font-size: 1.8rem;
+}
+
+/* Nav center - desktop menu */
+.nav-center {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-item {
+  color: white;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  gap: 6px;
+  padding: 8px 12px;
+  border: none; /* no border */
+  border-radius: 4px;
+  outline: none; /* remove default outline */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Remove blue outline on mouse click/focus */
+.nav-item:focus {
+  outline: none;
+}
+
+/* Custom focus style only for keyboard users */
+.nav-item:focus-visible {
+  outline: 2px solid #03074b;
+  outline-offset: 2px;
+}
+
+.nav-item:hover,
+.nav-item:focus-visible {
+  background-color: rgba(255, 255, 255, 0.1); /* glass hover */
+  color: #03074b;
+  text-decoration: none;
+}
+
+/* Login button */
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.login-btn {
+  background-color: rgba(255, 213, 79, 0.9); /* semi-transparent */
+  border: none;
+  padding: 6px 5px; /* slightly smaller */
+  font-weight: 600;
+  border-radius: 16px;
+  color: #2c3e50;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.login-btn svg {
+  font-size: 1rem;
+}
+
+.login-btn:hover,
+.login-btn:focus {
+  background-color: rgba(251, 192, 45, 0.9);
+}
+
+/* Mobile menu toggle */
+.mobile-menu-toggle {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.8rem;
+  cursor: pointer;
+  display: none;
+  padding: 0.3rem; /* less padding for smaller clickable area */
+  width: auto; /* ensures it fits icon size */
+  height: auto;
+  position: absolute;
+  top: 10px; /* stick to the top corner */
+  right: 20px; /* stick to the right corner */
+}
+
+
+/* Mobile Menu Overlay */
+/* Mobile Menu Overlay */
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10000; /* higher than any page content */
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  position: fixed;
+  top: 70px; /* match .header height */
+  right: -300px;
+  width: 260px;
+  height: calc(100vh - 70px);
+  background: rgba(53, 122, 189, 0.95); /* more solid for better readability */
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  z-index: 10001; /* on top of overlay and all content */
+  transition: right 0.3s ease;
+  overflow-y: auto;
+}
+
+.mobile-menu.active {
+  right: 0;
+}
+
+.mobile-menu-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.mobile-nav-item {
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+  outline: none; /* remove default outline */
+}
+
+/* Remove blue outline on mouse click/focus for mobile nav */
+.mobile-nav-item:focus {
+  outline: none;
+}
+
+/* Custom focus style only for keyboard users on mobile nav */
+.mobile-nav-item:focus-visible {
+  outline: 2px solid #ffd54f;
+  outline-offset: 2px;
+}
+
+.mobile-nav-item:hover {
+  background-color: rgba(255, 213, 79, 0.9);
+  color: #2c3e50;
+}
+
+.mobile-nav-icon {
+  font-size: 1.3rem;
+}
+
+.mobile-nav-arrow {
+  margin-left: auto;
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+.mobile-login-btn {
+  background-color: rgba(255, 213, 79, 0.9);
+  border: none;
+  padding: 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #2c3e50;
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.mobile-login-btn:hover {
+  background-color: rgba(251, 192, 45, 0.9);
+}
+
+.mobile-login-icon {
+  font-size: 1.2rem;
+}
+
+.mobile-menu-footer {
+  margin-top: 30px;
+  color: white;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.mobile-menu-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.mobile-brand-icon {
+  font-size: 1.6rem;
+}
+
+.mobile-menu-tagline {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* Responsive: show mobile toggle on smaller screens */
+@media (max-width: 1024px) {
+  .nav-center,
+  .nav-right {
+    display: none;
+  }
+  .mobile-menu-toggle {
+    display: block;
+  }
+}

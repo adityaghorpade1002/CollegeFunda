@@ -1,0 +1,381 @@
+/* Modal overlay pushed down for navbar */
+.modal-overlay {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 100vw;
+  height: calc(100vh - 60px);
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  z-index: 1000;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.register-container {
+  display: flex;
+  width: 90vw;
+  max-width: 1100px;
+  height: 85vh;
+  max-height: 700px;
+  border-radius: 15px;
+  overflow: visible;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  background: white;
+  flex-wrap: nowrap;
+}
+
+/* Left Panel */
+.left-panel {
+  flex: 1;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logo-section .logo-icon {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+.left-panel h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.left-panel p {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 40px;
+}
+
+.left-panel h3 {
+  font-weight: 600;
+  margin-bottom: 25px;
+  font-size: 18px;
+}
+
+.info-box {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.info-icon {
+  font-size: 22px;
+  margin-right: 15px;
+  margin-top: 3px;
+}
+
+.info-box strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.info-box p {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* Right Panel */
+.right-panel {
+  flex: 1;
+  background: #f9f9f9;
+  padding: 30px 40px;
+  position: relative;
+  border-radius: 0 15px 15px 0;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Rest of the form styling */
+
+.right-panel h2 {
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 24px;
+}
+
+.subheading {
+  margin-bottom: 25px;
+  font-size: 14px;
+  color: #666;
+}
+
+.register-form {
+  width: 100%;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 16px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+  width: 100%;
+  padding: 12px 12px 12px 38px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus {
+  border-color: #667eea;
+}
+
+.row {
+  display: flex;
+  gap: 15px;
+}
+
+.half-width {
+  flex: 1;
+}
+
+.gender-group {
+  display: flex;
+  gap: 25px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.gender-group label {
+  cursor: pointer;
+  user-select: none;
+}
+
+.gender-group input[type="radio"] {
+  margin-right: 6px;
+}
+
+.terms-checkbox {
+  font-size: 13px;
+  margin-bottom: 25px;
+  color: #444;
+}
+
+.terms-checkbox a {
+  color: #667eea;
+  text-decoration: none;
+}
+
+.terms-checkbox a:hover {
+  text-decoration: underline;
+}
+
+.register-btn {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  padding: 14px 0;
+  width: 100%;
+  border-radius: 8px;
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.register-btn:hover {
+  background: linear-gradient(135deg, #4b5fd1, #5a3e8a);
+}
+
+/* Popup Styles */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1100;
+}
+
+.popup-content {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.popup-content h2 {
+  margin-bottom: 15px;
+}
+
+.popup-close-btn {
+  background: #667eea;
+  border: none;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 15px;
+  transition: background 0.3s ease;
+}
+
+.popup-close-btn:hover {
+  background: #4b5fd1;
+}
+
+/* Disable scroll */
+.modal-open {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Responsive: stack panels vertically on smaller screens */
+@media (max-width: 900px) {
+  .register-container {
+    flex-direction: column;
+    width: 95vw;
+    height: auto;
+    max-height: none;
+  }
+  .left-panel,
+  .right-panel {
+    border-radius: 15px;
+    padding: 20px;
+    height: auto;
+    width: 100%;
+  }
+  .right-panel {
+    border-radius: 0 0 15px 15px;
+  }
+}
+
+/* Red border on error inputs */
+input.error,
+input.error:focus,
+.radio-group.error label {
+  border-color: #e63946; /* vivid red */
+  box-shadow: 0 0 5px rgba(230, 57, 70, 0.6);
+  outline: none;
+}
+
+/* Error message below inputs */
+.error-text {
+  color: #e63946;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  font-weight: 600;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Error icon inline with message */
+.error-text::before {
+  content: "⚠ ";
+  color: #e63946;
+}
+
+/* Smooth transition for input border when error state changes */
+input,
+.radio-group label {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Style for radio group error message and border */
+.gender-group.error {
+  border: 1.5px solid #e63946;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-top: 4px;
+}
+
+/* Label styling for radio buttons */
+.gender-group label {
+  margin-right: 20px;
+  cursor: pointer;
+}
+
+/* On error, labels of radio group become red */
+.gender-group.error label {
+  color: #e63946;
+}
+
+/* Error state for checkbox terms */
+.terms-checkbox.error label {
+  color: #e63946;
+}
+
+.terms-checkbox.error input[type="checkbox"] {
+  outline: 2px solid #e63946;
+  outline-offset: 2px;
+}
+
+/* Mobile friendly adjustments for small screens */
+@media (max-width: 700px) {
+  .register-container {
+    flex-direction: column; /* stack panels vertically */
+    width: 100vw;
+    height: 100vh;
+    margin-top: 100px;
+    max-height: 100vh;
+    border-radius: 0;
+    overflow-y: auto;
+  }
+  
+  .close-btn{
+    display: none;
+  }
+
+  .left-panel {
+    display: none; /* hide left panel */
+  }
+
+  .right-panel {
+    flex: none;
+    width: 100%;
+    height: 100vh; /* take full height */
+    border-radius: 0;
+    padding: 30px 20px;
+  }
+
+  /* Adjust modal overlay to take full screen */
+  .modal-overlay {
+    top: 0;
+    height: 100vh;
+    padding: 0;
+    align-items: center; /* center vertically */
+  }
+}

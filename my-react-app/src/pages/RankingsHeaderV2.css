@@ -1,0 +1,165 @@
+.rankings-header-v2 {
+  padding: 60px 20px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  text-align: center;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 65px;
+}
+
+.header-content-v2 {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.main-title-v2 {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.subtitle-v2 {
+  font-size: 1.2rem;
+  margin-top: 10px;
+}
+
+.elastic-search {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  flex-wrap: wrap; /* Helps in mobile view */
+}
+
+.search-input {
+  width: 60%;
+  padding: 12px;
+  border: none;
+  border-radius: 4px 0 0 4px;
+}
+
+.search-btn {
+  padding: 12px 20px;
+  background-color: #ff6600;
+  color: white;
+  border: none;
+  border-radius: 10px 10px 10px 10px;
+  cursor: pointer;
+  margin-left: 3px;
+}
+
+.search-drawer {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 400px;
+  height: 100%;
+  background: white;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+  transition: right 0.3s ease-in-out;
+  z-index: 1000;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.search-drawer.open {
+  right: 0;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-btn {
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.drawer-content {
+  margin-top: 20px;
+}
+
+.trending-title {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.trending-list li {
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.result-list li {
+  margin-bottom: 8px;
+}
+
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 400px;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
+@media (max-width: 768px) {
+  .main-title-v2 {
+    font-size: 1.8rem;
+  }
+
+  .subtitle-v2 {
+    font-size: 1rem;
+  }
+
+  .search-input {
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+
+  .search-btn {
+    width: 100%;
+    border-radius: 4px;
+  }
+
+  .elastic-search {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .search-drawer {
+    width: 100%; /* Full width on mobile */
+  }
+
+  .drawer-overlay {
+    right: 0; /* Adjust for full-width drawer */
+  }
+
+  .rankings-header-v2 {
+    padding: 40px 15px;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title-v2 {
+    font-size: 1.5rem;
+  }
+
+  .subtitle-v2 {
+    font-size: 0.9rem;
+  }
+
+  .rankings-header-v2 {
+    padding: 30px 10px;
+  }
+}
