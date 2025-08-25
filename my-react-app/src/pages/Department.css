@@ -1,41 +1,164 @@
-.department-container {
+/* Container */
+.dept-container {
   padding: 20px;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  max-width: 1400px;   /* increased max-width */
-  width: 95%;          /* slightly wider overall */
-  margin: auto;
+  font-family: 'Segoe UI', sans-serif;
+  color: #1a1a1a;
 }
 
-.admission-table-container {
-  width: 100%;
-  margin-top: 20px;
-  overflow-x: hidden; /* avoid scroll */
-}
-.admission-table {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse; /* ensures borders don't double */
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid #ddd; /* outer border */
-}
-
-.admission-table th,
-.admission-table td {
-  padding: 18px 28px;
+/* Header */
+.dept-header {
   text-align: center;
-  font-size: 17px;
-  white-space: nowrap;
-  border: 1px solid #ddd; /* column & row lines */
+  margin-bottom: 20px;
+}
+.dept-header h1 {
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+.dept-header p {
+  color: #555;
+  margin-bottom: 15px;
+}
+.search-input {
+  padding: 10px 15px;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
 }
 
-.admission-table th {
-  background: #3498db;
+/* Grid - show 3 cards, scroll rest */
+.dept-grid {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+.dept-grid::-webkit-scrollbar {
+  height: 8px;
+}
+.dept-grid::-webkit-scrollbar-thumb {
+  background: #007bff;
+  border-radius: 4px;
+}
+.dept-grid::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Card - 3 visible at a time */
+.dept-card {
+  flex: 0 0 calc(33.333% - 13.33px); /* 3 cards width minus gap */
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 20px;
+  transition: transform 0.2s, border 0.2s, box-shadow 0.2s;
+  border: 2px solid transparent;
+}
+.dept-card:hover {
+  transform: translateY(-5px);
+  border: 2px solid #007bff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.dept-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.dept-head, .dept-stats {
+  margin: 5px 0;
+}
+.courses-list {
+  margin: 10px 0;
+}
+.course-tag {
+  display: inline-block;
+  background: #007bff;
   color: #fff;
-  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 20px;
+  margin-right: 5px;
+  margin-bottom: 5px;
+  font-size: 0.8rem;
+}
+.view-btn {
+  margin-top: 10px;
+  padding: 8px 15px;
+  border: none;
+  background: #28a745;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.view-btn:hover {
+  background: #218838;
 }
 
-.admission-table tr:nth-child(even) {
-  background: #f8f9fa;
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index: 1000;
+}
+.modal-content {
+  background: #fff;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.modal-info h4 {
+  margin: 10px 0 5px;
+}
+.modal-courses, .modal-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+ul {
+  padding-left: 20px;
+  margin: 10px 0;
+}
+
+/* Responsive */
+@media(max-width: 1024px){
+  .dept-card {
+    flex: 0 0 calc(50% - 10px); /* 2 cards on tablets */
+  }
+}
+@media(max-width: 768px){
+  .dept-card {
+    flex: 0 0 calc(50% - 10px); /* 2 cards on smaller tablets */
+  }
+}
+@media(max-width: 480px){
+  .dept-card {
+    flex: 0 0 80%; /* 1 card on mobile */
+    padding: 15px;
+  }
+  .course-tag {
+    font-size: 0.7rem;
+    padding: 3px 6px;
+  }
 }

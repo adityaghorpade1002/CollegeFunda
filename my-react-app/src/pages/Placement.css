@@ -1,163 +1,357 @@
-.placements-container {
+.placements-wrapper {
+  padding: 20px;
   font-family: 'Segoe UI', sans-serif;
-  padding: 2rem;
-  max-width: 1200px;
-  margin: auto;
-  color: #333;
+  color: #1a1a1a;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
-.placements-summary h2 {
-  font-size: 2rem;
-  font-weight: bold;
-  margin-bottom: 0.5rem;
+/* Stats Cards */
+.placements-stats-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
 }
-
-.placements-summary p {
-  color: #555;
-  margin-bottom: 2rem;
-}
-
-.placements-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-
-.stat-box {
-  background: #f6f7ff;
-  padding: 1.5rem;
+.stat-card {
+  flex: 1 1 calc(25% - 15px);
+  background: #0e60b8;
+  color: #110101;
   border-radius: 12px;
+  padding: 20px;
   text-align: center;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-
-.stat-box h3 {
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.stat-card h2 {
   font-size: 2rem;
-  color: #4a5cff;
+  margin-bottom: 5px;
+  line-height: 1.2;
+}
+.stat-card p {
+  font-size: 0.9rem;
   margin: 0;
 }
 
-.recruiters h3 {
-  margin-bottom: 1rem;
+/* Top Recruiters */
+.placements-recruiters {
+  margin-bottom: 30px;
 }
-
-.recruiter-list {
+.placements-recruiters h3 {
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+.recruiters-scroll {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  overflow-x: auto;
+  gap: 10px;
+  padding-bottom: 15px;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
 }
-
-.company-box {
-  padding: 0.5rem 1rem;
-  background: #f0f2ff;
-  border-radius: 8px;
-  font-weight: 500;
-  transition: all 0.3s ease;
+.recruiters-scroll::-webkit-scrollbar {
+  height: 8px;
 }
-
-.company-box:hover {
-  background: #4a5cff;
-  color: #fff;
+.recruiters-scroll::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
 }
-
-.view-all {
-  margin-top: 1rem;
-  background: #4a5cff;
-  color: #fff;
-  padding: 0.5rem 1.5rem;
-  border: none;
-  border-radius: 8px;
+.recruiters-scroll::-webkit-scrollbar-thumb {
+  background: #007bff;
+  border-radius: 4px;
+}
+.recruiters-scroll::-webkit-scrollbar-thumb:hover {
+  background: #0056b3;
+}
+.recruiter-card {
+  flex: 0 0 auto;
+  background: #f1f1f1;
+  color: #007bff;
+  padding: 12px 24px;
+  border-radius: 20px;
+  font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-.view-all:hover {
-  background: #3745cc;
-}
-
-.year-wise {
-  margin-top: 2rem;
-}
-
-.year-row {
+  transition: transform 0.2s, background 0.2s;
+  min-height: 44px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  touch-action: manipulation;
+}
+.recruiter-card:hover {
+  background: #007bff;
+  color: #fff;
+  transform: translateY(-3px);
 }
 
-.progress-bar {
+/* Year-wise Placement */
+.placements-yearwise {
+  margin-bottom: 30px;
+}
+.placements-yearwise h3 {
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+.year-progress {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  min-height: 44px;
+}
+.year-label {
+  width: 80px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.progress-container {
   flex: 1;
-  height: 8px;
+  height: 14px;
   background: #e0e0e0;
-  border-radius: 4px;
-  margin: 0 1rem;
+  border-radius: 7px;
+  margin: 0 15px;
   overflow: hidden;
-  min-width: 120px;
+  position: relative;
 }
-
-.fill {
+.progress-fill {
   height: 100%;
-  background: #4a5cff;
-  border-radius: 4px;
+  background: linear-gradient(90deg, #007bff, #0056b3);
+  border-radius: 7px 0 0 7px;
   transition: width 1s ease;
+  position: relative;
+}
+.year-percentage {
+  width: 50px;
+  font-weight: 600;
+  text-align: right;
+  flex-shrink: 0;
 }
 
-.internship {
-  margin-top: 2rem;
-  background: #f6f7ff;
-  padding: 1.5rem;
-  border-radius: 12px;
+/* Internship Section */
+.placements-internships {
+  margin-bottom: 30px;
 }
-
-.internship ul {
-  padding-left: 1rem;
-  margin-bottom: 1.5rem;
+.placements-internships h3 {
+  margin-bottom: 15px;
+  font-size: 1.5rem;
 }
-
-.internship-rate {
-  text-align: center;
-  background: #e8ebff;
-  padding: 1rem;
-  border-radius: 8px;
-}
-
-.internship-rate h3 {
-  color: #4a5cff;
-  font-size: 2rem;
+.placements-internships ul {
+  padding-left: 20px;
   margin: 0;
 }
+.placements-internships li {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
 
-/* Responsive Design */
-@media (max-width: 768px) {
-  .placements-summary h2 {
-    font-size: 1.5rem;
+/* Tablet Responsive */
+@media (max-width: 1024px) {
+  .placements-wrapper {
+    padding: 15px;
   }
-  .stat-box h3 {
-    font-size: 1.5rem;
+  
+  .stat-card {
+    flex: 1 1 calc(50% - 15px);
+    padding: 18px;
   }
-  .company-box {
-    flex: 1 1 45%;
-    text-align: center;
+  
+  .stat-card h2 {
+    font-size: 1.8rem;
+  }
+  
+  .recruiters-scroll {
+    gap: 8px;
+  }
+  
+  .recruiter-card {
+    padding: 10px 20px;
+    font-size: 0.95rem;
   }
 }
 
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .placements-wrapper {
+    padding: 12px;
+  }
+  
+  .placements-stats-cards {
+    gap: 12px;
+    margin-bottom: 25px;
+  }
+  
+  .stat-card {
+    flex: 1 1 calc(50% - 12px);
+    padding: 16px;
+    min-height: 100px;
+  }
+  
+  .stat-card h2 {
+    font-size: 1.6rem;
+    margin-bottom: 4px;
+  }
+  
+  .stat-card p {
+    font-size: 0.85rem;
+  }
+  
+  .placements-recruiters h3,
+  .placements-yearwise h3,
+  .placements-internships h3 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+  }
+  
+  .year-progress {
+    margin-bottom: 14px;
+    min-height: 40px;
+  }
+  
+  .year-label {
+    width: 65px;
+    font-size: 0.9rem;
+  }
+  
+  .progress-container {
+    height: 12px;
+    margin: 0 12px;
+  }
+  
+  .year-percentage {
+    width: 45px;
+    font-size: 0.9rem;
+  }
+  
+  .recruiter-card {
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    min-height: 40px;
+  }
+  
+  .placements-internships li {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Small Mobile Responsive */
 @media (max-width: 480px) {
-  .placements-container {
-    padding: 1rem;
+  .placements-wrapper {
+    padding: 10px;
   }
-  .year-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .progress-bar {
-    margin: 0.5rem 0;
-    width: 100%;
-  }
-  .company-box {
+  
+  .stat-card {
     flex: 1 1 100%;
+    padding: 15px;
+    margin-bottom: 0;
+  }
+  
+  .stat-card h2 {
+    font-size: 1.5rem;
+  }
+  
+  .stat-card p {
+    font-size: 0.8rem;
+  }
+  
+  .placements-stats-cards {
+    gap: 10px;
+  }
+  
+  .year-progress {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  
+  .year-label {
+    width: 100%;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+  }
+  
+  .progress-container {
+    margin: 0;
+    height: 10px;
+  }
+  
+  .year-percentage {
+    width: auto;
+    margin-left: auto;
+  }
+  
+  .recruiter-card {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    min-height: 36px;
+  }
+  
+  .recruiters-scroll {
+    padding-bottom: 12px;
+  }
+  
+  .placements-recruiters h3,
+  .placements-yearwise h3,
+  .placements-internships h3 {
+    font-size: 1.2rem;
+  }
+}
+/* Small Mobile Responsive */
+@media (max-width: 480px) {
+  .placements-wrapper {
+    padding: 10px;
+  }
+  
+  .placements-stats-cards {
+    gap: 10px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 cards per row */
+    grid-auto-rows: minmax(100px, auto);
+  }
+
+  .stat-card {
+    padding: 15px;
+    margin-bottom: 0;
+  }
+
+  .stat-card h2 {
+    font-size: 1.5rem;
+  }
+
+  .stat-card p {
+    font-size: 0.8rem;
+  }
+}
+
+/* Touch and Accessibility Improvements */
+@media (hover: none) and (pointer: coarse) {
+  .stat-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  
+  .recruiter-card:hover {
+    transform: none;
+  }
+  
+  .recruiter-card:active {
+    background: #007bff;
+    color: #fff;
+    transform: scale(0.98);
+  }
+}
+
+/* High DPI Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .progress-fill {
+    background: linear-gradient(90deg, #007bff, #0056b3);
   }
 }

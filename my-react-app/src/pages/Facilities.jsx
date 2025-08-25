@@ -124,7 +124,6 @@ const facilitiesData = [
 ];
 
 
-
 const categories = [
   "All Facilities",
   "Academic",
@@ -135,20 +134,21 @@ const categories = [
   "Healthcare",
 ];
 
-
 const Facilities = () => {
   const [selectedCategory, setSelectedCategory] = useState("All Facilities");
   const [search, setSearch] = useState("");
 
   const filteredFacilities = facilitiesData.filter((facility) => {
     const matchCategory = selectedCategory === "All Facilities" || facility.category === selectedCategory;
-
     const searchLower = search.toLowerCase();
     const matchSearch =
       facility.title.toLowerCase().includes(searchLower) ||
       facility.description.toLowerCase().includes(searchLower) ||
-      Object.values(facility.details).flat().join(" ").toLowerCase().includes(searchLower);
-
+      Object.values(facility.details)
+        .flat()
+        .join(" ")
+        .toLowerCase()
+        .includes(searchLower);
     return matchCategory && matchSearch;
   });
 
@@ -156,7 +156,6 @@ const Facilities = () => {
     <div className="facilities-page">
       <h1 className="page-heading">College Facilities</h1>
 
-      {/* Attractive Search Bar */}
       <div className="search-container">
         <input
           type="text"
@@ -180,7 +179,11 @@ const Facilities = () => {
         ))}
       </div>
 
-      <div className={`facility-cards ${selectedCategory === "All Facilities" ? "scroll-view" : ""}`}>
+      <div
+        className={`facility-cards ${
+          filteredFacilities.length === 1 ? "single-card" : "scroll-view"
+        }`}
+      >
         {filteredFacilities.length > 0 ? (
           filteredFacilities.map((facility) => (
             <div className="facility-card" key={facility.id}>
