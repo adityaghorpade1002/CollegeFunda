@@ -51,7 +51,7 @@ const Layout = () => {
         <Route path="/faculty-login" element={<FacultyLogin />} />
         <Route path="/horizontal" element={<HorizontalTabs />} />
         <Route path="/btech" element={<TopColleges />} />
-        <Route path="/college/:id" element={<CollegeInfoPage />} />
+        <Route path="/college/:cid" element={<CollegeInfoPage />} />
         <Route path="/college-ranks" element={<CollegeRanks />} />
         <Route path="/top-universities" element={<TopUniversities />} />
         <Route path="/register" element={<RegisterPage />} />

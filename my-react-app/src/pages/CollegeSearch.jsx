@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from "react";
 import "./CollegeSearch.css";
+import { getColleges } from "../api/College";
+import { useNavigate } from "react-router-dom";
 
 export default function CollegeSearch() {
   const courses = ["BBA", "MBA", "B.Tech", "M.Tech", "MBBS", "LLB"];
   const cities = ["Delhi", "Mumbai", "Bangalore", "Chennai", "Hyderabad", "Pune"];
+  const navigate = useNavigate();
 
   const sampleColleges = [
     {
@@ -98,6 +101,20 @@ export default function CollegeSearch() {
   const [filters, setFilters] = useState({ fees: "", ranking: "", exam: "", distance: "" });
   const [filteredColleges, setFilteredColleges] = useState(sampleColleges);
   const [sortBy, setSortBy] = useState("ranking");
+  const [college, setcollege] = useState([]);
+
+  useEffect(() => {
+    const loadData = async() => {
+      try{
+        const dummyData = await getColleges();
+        setcollege(dummyData);
+      }
+      catch(err){
+        console.log(err);
+      }
+    }
+    loadData();
+  }, [])
 
   useEffect(() => {
     handleSearch();
@@ -190,8 +207,9 @@ export default function CollegeSearch() {
   const toggleAdvancedFilters = () => setShowAdvancedFilters(!showAdvancedFilters);
   const clearFilters = () => setFilters({ fees: "", ranking: "", exam: "", distance: "" });
 
-  const viewDetails = (collegeName) => alert(`View details of ${collegeName}`);
-  const compareCollege = (collegeName) => alert(`Added ${collegeName} to compare list`);
+  const applyCollege = (cid) => {
+    navigate(`/college/${cid}`);
+  };
 
   return (
     <div className="college-search-container">
@@ -265,51 +283,40 @@ export default function CollegeSearch() {
         </div>
       )}
 
-      {filteredColleges.length > 0 ? (
-        <table className="college-table">
+     {filteredColleges.length > 0 ? (
+  <div className="table-wrapper">
+    <table className="college-table">
           <thead>
             <tr>
               <th>Name</th>
-              <th>Course</th>
               <th>City</th>
-              <th>Rating</th>
               <th>Established</th>
-              <th>Ranking</th>
-              <th>Fees (₹)</th>
-              <th>Placement %</th>
               <th>Type</th>
-              <th>Accreditation</th>
-              <th>Exams</th>
-              <th>Distance (km)</th>
-              <th>Actions</th>
+              <th>NAAC Grade</th>
+              <th>NAAC Score</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody>
-            {filteredColleges.map((college) => (
-              <tr key={college.name}>
-                <td>{college.name}</td>
-                <td>{college.course}</td>
-                <td>{college.city}</td>
-                <td>{college.rating}</td>
-                <td>{college.established}</td>
-                <td>{college.ranking}</td>
-                <td>{(college.fees / 100000).toFixed(1)}L</td>
-                <td>{college.placement}</td>
-                <td>{college.type}</td>
-                <td>{college.accreditation}</td>
-                <td>{college.exams.join(", ")}</td>
-                <td>{college.distance}</td>
+            {college.map((clg) => (
+              <tr key={clg.cid}>
+                <td>{clg.college_short_name}</td>
+                <td>{clg.city}</td>
+                <td>{clg.established_year}</td>
+                <td>{clg.college_type}</td>
+                <td>{clg.naac_grade || "-" }</td>
+                <td>{clg.naac_cgpa || "-"}</td>
                 <td>
-                  <button onClick={() => viewDetails(college.name)}>View</button>
-                  <button onClick={() => compareCollege(college.name)}>Compare</button>
+                  <button onClick={() => applyCollege(clg.cid)}>View More</button>
                 </td>
               </tr>
             ))}
           </tbody>
-        </table>
-      ) : (
-        <p className="no-data">No colleges found matching your criteria.</p>
-      )}
-    </div>
-  );
+         </table>
+  </div>
+) : (
+  <p className="no-data">No colleges found matching your criteria.</p>
+)}
+    </div>
+  );
 }

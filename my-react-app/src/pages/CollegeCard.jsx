@@ -1,61 +1,69 @@
-// src/pages/CollegeCard.jsx or CollegeHeader.jsx
+// src/pages/CollegeHeader.jsx
 
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { getCollegeById } from "../api/College";
 import {
   FaMapMarkerAlt,
   FaUniversity,
   FaCalendarAlt,
   FaBalanceScale,
 } from "react-icons/fa";
-import collegeBg from "../assets/collegebg.jpeg";   // ✅ import background image
-import logo from "../assets/company8.png";         // ✅ import logo
-import "./CollegeCard.css";                        // ✅ your CSS file
+import collegeBg from "../assets/collegebg.jpeg";   // fallback background
+import logo from "../assets/company8.png";         // fallback logo
+import "./CollegeCard.css";                        
 
-const CollegeHeader = ({ college }) => {
-  const data = college || {
-    name: "IIT Madras: Admission 2025, Courses, Fees, Ranking, Cutoff, Placement",
-    city: "Chennai",
-    state: "Tamil Nadu",
-    affiliation: "Autonomous University",
-    establishedYear: 1959,
-    backgroundImage: collegeBg, // ✅ use imported image
-    logo: logo,                 // ✅ use imported logo
-    ranking: "#1 For Overall By Outlook",
-    rating: 4.3,
-    reviews: 416,
-  };
+const CollegeHeader = ({ cid }) => {
+  const [college, setCollege] = useState(null);
+
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        console.log("Fetching college id:", cid);
+        const data = await getCollegeById(cid);
+        setCollege(data);
+        console.log("Inside college card : "+data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    loadData();
+  }, [cid]);
+
+  if (!college) {
+    return <p>Loading college details...</p>;
+  }
 
   return (
     <div
       className="college-header"
       style={{
-        backgroundImage: `url(${data.backgroundImage})`,
+        backgroundImage: `url(${college.backgroundImage || collegeBg})`,
       }}
     >
       <div className="overlay">
         <div className="college-content">
           <div className="college-left">
             <img
-              src={data.logo}
-              alt={`${data.name} logo`}
+              src={college.college_logo || logo}
+              alt={`${college.name} logo`}
               className="college-logo"
             />
             <div className="college-info">
-              <h1 className="college-title">{data.name}</h1>
+              <h1 className="college-title">{college.college_name}</h1>
               <span>
-                <FaMapMarkerAlt /> {data.city}, {data.state}
+                <FaMapMarkerAlt /> {college.city}, {college.state}
               </span>
               <div className="college-meta">
                 <span>
-                  <FaUniversity /> {data.affiliation}
+                  <FaUniversity /> {college.affiliation}
                 </span>{" "}
-                |
+                
                 <span>
-                  <FaCalendarAlt /> Estd {data.establishedYear}
+                  <FaCalendarAlt /> Estd {college.established_year}
                 </span>
               </div>
               <div className="college-ranking">
-                <span className="ranking-badge">{data.ranking}</span>
+                <span className="ranking-badge">{college.ranking}</span>
                 <a href="#" className="course-finder">
                   Course Finder
                 </a>{" "}
@@ -68,9 +76,9 @@ const CollegeHeader = ({ college }) => {
           </div>
           <div className="college-right">
             <div className="rating">
-              <span className="rating-score">{data.rating}</span>
+              <span className="rating-score">{college.rating}</span>
               <span className="stars">★★★★☆</span>
-              <a href="#">({data.reviews} Reviews)</a>
+              <a href="#">({college.reviews} Reviews)</a>
             </div>
             <button className="cta-btn">Will You Get In</button>
             <button className="cta-btn">Get Contact Details</button>

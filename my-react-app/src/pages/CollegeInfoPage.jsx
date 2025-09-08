@@ -45,11 +45,11 @@ const tabs = [
 
 
 export default function CollegeInfoPage() {
-  const { id } = useParams();
+  const { cid } = useParams(); 
   const [activeTab, setActiveTab] = useState("Info");
   const [showAll, setShowAll] = useState(true);
 
-  const university = universities[id];
+   const university = universities[1];
   if (!university) {
     return <p>College not found</p>;
   }
@@ -57,9 +57,12 @@ export default function CollegeInfoPage() {
 
 
   return (
+    
     <div className="college-page">
       <Navbar />
-      <CollegeCard />
+      
+      <CollegeCard cid={cid} />
+
       
 
    <div className="tab-controls">
