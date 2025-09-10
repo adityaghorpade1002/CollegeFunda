@@ -84,8 +84,7 @@ const LoginPage = ({ onClose, onOpenRegister }) => {
             className="close-btn"
             onClick={onClose}
             aria-label="Close login form"
-          >
-            <FaTimes />
+          > ×
           </button>
 
           <div className="login-header">

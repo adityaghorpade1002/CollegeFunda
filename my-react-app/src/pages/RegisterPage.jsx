@@ -172,7 +172,7 @@ if (resp.success) {
                 onClick={onClose}
                 aria-label="Close registration form"
               >
-                <FaTimes size={20} />
+                ×
               </button>
               <h2>Register Now To Apply</h2>
               <p className="subheading">Get details and latest updates</p>

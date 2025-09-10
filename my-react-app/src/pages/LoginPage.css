@@ -93,17 +93,20 @@
   position: absolute;
   top: 15px;
   right: 15px;
-  background: #ff4d4d;
-  border: none;
-  color: white;
+  color: black;
+  background: none;
   font-size: 22px;
+  border-radius: 10px;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.close-btn:hover{
+  background-color: red;
 }
 
 /* Header inside right panel */

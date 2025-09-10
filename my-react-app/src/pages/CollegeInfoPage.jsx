@@ -103,7 +103,7 @@ export default function CollegeInfoPage() {
 
         {(showAll || activeTab === "Courses & Fees") && (
 
-<CourseInfoModule  university={university} activeTab={activeTab} showAll={showAll} />
+<CourseInfoModule cid = {cid} activeTab={activeTab} showAll={showAll} />
 )}
 
  {(showAll || activeTab === "Reviews") && (

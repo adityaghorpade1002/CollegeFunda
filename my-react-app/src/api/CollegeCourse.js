@@ -23,7 +23,7 @@ export const fetchAllProgrammes = async () => {
 export const saveCollegeCourse = async (data) => {
     try {
         const response = await axios.post('http://localhost:3001/api/collegeCourse/addCollegeCourse/addCutoff', data);
-        return { success: true, savedData: data }; s
+        return { success: true, savedData: data }; 
     }
     catch (error) {
         console.error("Error creating course/cutoff:", error);
@@ -32,3 +32,9 @@ export const saveCollegeCourse = async (data) => {
 
 
 };
+
+// export const courseDetails = async(data) => {
+//     try{
+
+//     }
+// }

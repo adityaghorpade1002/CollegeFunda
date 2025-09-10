@@ -4,6 +4,10 @@
   color: white;
 }
 
+.top-universities h2{
+  color: black;
+}
+
 .row-wrapper {
   position: relative;
   display: flex;

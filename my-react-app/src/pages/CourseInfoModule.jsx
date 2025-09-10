@@ -1,5 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './CourseInfoModule.css';
+import {getProgram} from '../api/Programme';
+import { fetchCoursesByProgramme } from '../api/CollegeCourse';
+import { set } from 'mongoose';
 
 const coursesData = [
   {
@@ -346,12 +349,29 @@ const coursesData = [
   }
 ];
 
-const CourseInfoModule = () => {
+const CourseInfoModule = (cid) => {
   const [streamFilter, setStreamFilter] = useState('All');
-  const [programFilter, setProgramFilter] = useState('All');
+  const [courseFilter, setCourseFilter] = useState('All');
   const [selectedProgram, setSelectedProgram] = useState(null);
-
   const [searchTerm, setSearchTerm] = useState("");
+
+  const [stream , setStream] = useState([]);
+  const [course, setCourse] = useState([]);
+
+  useEffect(() => {
+  const fetchData = async () => {
+    try {
+      const streamData = await getProgram();
+      setStream(streamData);
+      console.log("Stream data:", JSON.stringify(streamData, null, 2));
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  fetchData();
+}, []);
+
 
 const getFilteredCourses = () => {
   const lowerSearch = searchTerm.toLowerCase();
@@ -362,10 +382,10 @@ const getFilteredCourses = () => {
         ? course.stream === streamFilter
         : true;
 
-    const matchesProgram =
-      programFilter && programFilter !== 'All'
-        ? course.program === programFilter
-        : true;
+    // const matchesProgram =
+    //   programFilter && programFilter !== 'All'
+    //     ? course.program === programFilter
+    //     : true;
 
     const matchesSearch = searchTerm
       ? [
@@ -390,7 +410,7 @@ const getFilteredCourses = () => {
           .some(field => field.toString().toLowerCase().includes(lowerSearch))
       : true;
 
-    return matchesStream && matchesProgram && matchesSearch;
+    // return matchesStream && matchesProgram && matchesSearch;
   });
 };
 
@@ -409,6 +429,27 @@ const getFilteredCourses = () => {
 
   const groupedPrograms = [...new Set(getFilteredCourses().map(c => c.program))];
 
+  async function getCourses(pid) {
+    try{
+      
+      const courseData = await fetchCoursesByProgramme(pid);
+      setCourse(courseData);
+      console.log("Course Data :", JSON.stringify(courseData, null, 2));
+    }
+    catch (err) {
+      console.log(err)
+    }
+  }
+
+  // function courseDetals(cid, short_course_name) {
+  //   try{
+  //     const courseDetails= await 
+  //   }
+  //   catch (err){
+  //     console.log(err)
+  //   }
+  // }
+
   return (
     <div className="course-module">
       <h1 className="title">Courses & Fees ({coursesData.length} Courses)</h1>
@@ -417,27 +458,39 @@ const getFilteredCourses = () => {
 <div className="filters">
   <div className="filter-section">
     <label className="filter-label">Filter by Stream & Program:</label>
-    <div className="filter-buttons">
-      {uniqueStreams.map(stream => (
-        <button
-          key={stream}
-          className={`filter-btn ${streamFilter === stream ? 'active' : ''}`}
-          onClick={() => setStreamFilter(stream)}
-        >
-          {stream}
-        </button>
-      ))}
+     <div className="filter-buttons">
+      <div className="stream-section">
+  {stream.map(st => (
+    <button
+      key={st.pid}
+      className={`filter-btn ${streamFilter === st ? 'active' : ''}`}
+      onClick={() => getCourses(st.pid)}
+    >
+      {st.programme_name}
+    </button>
+  ))}
+</div>
 
-      {uniquePrograms.map(program => (
-        <button
-          key={program}
-          className={`filter-btn ${programFilter === program ? 'active' : ''}`}
-          onClick={() => setProgramFilter(program)}
-        >
-          {program}
-        </button>
-      ))}
-    </div>
+{/* Show courses only when available */}
+{course.length > 0 && (
+  <div className="course-section" style={{ marginTop: "20px" }}>
+    <h4 className="course-title" style={{ marginBottom: "10px", alignItems: "start" }}>
+      Courses
+    </h4>
+    {course.map(c => (
+      <button
+        key={c.cid || c.course_id}
+        className={`filter-btn ${courseFilter === c.short_course_name ? 'active' : ''}`}
+        onClick={() => setCourseFilter(c.short_course_name)}
+        style={{justifyContent: "space-between"}}
+      >
+        {c.short_course_name}
+      </button>
+    ))}
+  </div>
+)}
+
+    </div> 
   </div>
 
   {/* Search by Fee or Other Fields */}
