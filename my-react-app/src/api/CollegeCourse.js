@@ -1,40 +1,70 @@
 // src/api/courseApi.js
 import axios from 'axios';
-// Simulates fetching the master list of all courses
+
+const API_BASE = "http://localhost:3001/api";
+
+// ✅ Fetch courses by programme ID
 export const fetchCoursesByProgramme = async (pid) => {
-    console.log("Fetching all courses...");
-    // In a real app, this would be a database call.
-    const response = await axios.get(`http://localhost:3001/api/collegeCourse/programme/${pid}`);
-    const data = response.data;
-    console.log(data);
-    return data;
+    if (!pid) {
+        console.error("❌ fetchCoursesByProgramme called with invalid pid:", pid);
+        return [];
+    }
+    try {
+        console.log("📡 Fetching all courses for programme ID:", pid);
+        const response = await axios.get(`${API_BASE}/collegeCourse/programme/${Number(pid)}`);
+        console.log("✅ Courses fetched:", response.data);
+        return response.data;
+    } catch (error) {
+        console.error("❌ Error fetching courses:", error);
+        throw new Error("Failed to fetch courses.");
+    }
 };
 
-// Simulates fetching the master list of all programmes
+// ✅ Fetch all programmes
 export const fetchAllProgrammes = async () => {
-    const response = await axios.get('http://localhost:3001/api/programme');
-    const data = response.data;
-    console.log(data);
-
-    return data;
+    try {
+        console.log("📡 Fetching all programmes...");
+        const response = await axios.get(`${API_BASE}/programme`);
+        console.log("✅ Programmes fetched:", response.data);
+        return response.data;
+    } catch (error) {
+        console.error("❌ Error fetching programmes:", error);
+        throw new Error("Failed to fetch programmes.");
+    }
 };
 
-// Simulates saving the new college-course relationship to the database
+// ✅ Save new college-course relationship + cutoff
 export const saveCollegeCourse = async (data) => {
     try {
-        const response = await axios.post('http://localhost:3001/api/collegeCourse/addCollegeCourse/addCutoff', data);
-        return { success: true, savedData: data }; 
+        console.log("📡 Saving new college-course relation:", data);
+        const response = await axios.post(
+            `${API_BASE}/collegeCourse/addCollegeCourse/addCutoff`,
+            data
+        );
+        console.log("✅ College-course saved:", response.data);
+        return { success: true, savedData: response.data };
+    } catch (error) {
+        console.error("❌ Error creating course/cutoff:", error);
+        throw new Error("Failed to create course/cutoff in the server.");
     }
-    catch (error) {
-        console.error("Error creating course/cutoff:", error);
-        throw new Error('Failed to create course/cutoff in the server.');
-    }
-
-
 };
 
-// export const courseDetails = async(data) => {
-//     try{
+// ✅ Fetch course details by collegeId (cid) and courseRelationId (crid)
+export const fetchCourseDetails = async (cid, crid) => {
+    if (!cid || !crid) {
+        console.error("❌ Invalid cid or crid passed to fetchCourseDetails:", cid, crid);
+        return null;
+    }
 
-//     }
-// }
+    try {
+        console.log("📡 Fetching course details with:", { cid, crid });
+        const response = await axios.get(
+            `${API_BASE}/collegeCourse/details/${Number(cid)}/${Number(crid)}`
+        );
+        console.log("✅ Course details fetched:", response.data);
+        return response.data;
+    } catch (error) {
+        console.error("❌ Error fetching course details:", error);
+        throw new Error("Failed to fetch course details.");
+    }
+};

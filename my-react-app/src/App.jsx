@@ -1,5 +1,6 @@
-import React, { useState } from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+// App.js
+import React, { useState, useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import Navbar from "./pages/Navbar";
 import Home from "./pages/Home";
@@ -7,7 +8,6 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import LoginPage from "./pages/LoginPage";
 import FacultyLogin from "./pages/FacultyLogin";
-import FeatureCards from "./pages/FeatureCards";
 import HorizontalTabs from "./pages/studygoal";
 import TopColleges from "./pages/TopColleges";
 import CollegeRanks from './pages/CollegeRanks';
@@ -28,7 +28,7 @@ import Department from "./pages/Department";
 import Hostel from "./pages/Hostel";
 import Faculty from "./pages/Faculty";
 import CollegeSearch from "./pages/CollegeSearch";
-import CollegesDirectory  from  "./pages/CollegesDirectory";              
+import CollegesDirectory from "./pages/CollegesDirectory";
 
 import './App.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
@@ -37,12 +37,20 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 const Layout = () => {
   const [showLogin, setShowLogin] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
-  const location = useLocation();
-  const hideNavbar = location.pathname.startsWith("/college/");
+
+  // ⏳ Auto open login after 10 sec
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowLogin(true);
+    }, 10000); // 10000ms = 10 seconds
+
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <>
-      {!hideNavbar && <Navbar onLoginClick={() => setShowLogin(true)} />}
+      {/* ✅ Navbar will always be visible */}
+      <Navbar onLoginClick={() => setShowLogin(true)} />
 
       <Routes>
         <Route path="/" element={<Home />} />

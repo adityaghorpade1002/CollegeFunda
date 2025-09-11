@@ -26,8 +26,10 @@
   padding: 18px 28px;
   text-align: center;
   font-size: 17px;
-  white-space: nowrap;
-  border: 1px solid #ddd; /* column & row lines */
+  white-space: normal;     /* allow text to wrap */
+  word-wrap: break-word;   /* break long words */
+  overflow-wrap: break-word; /* modern alternative */
+  border: 1px solid #ddd;
 }
 
 .admission-table th {

@@ -59,7 +59,7 @@ export default function CollegeInfoPage() {
   return (
     
     <div className="college-page">
-      <Navbar />
+      {/* <Navbar /> */}
       
       <CollegeCard cid={cid} />
 
@@ -103,7 +103,9 @@ export default function CollegeInfoPage() {
 
         {(showAll || activeTab === "Courses & Fees") && (
 
-<CourseInfoModule cid = {cid} activeTab={activeTab} showAll={showAll} />
+<CourseInfoModule collegeId={cid} activeTab={activeTab} showAll={showAll} />
+
+
 )}
 
  {(showAll || activeTab === "Reviews") && (
