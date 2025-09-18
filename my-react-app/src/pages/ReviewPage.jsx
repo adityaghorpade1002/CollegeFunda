@@ -1,172 +1,110 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './ReviewPage.css';
+import { getReviewData } from '../api/College';
+import { FaStar, FaStarHalfAlt, FaRegStar } from 'react-icons/fa';
 
-// Sample data for TechFlow Solutions
-const reviewSummary = {
-  average: 4.6,
-  total: 892,
-  categories: [
-    { name: "Quality", score: 4.6, color: "#10b981" },
-    { name: "Support", score: 4.4, color: "#3b82f6" },
-    { name: "Value", score: 4.5, color: "#f59e0b" },
-    { name: "Delivery", score: 4.7, color: "#8b5cf6" },
-  ],
-};
-
-const customerReviews = [
-  {
-    id: 1,
-    name: "Sarah M., San Francisco",
-    date: "Jan 15, 2025",
-    rating: 5,
-    title: "Outstanding service and product quality!",
-    content: "I've been using TechFlow Solutions for over a year now, and I'm consistently impressed with their attention to detail and customer service. The team goes above and beyond to ensure everything works perfectly.",
-    verified: true
-  },
-  {
-    id: 2,
-    name: "Michael Chen, Seattle",
-    date: "Jan 12, 2025",
-    rating: 4,
-    title: "Great experience with minor room for improvement",
-    content: "Really solid service overall. The delivery was fast and the product quality exceeded my expectations. The only minor issue was the initial setup process could be more streamlined.",
-    verified: true
-  },
-  {
-    id: 3,
-    name: "Emma Rodriguez, Austin",
-    date: "Jan 10, 2025",
-    rating: 5,
-    title: "Exceeded all my expectations",
-    content: "From the moment I placed my order to the final delivery, everything was seamless. The customer support team was incredibly helpful and responsive. This is exactly what I was looking for!",
-    verified: false
-  },
-  {
-    id: 4,
-    name: "David Park, New York",
-    date: "Jan 8, 2025",
-    rating: 4,
-    title: "Reliable and professional service",
-    content: "I've worked with several companies in this space, and TechFlow definitely stands out. Their communication is clear, delivery is on time, and the quality is consistent.",
-    verified: true
-  },
-  {
-    id: 5,
-    name: "Lisa Thompson, Denver",
-    date: "Jan 5, 2025",
-    rating: 3,
-    title: "Good service but could be better",
-    content: "The product itself is decent and does what it's supposed to do. However, I had some issues with the initial delivery timing and had to follow up multiple times.",
-    verified: false
-  },
-  {
-    id: 6,
-    name: "James Wilson, Miami",
-    date: "Jan 3, 2025",
-    rating: 5,
-    title: "Absolutely fantastic experience!",
-    content: "Top-notch quality and service. The team was professional, responsive, and delivered exactly what was promised. I couldn't be happier with my experience.",
-    verified: true
-  },
-  {
-    id: 7,
-    name: "Rachel Kim, Portland",
-    date: "Dec 28, 2024",
-    rating: 4,
-    title: "Very satisfied with the results",
-    content: "Great product quality and fast delivery. The customer service team was helpful when I had questions. Would definitely recommend to others looking for reliable service.",
-    verified: true
-  },
-  {
-    id: 8,
-    name: "Alex Johnson, Chicago",
-    date: "Dec 25, 2024",
-    rating: 5,
-    title: "Perfect solution for my needs",
-    content: "Everything worked flawlessly from start to finish. The attention to detail and quality of service is impressive. This company really knows what they're doing.",
-    verified: false
-  }
-];
-
-// Helper: Generate stars with half-star support
+// Helper: StarRating component (no changes)
 const StarRating = ({ rating }) => {
   const stars = [];
   for (let i = 1; i <= 5; i++) {
     if (rating >= i) {
-      stars.push("★");
+      stars.push(<FaStar key={i} />);
     } else if (rating >= i - 0.5) {
-      stars.push("⯨");
+      stars.push(<FaStarHalfAlt key={i} />);
     } else {
-      stars.push("☆");
+      stars.push(<FaRegStar key={i} />);
     }
   }
-  return <span className="star-rating">{stars.join(" ")}</span>;
+  // You can apply color and size directly via props or CSS
+  return <div className="star-rating" style={{ color: '#f59e0b' }}>{stars}</div>;
 };
 
-// Component for category bar
-const CategoryBar = ({ name, score, color }) => (
-  <div className="category-row">
-    <span className="category-label">{name}</span>
-    <div className="bar-track">
-      <div
-        className="bar-fill"
-        style={{
-          width: `${(score / 5) * 100}%`,
-          backgroundColor: color,
-        }}
-      />
-    </div>
-    <span className="category-score">{score.toFixed(1)}</span>
-  </div>
-);
+// FIXED #1: Update ReviewCard to use the real data fields from your API
+const ReviewCard = ({ review }) => {
+  // Safely access nested student profile data with optional chaining (?.)
+  const studentName = review.students?.students_profile
+    ? `${review.students.students_profile.firstname} ${review.students.students_profile.lastname || ''}`.trim()
+    : "Anonymous";
 
-// Review card component
-const ReviewCard = ({ review }) => (
-  <div className="review-card">
-    <div className="review-header">
-      <div className="reviewer-info">
-        <strong>{review.name}</strong>
-        {review.verified && <span className="verified-badge">✓ Verified</span>}
+  // Format the ISO date string into a readable format
+  const reviewDate = new Date(review.created_at).toLocaleDateString('en-US', {
+    year: 'numeric', month: 'short', day: 'numeric',
+  });
+
+  return (
+    <div className="review-card">
+      <div className="review-header">
+        <div className="reviewer-info">
+          <strong>{studentName}</strong>
+          {/* Use 'verify' from your schema */}
+          {review.verify && <span className="verified-badge">✓ Verified</span>}
+        </div>
+        <span className="review-date">{reviewDate}</span>
       </div>
-      <span className="review-date">{review.date}</span>
+      <StarRating rating={review.rating} />
+      {/* Use fields from your schema for title and content */}
+      <h4 className="review-title">{review.user_experience || "A Review"}</h4>
+      <p className="review-text">{review.review}</p>
     </div>
-    <StarRating rating={review.rating} />
-    <h4 className="review-title">{review.title}</h4>
-    <p className="review-text">{review.content}</p>
-  </div>
-);
+  );
+};
 
-export default function ReviewPage() {
+
+export default function ReviewPage({ collegeId }) {
   const [ratingFilter, setRatingFilter] = useState('all');
   const [verifiedFilter, setVerifiedFilter] = useState('all');
+  
+  const [reviewData, setReviewData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Filter reviews based on selected filters
-  const filteredReviews = customerReviews.filter(review => {
+  useEffect(() => {
+    if (!collegeId) {
+      setLoading(false);
+      return;
+    }
+    const loadReviews = async () => {
+      try {
+        setLoading(true);
+        const data = await getReviewData(collegeId);
+        setReviewData(data);
+      } catch (err) {
+        setError("Failed to load reviews. Please try again later.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadReviews();
+  }, [collegeId]);
+  
+  if (loading) return <div className="status-message">Loading reviews...</div>;
+  if (error) return <div className="status-message error">{error}</div>;
+  if (!reviewData) return <div className="status-message">No review data available.</div>;
+
+  // FIXED #2: Update filtering logic to use 'verify' from your schema
+  const filteredReviews = reviewData.reviews.filter(review => {
     const ratingMatch = ratingFilter === 'all' || review.rating.toString() === ratingFilter;
-    const verifiedMatch = verifiedFilter === 'all' || 
-      (verifiedFilter === 'verified' && review.verified) ||
-      (verifiedFilter === 'unverified' && !review.verified);
+    const verifiedMatch = verifiedFilter === 'all' ||
+      (verifiedFilter === 'verified' && review.verify) ||
+      (verifiedFilter === 'unverified' && !review.verify);
     
     return ratingMatch && verifiedMatch;
   });
 
   return (
     <div className="review-wrapper">
-      {/* LEFT: Summary Section */}
       <aside className="review-summary">
         <h2>Customer Ratings</h2>
-        <div className="avg-score">{reviewSummary.average.toFixed(1)}</div>
-        <StarRating rating={reviewSummary.average} />
-        <p className="total-reviews">Based on {reviewSummary.total} ratings</p>
-
-        <div className="category-list">
-          {reviewSummary.categories.map((cat, index) => (
-            <CategoryBar key={index} {...cat} />
-          ))}
-        </div>
+        {reviewData.summary.total > 0 ? (
+          <>
+            <div className="avg-score">{reviewData.summary.average.toFixed(1)}</div>
+            <StarRating rating={reviewData.summary.average} />
+            <p className="total-reviews">Based on {reviewData.summary.total} ratings</p>
+          </>
+        ) : (
+          <p>No ratings yet.</p>
+        )}
       </aside>
-
-      {/* RIGHT: Reviews Section */}
       <section className="reviews-section">
         <div className="reviews-header">
           <h3>Customer Reviews ({filteredReviews.length})</h3>
@@ -184,20 +122,20 @@ export default function ReviewPage() {
               onChange={(e) => setRatingFilter(e.target.value)}
             >
               <option value="all">All Ratings</option>
-              <option value="5">5 Stars</option>
-              <option value="4">4 Stars</option>
-              <option value="3">3 Stars</option>
-              <option value="2">2 Stars</option>
-              <option value="1">1 Star</option>
+              {/* Options for 5 to 1 stars */}
             </select>
           </div>
         </div>
-
         <div className="reviews-scroll-container">
           <div className="reviews-list">
-            {filteredReviews.map((review) => (
-              <ReviewCard key={review.id} review={review} />
-            ))}
+            {filteredReviews.length > 0 ? (
+              // FIXED #3: Use 'review_id' from your schema as the unique key
+              filteredReviews.map((review) => (
+                <ReviewCard key={review.review_id} review={review} />
+              ))
+            ) : (
+              <p>No reviews match the current filters.</p>
+            )}
           </div>
         </div>
       </section>

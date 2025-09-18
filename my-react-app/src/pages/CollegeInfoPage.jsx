@@ -110,11 +110,11 @@ export default function CollegeInfoPage() {
 
  {(showAll || activeTab === "Reviews") && (
 
-<ReviewPage  university={university} activeTab={activeTab} showAll={showAll} />
+<ReviewPage collegeId={cid} university={university} activeTab={activeTab} showAll={showAll} />
 )}
 {(showAll || activeTab === "Gallery") && (
 
-<CampusGallery  university={university} activeTab={activeTab} showAll={showAll} />
+<CampusGallery  collegeId={cid} university={university} activeTab={activeTab} showAll={showAll} />
 )}
 {(showAll || activeTab === "Departments") && (
 

@@ -2,8 +2,12 @@
 import React, { useEffect, useState } from "react";
 import "./CourseInfoModule.css";
 import { getProgram } from "../api/Programme";
-import { fetchCoursesByProgramme, fetchCourseDetails } from "../api/CollegeCourse";
-
+import {
+  fetchCourseDetails,
+  fetchAllCollegeCourses,
+  fetchCoursesByStream, // Assumed new API function
+  fetchCoursesByProgramme
+} from "../api/CollegeCourse";
 
 const CourseInfoModule = ({ collegeId }) => {
   const [streams, setStreams] = useState([]);
@@ -12,97 +16,91 @@ const CourseInfoModule = ({ collegeId }) => {
   const [selectedStream, setSelectedStream] = useState(null);
   const [selectedProgram, setSelectedProgram] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
 
-  // ✅ Fetch all streams/programmes on mount
+  // Fetches initial data (all streams and all courses) on component mount
   useEffect(() => {
-    const fetchStreams = async () => {
+    const loadInitialData = async () => {
+      setIsLoading(true);
       try {
-        const data = await getProgram();
-        setStreams(data || []);
-        console.log("✅ Streams loaded:", data);
+        const [streamsData, allCoursesData] = await Promise.all([
+          getProgram(),
+          fetchAllCollegeCourses(collegeId)
+        ]);
+
+        setStreams(streamsData || []);
+        setCourses(allCoursesData || []);
       } catch (err) {
-        console.error("❌ Error fetching streams:", err);
+        console.error("❌ Error fetching initial data:", err);
+      } finally {
+        setIsLoading(false);
       }
     };
-    fetchStreams();
-  }, []);
 
-  // ✅ Handle stream click → fetch programmes
+    if (collegeId) {
+      loadInitialData();
+    }
+  }, [collegeId]);
+
+  // ✅ UPDATED: Handles clicking a stream button -> fetches COURSES directly
   const handleStreamClick = async (stream) => {
     setSelectedStream(stream);
-    setSelectedProgram(null);
-    setCourses([]);
+    setSelectedProgram(null); // Reset program selection
+    setPrograms([]);          // Clear programs array, as this step is now bypassed
+    setCourses([]);           // Clear previous course list
+    setIsLoading(true);
     try {
-      const programsData = await fetchCoursesByProgramme(stream.pid);
-      setPrograms(programsData || []);
-      console.log("✅ Programs loaded for stream:", stream, programsData);
+      // New logic: Fetch courses directly using collegeId and stream's pid
+      const courseData = await fetchCoursesByStream(collegeId, stream.pid);
+      const programData = await fetchCoursesByProgramme(stream.pid);
+      setCourses(courseData || []);
+      setPrograms(programData);
     } catch (err) {
-      console.error("❌ Error fetching programs:", err);
+      console.error("❌ Error fetching courses for stream:", err);
+    } finally {
+      setIsLoading(false);
     }
   };
 
-  // ✅ Handle program click → fetch detailed courses
+  // This function remains for any other logic that might use it,
+  // but handleStreamClick no longer leads to it.
   const handleProgramClick = async (program) => {
-    if (!collegeId) {
-      console.warn("⚠️ No collegeId provided. Skipping course fetch.");
-      return;
-    }
-
     setSelectedProgram(program);
     setCourses([]);
-
+    setIsLoading(true);
     try {
-      const programmeList = program.course_programme || [];
-      if (programmeList.length === 0) {
-        console.warn("⚠️ No course_programme found for program:", program);
-        return;
-      }
-
-      // call backend for each crid
-      const courseDetailsPromises = programmeList.map((cr) =>
-        fetchCourseDetails(Number(collegeId), Number(cr.crid || cr.courseRelationId))
-      );
-
-      const courseDetails = await Promise.all(courseDetailsPromises);
-
-      // flatten results
-      const flattenedCourses = courseDetails.flatMap((c) => {
-        if (!c) return [];
-        if (Array.isArray(c)) return c;
-        if (c.data) return c.data;
-        return [c];
-      });
-
-      setCourses(flattenedCourses);
-      console.log("✅ Courses loaded for program:", program, flattenedCourses);
+      const courseDetails = await fetchCourseDetails(collegeId, program.crid);
+      setCourses(courseDetails || []);
     } catch (err) {
-      console.error("❌ Error fetching courses:", err);
+      console.error("❌ Error fetching course details:", err);
+    } finally {
+      setIsLoading(false);
     }
   };
 
-  // ✅ Filter courses by search term
   const filteredCourses = courses.filter((course) => {
     if (!searchTerm) return true;
     const lowerSearch = searchTerm.toLowerCase();
-    return Object.values(course).some(
-      (val) => val && val.toString().toLowerCase().includes(lowerSearch)
+    return (
+      course.course?.course_name?.toLowerCase().includes(lowerSearch) ||
+      course.specialization?.toLowerCase().includes(lowerSearch) ||
+      course.fees_details?.toString().toLowerCase().includes(lowerSearch) ||
+      course.eligibility?.toLowerCase().includes(lowerSearch)
     );
   });
 
   return (
     <div className="course-module">
-      <h1 className="title">Courses Information</h1>
+      <h1 className="title">Courses & Fees</h1>
 
-      {/* Streams */}
+      {/* Streams Filter */}
       <div className="filter-section">
         <h3>Select Stream:</h3>
         <div className="filter-buttons">
           {streams.map((stream) => (
             <button
               key={stream.pid}
-              className={
-                selectedStream?.pid === stream.pid ? "active filter-btn" : "filter-btn"
-              }
+              className={selectedStream?.pid === stream.pid ? "active" : ""}
               onClick={() => handleStreamClick(stream)}
             >
               {stream.programme_name}
@@ -111,34 +109,30 @@ const CourseInfoModule = ({ collegeId }) => {
         </div>
       </div>
 
-      {/* Programs */}
+      {/* Programs Filter (This section will no longer appear from a stream click) */}
       {programs.length > 0 && (
         <div className="filter-section">
           <h3>Select Program:</h3>
-          <div className="filter-buttons">
-            {programs.map((program) => (
-              <button
-                key={program.pid || program.program_id}
-                className={
-                  selectedProgram?.pid === program.pid
-                    ? "active filter-btn"
-                    : "filter-btn"
-                }
-                onClick={() => handleProgramClick(collegeId , program.cr)}
-              >
-                {program.program_name || program.short_course_name}
-              </button>
-            ))}
-          </div>
+            <div className="filter-buttons">
+              {programs.map(program => (
+                <button
+                  key={program.crid || program.program_id}
+                  className={selectedProgram === program ? 'active filter-btn' : 'filter-btn'}
+                  onClick={() => handleProgramClick(program)}
+                >
+                  {program.program_name || program.short_course_name}
+                </button>
+              ))}
+            </div>
         </div>
       )}
 
-      {/* Search */}
-      {courses.length > 0 && (
+      {/* Search Bar */}
+      {!isLoading && (
         <div className="filter-section">
           <input
             type="text"
-            placeholder="Search by fee, eligibility, or dates..."
+            placeholder="Search displayed courses..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="search-input"
@@ -147,45 +141,37 @@ const CourseInfoModule = ({ collegeId }) => {
       )}
 
       {/* Courses Table */}
-      {filteredCourses.length > 0 && (
+      {isLoading ? (
+        <p>Loading courses...</p>
+      ) : filteredCourses.length > 0 ? (
         <div className="table-wrapper">
           <table className="course-table">
             <thead>
               <tr>
-                <th>Course</th>
+                <th>Course Name</th>
                 <th>Specialization</th>
-                <th>Sub-Specialization</th>
-                <th>Intake</th>
-                <th>Duration</th>
-                <th>Fees</th>
+                <th>Fees Details</th>
                 <th>Eligibility</th>
-                <th>Application Dates</th>
+                <th>Application Start</th>
+                <th>Application End</th>
               </tr>
             </thead>
             <tbody>
               {filteredCourses.map((course, index) => (
-                <tr key={index}>
-                  <td>{course.course || course.course_name || "-"}</td>
-                  <td>{course.specialization || course.specialization_name || "-"}</td>
-                  <td>
-                    {course.subSpecialization ||
-                      course.sub_specialization_name ||
-                      "-"}
-                  </td>
-                  <td>{course.intake || course.intake_capacity || "-"}</td>
-                  <td>{course.duration || course.course_duration || "-"}</td>
-                  <td>{course.fees || course.annual_fees || "-"}</td>
-                  <td>{course.eligibility || course.eligibility_criteria || "-"}</td>
-                  <td>
-                    {course.application_start_date && course.application_end_date
-                      ? `${course.application_start_date} - ${course.application_end_date}`
-                      : "-"}
-                  </td>
+                <tr key={course.ccid || index}>
+                  <td>{course.course?.course_name || course.course_name || "-"}</td>
+                  <td>{course.specialization || "-"}</td>
+                  <td>{course.fees_details || "-"}</td>
+                  <td>{course.eligibility || "-"}</td>
+                  <td>{course.application_start || "-"}</td>
+                  <td>{course.application_end || "-"}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+      ) : (
+        <p>No courses found for the selected criteria.</p>
       )}
     </div>
   );

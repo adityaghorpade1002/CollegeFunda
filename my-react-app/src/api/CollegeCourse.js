@@ -68,3 +68,36 @@ export const fetchCourseDetails = async (cid, crid) => {
         throw new Error("Failed to fetch course details.");
     }
 };
+
+export const fetchCoursesByStream = async (cid, pid) => {
+    if (!cid || !pid) {
+        console.error("❌ Invalid cid or crid passed to fetchCourseDetails:", cid, pid);
+        return null;
+    }
+
+    try {
+        console.log("📡 Fetching course details with:", { cid, pid });
+        const response = await axios.get(
+            `${API_BASE}/collegeCourse/stream/${Number(cid)}/${Number(pid)}`
+        );
+        console.log("✅ Course details fetched:", response.data);
+        return response.data;
+    } catch (error) {
+        console.error("❌ Error fetching course details:", error);
+        throw new Error("Failed to fetch course details.");
+    }
+};
+
+
+export const fetchAllCollegeCourses = async (cid) => {
+    try{
+        console.log("Fetching all courses for college ID:", cid);
+        const response = await axios.get(`${API_BASE}/collegeCourse/${Number(cid)}`);
+        console.log("Courses fetched:", response.data);
+        return response.data;
+    }
+    catch(err){
+        console.log("Error Fetching College Course Details");
+    }
+
+};

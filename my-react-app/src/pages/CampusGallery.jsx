@@ -1,213 +1,121 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./CampusGallery.css";
+import { getGalleryData } from "../api/College";
 
+const CampusGallery = ({ collegeId }) => {
+  const [galleryData, setGalleryData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [selectedFacility, setSelectedFacility] = useState(null);
 
+  // STEP 1: Add state for the zoomed image URL
+  const [zoomedImageUrl, setZoomedImageUrl] = useState(null);
 
-import building from '../assets/building.jpeg';
-import library from '../assets/library.jpeg';
-import sports from '../assets/sports.jpeg';
-import garden from '../assets/garden.jpeg';
-import hostel from '../assets/hostel.jpeg';
-import canteen from '../assets/canteen.jpeg';
-import parking from '../assets/parking.jpeg';
-import auditorium from '../assets/auditorium.jpeg';
+  useEffect(() => {
+    // ... (your existing useEffect code remains unchanged)
+    if (!collegeId) {
+      setLoading(false);
+      return;
+    }
+    const loadData = async () => {
+      try {
+        setLoading(true);
+        const data = await getGalleryData(collegeId);
+        const facilitiesWithImages = data.filter(
+          (facility) => facility.facility_images && facility.facility_images.length > 0
+        );
+        setGalleryData(facilitiesWithImages ?? []);
+      } catch (err) {
+        setError("Failed to fetch gallery images. Please try again later.");
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadData();
+  }, [collegeId]);
 
-import classroom1 from '../assets/classroom1.jpeg';
-import classroom2 from '../assets/classroom2.jpeg';
-import classroom3 from '../assets/classroom3.jpeg';
-import classroom4 from '../assets/classroom4.jpeg';
+  const handleFacilityClick = (facility) => {
+    setSelectedFacility(facility);
+  };
+  
+  // Handlers to open and close the modal
+  const openZoomModal = (imageUrl) => {
+    setZoomedImageUrl(imageUrl);
+  };
 
-import lab from '../assets/lab.jpeg';
-import computer from '../assets/computer.jpeg';
-import gym from '../assets/gym.jpeg';
+  const closeZoomModal = () => {
+    setZoomedImageUrl(null);
+  };
 
-import event1 from '../assets/event1.jpeg';
-import event2 from '../assets/event2.jpeg';
-import event3 from '../assets/event3.jpeg';
-import event4 from '../assets/event4.jpeg';
+  if (loading) {
+    return <div className="status-message"><h2>Loading Gallery... 🖼️</h2></div>;
+  }
 
-
-
-
-const CampusGallery = () => {
-  const [activeTab, setActiveTab] = useState("campus");
-  const [filter, setFilter] = useState("all");
-
-  const campusData = [
-  { icon: building, title: "Main Building", category: "building" },
-  { icon: library, title: "Library Complex", category: "library" },
-  { icon: sports, title: "Sports Complex", category: "sports" },
-  { icon: garden, title: "Campus Garden", category: "garden" },
-  { icon: hostel, title: "Hostel Area", category: "hostel" },
-  { icon: canteen, title: "Canteen", category: "facility" },
-  { icon: parking, title: "Parking Area", category: "facility" },
-  { icon: auditorium, title: "Auditorium", category: "facility" },
-  { icon: classroom1, title: "Classroom 1" },
-  { icon: classroom2, title: "Classroom 2" },
-  { icon: classroom3, title: "Classroom 3" },
-  { icon: classroom4, title: "Classroom 4" },
-  { icon: lab, title: "Science Lab" },
-  { icon: computer, title: "Computer Lab" },
-  { icon: library, title: "Library" },
-  { icon: gym, title: "Gym" },
-  { icon: event1, title: "Annual Function" },
-  { icon: event2, title: "Sports Day" },
-  { icon: event3, title: "Cultural Fest" },
-  { icon: event4, title: "Convocation" }
-];
-
-
- const classroomData = [
-  { icon: classroom1, title: "Classroom 1" },
-  { icon: classroom2, title: "Classroom 2" },
-  { icon: classroom3, title: "Classroom 3" },
-  { icon: classroom4, title: "Classroom 4" }
-];
-
-const facilitiesData = [
-  { icon: lab, title: "Science Lab" },
-  { icon: computer, title: "Computer Lab" },
-  { icon: library, title: "Library" },
-  { icon: gym, title: "Gym" }
-];
-
-const eventsData = [
-  { icon: event1, title: "Annual Function" },
-  { icon: event2, title: "Sports Day" },
-  { icon: event3, title: "Cultural Fest" },
-  { icon: event4, title: "Convocation" }
-];
-
-
-
-  const filteredCampusData =
-    filter === "all" ? campusData : campusData.filter((item) => item.category === filter);
-
-  const renderCampus = () => (
-    <>
-      {filter === "all" ? (
-        <div className="scroll-container">
-          {campusData.map((item, index) => (
-            <div className="scroll-card" key={index}>
-              <img src={item.icon} alt={item.title} />
-              <p className="scroll-title">{item.title}</p>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <>
-          <div className="filter-buttons">
-            <button onClick={() => setFilter("all")} className={filter === "all" ? "active" : ""}>
-              All
-            </button>
-            <button
-              onClick={() => setFilter("building")}
-              className={filter === "building" ? "active" : ""}
-            >
-              Building
-            </button>
-            <button
-              onClick={() => setFilter("library")}
-              className={filter === "library" ? "active" : ""}
-            >
-              Library
-            </button>
-            <button
-              onClick={() => setFilter("sports")}
-              className={filter === "sports" ? "active" : ""}
-            >
-              Sports
-            </button>
-            <button
-              onClick={() => setFilter("garden")}
-              className={filter === "garden" ? "active" : ""}
-            >
-              Garden
-            </button>
-            <button
-              onClick={() => setFilter("hostel")}
-              className={filter === "hostel" ? "active" : ""}
-            >
-              Hostel
-            </button>
-          </div>
-          <div className="cards-container">
-            {filteredCampusData.map((item, index) => (
-              <div className="card" key={index}>
-                <img src={item.icon} alt={item.title} className="card-img" />
-                <div className="card-content">
-                  <h3>{item.title}</h3>
-                </div>
-              </div>
-            ))}
-          </div>
-        </>
-      )}
-    </>
-  );
-
-  const renderCenterGrid = (data) => (
-    <div className="scroll-container center">
-      {data.map((item, index) => (
-        <div className="scroll-card" key={index}>
-          <img src={item.icon} alt={item.title} />
-          <p className="scroll-title">{item.title}</p>
-        </div>
-      ))}
-    </div>
-  );
+  if (error) {
+    return <div className="status-message error"><h2>{error}</h2></div>;
+  }
 
   return (
     <div className="gallery-container">
+      {/* ... (h1 and p tags remain unchanged) ... */}
       <h1 className="gallery-title">Campus Gallery</h1>
       <p className="gallery-subtitle">
         Explore our beautiful campus, classrooms, and memorable events
       </p>
 
-      <div className="tabs">
-        <button
-          className={activeTab === "campus" ? "active" : ""}
-          onClick={() => {
-            setActiveTab("campus");
-            setFilter("all");
-          }}
-        >
-          🏫 Campus
-        </button>
-        <button className={activeTab === "classrooms" ? "active" : ""} onClick={() => setActiveTab("classrooms")}>
-          📚 Classrooms
-        </button>
-        <button className={activeTab === "facilities" ? "active" : ""} onClick={() => setActiveTab("facilities")}>
-          🏢 Facilities
-        </button>
-        <button className={activeTab === "events" ? "active" : ""} onClick={() => setActiveTab("events")}>
-          🎉 Events
-        </button>
-        <button className={activeTab === "videos" ? "active" : ""} onClick={() => setActiveTab("videos")}>
-          📹 Videos
-        </button>
-        <button className={activeTab === "virtual" ? "active" : ""} onClick={() => setActiveTab("virtual")}>
-          🌐 Virtual Tour
-        </button>
-        <button className={activeTab === "upload" ? "active" : ""} onClick={() => setActiveTab("upload")}>
-          📤 Upload
-        </button>
+      <div className="scroll-container">
+        {/* ... (scroll container code remains unchanged) ... */}
+        {galleryData.length > 0 ? (
+          galleryData.map((facility, index) => (
+            <div 
+              className="scroll-card" 
+              key={index}
+              onClick={() => handleFacilityClick(facility)}
+            >
+              <img 
+                src={facility.facility_images[0].fi_image} 
+                alt={facility.facility_name} 
+              />
+              <p className="scroll-title">{facility.facility_name}</p>
+            </div>
+          ))
+        ) : (
+          <p>No gallery images found for this college.</p>
+        )}
       </div>
 
-      <h2 className="section-title">
-        {activeTab === "campus" ? "Campus Views" :
-         activeTab === "classrooms" ? "Classroom Views" :
-         activeTab === "facilities" ? "Facilities" :
-         activeTab === "events" ? "Events" :
-         activeTab === "videos" ? "Videos" :
-         activeTab === "virtual" ? "Virtual Tour" : "Uploads"}
-      </h2>
+      {selectedFacility && (
+        <div className="detailed-view-container">
+          <h2 className="detailed-view-title">{selectedFacility.facility_name}</h2>
+          <div className="image-grid">
+            {selectedFacility.facility_images.map((image, idx) => (
+              // STEP 2: Add onClick to each grid image
+              <img 
+                key={idx}
+                src={image.fi_image}
+                alt={`${selectedFacility.facility_name} image ${idx + 1}`}
+                className="grid-image"
+                onClick={() => openZoomModal(image.fi_image)} // This triggers the zoom
+              />
+            ))}
+          </div>
+        </div>
+      )}
 
-      {activeTab === "campus" && renderCampus()}
-      {activeTab === "classrooms" && renderCenterGrid(classroomData)}
-      {activeTab === "facilities" && renderCenterGrid(facilitiesData)}
-      {activeTab === "events" && renderCenterGrid(eventsData)}
-      
+      {/* STEP 3: Add the modal overlay JSX */}
+      {zoomedImageUrl && (
+        <div className="zoom-modal-overlay" onClick={closeZoomModal}>
+          <span className="close-button" onClick={closeZoomModal}>&times;</span>
+          {/* Stop propagation to prevent closing modal when clicking the image itself */}
+          <img 
+            src={zoomedImageUrl} 
+            alt="Zoomed view" 
+            className="zoomed-image"
+            onClick={(e) => e.stopPropagation()} 
+          />
+        </div>
+      )}
     </div>
   );
 };

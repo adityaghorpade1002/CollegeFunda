@@ -118,3 +118,50 @@ export const updateCollege = async (cid, formData) => { // MODIFIED: Accepts two
     throw error;
   }
 };
+
+
+export const getGalleryData = async (collegeId) => {
+    try {
+        console.log("In gallery Data : "+collegeId);
+        const response = await axios.get(`http://localhost:3001/api/collegeFacilities/galleryData/${collegeId}`);
+        console.log(response.data);
+        return response.data; 
+    } catch (error) {
+        console.error("API Error fetching gallery data:", error);
+        throw error;
+    }   
+};
+
+export const getReviewData = async (cid) => {
+  // ... (logic remains the same)
+
+  try {
+    const response = await axios.get(`http://localhost:3001/api/collegereview/${cid}`);
+    const reviews = response.data;
+
+    if (!reviews || reviews.length === 0) {
+      return {
+        // REMOVED 'categories' from here
+        summary: { average: 0, total: 0 },
+        reviews: [],
+      };
+    }
+
+    const total = reviews.length;
+    const sumOfRatings = reviews.reduce((acc, review) => acc + review.rating, 0);
+    const average = total > 0 ? sumOfRatings / total : 0;
+    console.log("Inside review : " +reviews);
+    return {
+      summary: {
+        average: average,
+        total: total,
+        // REMOVED 'categories' from here
+      },
+      reviews: reviews,
+    };
+
+  } catch (error) {
+    console.error("API Error fetching review data:", error);
+    throw error;
+  }
+};
