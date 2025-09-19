@@ -49,7 +49,7 @@ const CampusGallery = ({ collegeId }) => {
   };
 
   if (loading) {
-    return <div className="status-message"><h2>Loading Gallery... 🖼️</h2></div>;
+    return <div className="status-message"><h4>Loading Gallery... </h4></div>;
   }
 
   if (error) {
