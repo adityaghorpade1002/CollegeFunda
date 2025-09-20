@@ -57,7 +57,7 @@
 }
 
 .company-box:hover {
-  background: #4a5cff;
+  background: #e2e6ff;
   color: #fff;
 }
 
@@ -160,4 +160,42 @@
   .company-box {
     flex: 1 1 100%;
   }
+}
+
+
+/* In Placement.css */
+
+.company-box {
+  display: flex;
+  flex-direction: column; /* Stack logo and name vertically */
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  margin: 5px;
+  width: 120px; /* Adjust as needed */
+  height: 120px; /* Adjust as needed */
+}
+
+.company-logo {
+  max-width: 80px; /* Control logo size */
+  max-height: 50px; /* Control logo size */
+  object-fit: contain; /* Ensure the image fits without cropping */
+  margin-bottom: 5px;
+}
+
+.company-box p {
+  font-size: 0.8em;
+  color: #555;
+  margin: 0;
+}
+
+.recruiter-list {
+  display: flex;
+  flex-wrap: wrap; /* Allow companies to wrap to the next line */
+  gap: 10px; /* Space between company boxes */
+  justify-content: center; /* Center the company boxes */
+  margin-top: 20px;
 }
