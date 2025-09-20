@@ -77,7 +77,6 @@ export default function Department() {
             <tr>
               <th>Department</th>
               <th>Head of Department</th>
-              <th>Designation</th>
               <th>Contact</th>
               <th>Courses Offered</th>
             </tr>
@@ -87,7 +86,6 @@ export default function Department() {
               <tr key={dept.name}>
                 <td>{dept.name}</td>
                 <td>{dept.head}</td>
-                <td>{dept.designation}</td>
                 <td>{dept.contact}</td>
                 <td>{dept.courses.join(", ")}</td>
               </tr>

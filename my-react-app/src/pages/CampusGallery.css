@@ -4,7 +4,9 @@
   background-color: #f9fafb;
   font-family: 'Segoe UI', sans-serif;
   color: #1f2937;
-  min-height: 100vh;
+  min-height: 50vh;
+  border-radius: 20px;
+  margin-top: 20px;
 }
 
 /* Titles */
