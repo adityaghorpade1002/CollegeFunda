@@ -5,6 +5,7 @@
   justify-content: space-between;
   align-items: flex-start;
   width: 100%;
+  margin-top: 50px;
   padding: 20px 20px;
   overflow-x: auto;   /* 👈 Horizontal scroll allow */
   overflow-y: auto;   /* 👈 Vertical scroll allow */
@@ -62,6 +63,7 @@
   font-weight: 700;
   margin: 0;
   line-height: 1.2;
+  color: white;
 }
 
 .college-info span {

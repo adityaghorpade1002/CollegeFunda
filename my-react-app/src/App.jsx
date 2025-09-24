@@ -5,6 +5,8 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./pages/Navbar";
 import Home from "./pages/Home";
 import About from "./pages/About";
+import Admissions from "./pages/Admissions"
+import Events from "./pages/Events"
 import Contact from "./pages/Contact";
 import LoginPage from "./pages/LoginPage";
 import FacultyLogin from "./pages/FacultyLogin";
@@ -55,6 +57,8 @@ const Layout = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
+        <Route path="/admissions" element={<Admissions />} />
+        <Route path="/events" element={<Events />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/faculty-login" element={<FacultyLogin />} />
         <Route path="/horizontal" element={<HorizontalTabs />} />

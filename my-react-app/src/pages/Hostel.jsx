@@ -19,19 +19,25 @@ export default function Hostel() {
       </header>
 
       <div className="hostel-tabs">
-        <button
-          className={selectedHostel === "Boys" ? "active" : ""}
-          onClick={() => setSelectedHostel("Boys")}
-        >
-          👨 Boys Hostel
-        </button>
-        <button
-          className={selectedHostel === "Girls" ? "active" : ""}
-          onClick={() => setSelectedHostel("Girls")}
-        >
-          👩 Girls Hostel
-        </button>
-      </div>
+  <div className="toggle-wrapper">
+    <div
+      className={`toggle-bg ${selectedHostel === "Boys" ? "left" : "right"}`}
+    ></div>
+    <button
+      className={selectedHostel === "Boys" ? "active" : ""}
+      onClick={() => setSelectedHostel("Boys")}
+    >
+      👨 Boys Hostel
+    </button>
+    <button
+      className={selectedHostel === "Girls" ? "active" : ""}
+      onClick={() => setSelectedHostel("Girls")}
+    >
+      👩 Girls Hostel
+    </button>
+  </div>
+</div>
+
 
       <section className="hostel-details">
         <h2>{selectedHostel} Hostel</h2>

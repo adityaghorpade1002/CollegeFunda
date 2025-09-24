@@ -1,0 +1,262 @@
+.admission-container {
+  font-family: "Poppins", sans-serif;
+  padding: 40px 20px;
+  color: #000;
+  background: #ffffff;
+  line-height: 1.6;
+  margin: 100px auto;
+}
+
+/* Header */
+.admission-header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeInDown 1s ease;
+}
+
+.admission-header h1 {
+  color: #004aad;
+  font-size:clamp(2rem, 2.6vw + 1rem, 3.2rem);line-height:1.1;margin:.9rem 0 0;
+  margin-bottom: 10px;
+}
+
+.admission-header p {
+  font-size: 1.1rem;
+  color: #333;
+  max-width: 700px;
+  margin: auto;
+}
+
+/* Sections with glass effect */
+.admission-section {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 900px;
+  box-shadow: 0 8px 25px rgba(0, 74, 173, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 1s ease;
+}
+
+.admission-section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(0, 74, 173, 0.15);
+}
+
+/* Titles */
+.admission-section h2 {
+  color: #004aad;
+  margin-bottom: 15px;
+  font-size: 1.6rem;
+  position: relative;
+}
+
+.admission-section h2::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: #004aad;
+  margin-top: 5px;
+  border-radius: 2px;
+  animation: slideIn 1s ease;
+}
+
+/* Admission steps */
+.admission-steps {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+}
+
+.admission-steps li {
+  background: #f7faff;
+  border-left: 4px solid #004aad;
+  margin: 12px 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  counter-increment: step;
+  position: relative;
+  transition: all 0.3s ease-in-out;
+}
+
+.admission-steps li::before {
+  content: counter(step) ".";
+  font-weight: bold;
+  color: #004aad;
+  margin-right: 8px;
+}
+
+.admission-steps li:hover {
+  background: #eaf2ff;
+  transform: translateX(5px);
+}
+
+/* Eligibility list */
+.eligibility-list {
+  list-style: "✔ ";
+  padding-left: 20px;
+  color: #333;
+}
+
+.eligibility-list li {
+  margin-bottom: 8px;
+  transition: transform 0.2s ease;
+}
+
+.eligibility-list li:hover {
+  transform: scale(1.02);
+  color: #004aad;
+}
+
+/* Tables */
+.dates-table,
+.fee-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  font-size: 0.95rem;
+}
+
+.dates-table th,
+.fee-table th {
+  background: #004aad;
+  color: white;
+  padding: 12px;
+  border-radius: 4px 4px 0 0;
+}
+
+.dates-table td,
+.fee-table td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.dates-table tr:hover,
+.fee-table tr:hover {
+  background: #f1f7ff;
+  transform: scale(1.01);
+  transition: all 0.3s ease;
+}
+
+/* Documents grid */
+.documents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.documents-grid span {
+  background: #f9fbff;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: left;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 74, 173, 0.08);
+}
+
+.documents-grid span:hover {
+  background: #eaf2ff;
+  transform: translateY(-3px);
+}
+
+/* Call to action */
+.admission-cta {
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 40px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 74, 173, 0.1),
+    rgba(0, 74, 173, 0.2)
+  );
+  border-radius: 16px;
+  animation: zoomIn 1s ease;
+}
+
+.admission-cta h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #004aad;
+}
+
+.apply-btn {
+  margin-top: 15px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  color: white;
+  background: #004aad;
+  transition: all 0.4s ease-in-out;
+  box-shadow: 0 6px 20px rgba(0, 74, 173, 0.25);
+}
+
+.apply-btn:hover {
+  background: #003080;
+  transform: scale(1.08);
+  box-shadow: 0 8px 25px rgba(0, 48, 128, 0.35);
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    width: 0;
+  }
+  to {
+    width: 50px;
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .admission-header h1 {
+    font-size: 2rem;
+  }
+
+  .admission-section {
+    padding: 18px;
+  }
+
+  .apply-btn {
+    width: 100%;
+  }
+}

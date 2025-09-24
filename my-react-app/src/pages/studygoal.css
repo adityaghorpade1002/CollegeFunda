@@ -1,77 +1,101 @@
 .studygoal-container {
-  padding: 30px;
-  font-family: Arial, sans-serif;
-  background-color: #f9f9f9;
+  padding: 50px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #f9fbff, #ffffff);
+  min-height: 40vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.studygoal-container::before {
+  width: 250px;
+  height: 250px;
+  top: -80px;
+  left: -80px;
+}
+
+.studygoal-container::after {
+  width: 180px;
+  height: 180px;
+  bottom: -60px;
+  right: -60px;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(30px);
+  }
 }
 
 .studygoal-container h2 {
-  font-size: 24px;
+  font-size: 2.2rem;
   font-weight: bold;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
+  color: #1a1a1a;
+  position: relative;
+  z-index: 1;
 }
 
+/* Horizontal scroll */
 .card-grid {
   display: flex;
   gap: 20px;
   overflow-x: auto;
-  padding-bottom: 10px;
-
-  /* Hide scrollbar */
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
+  padding-bottom: 15px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  z-index: 1;
 }
 
+/* hide scrollbar */
 .card-grid::-webkit-scrollbar {
-  display: none; /* Chrome, Safari */
+  display: none;
+}
+.card-grid {
+  -ms-overflow-style: none; /* IE & Edge */
+  scrollbar-width: none; /* Firefox */
 }
 
 .study-card {
-  flex: 0 0 auto;
-  width: 220px;
-  background: #fff;
-  padding: 20px;
-  text-align: center;
-  border-radius: 12px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease-in-out;
+  flex: 0 0 260px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 25px 20px;
+  box-shadow: 0 8px 20px rgba(0, 123, 255, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  scroll-snap-align: start;
 }
 
 .study-card:hover {
-  transform: translateY(-5px);
-}
-
-.icon {
-  font-size: 40px;
-  margin-bottom: 10px;
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 35px rgba(0, 123, 255, 0.25);
 }
 
 .study-card h3 {
-  font-size: 18px;
-  margin-bottom: 5px;
-}
-
-.study-card p {
-  font-size: 14px;
-  color: #555;
-  margin-bottom: 10px;
-}
-
-.study-card ul {
-  list-style: none;
-  padding: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #111;
   margin: 0;
+  text-align: center;
 }
 
-.study-card ul li {
-  margin-bottom: 5px;
+.study-card h3::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #007bff, #00c6ff);
+  margin: 10px auto 0;
+  border-radius: 2px;
+  transition: width 0.3s ease;
 }
 
-.study-card ul li a {
-  text-decoration: none;
-  color: #007bff;
-  font-size: 14px;
-}
-
-.study-card ul li a:hover {
-  text-decoration: underline;
+.study-card:hover h3::after {
+  width: 70px;
 }
