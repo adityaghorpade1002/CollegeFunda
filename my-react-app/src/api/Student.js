@@ -19,6 +19,23 @@ export const getStudents = async () => {
     }
 };
 
+export const loginWithPhone = async (phone) => {
+  try {
+    const response = await axios.post('http://localhost:3001/api/students/login', {
+      phone: phone, 
+    });
+
+    return response.data;
+
+  } catch (error) {
+    console.error("Login API error:", error);
+    if (error.response && error.response.data.message) {
+      throw new Error(error.response.data.message);
+    } else {
+      throw new Error('Login failed. Please check your connection and try again.');
+    }
+  }
+};
 
 
 

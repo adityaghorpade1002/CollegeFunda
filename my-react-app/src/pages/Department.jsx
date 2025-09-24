@@ -58,17 +58,7 @@ export default function Department() {
           className="search-input"
         />
 
-        <select
-          value={selectedCourse}
-          onChange={(e) => setSelectedCourse(e.target.value)}
-          className="filter-select"
-        >
-          {courses.map((course) => (
-            <option key={course} value={course}>
-              {course}
-            </option>
-          ))}
-        </select>
+     
       </div>
 
       <div className="admission-table-container">

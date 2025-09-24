@@ -1,6 +1,7 @@
 // App.js
 import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { useAuth } from "./context/AuthContext";
 
 import Navbar from "./pages/Navbar";
 import Home from "./pages/Home";
@@ -30,25 +31,31 @@ import Faculty from "./pages/Faculty";
 import CollegeSearch from "./pages/CollegeSearch";
 import CollegesDirectory from "./pages/CollegesDirectory";
 
+
 import './App.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
-// Layout component
-const Layout = () => {
+
+const App = () => {
   const [showLogin, setShowLogin] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
-
+  const { isAuthenticated } = useAuth();
   // ⏳ Auto open login after 10 sec
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowLogin(true);
-    }, 10000); // 10000ms = 10 seconds
+   useEffect(() => {
+    if (!isAuthenticated) {
+      const timer = setTimeout(() => {
+        if (!showLogin && !showRegister) {
+          setShowLogin(true);
+        }
+      }, 10000); // 10 seconds
 
-    return () => clearTimeout(timer);
-  }, []);
+      return () => clearTimeout(timer);
+    }
+  }, [isAuthenticated, showLogin, showRegister]);
 
-  return (
-    <>
+  return(
+      <Router>
+
       {/* ✅ Navbar will always be visible */}
       <Navbar onLoginClick={() => setShowLogin(true)} />
 
@@ -67,7 +74,7 @@ const Layout = () => {
         <Route path="/login" element={<LoginPage />} />
       </Routes>
 
-      {showLogin && (
+       {showLogin && (
         <LoginPage
           onClose={() => setShowLogin(false)}
           onOpenRegister={() => {
@@ -77,6 +84,7 @@ const Layout = () => {
         />
       )}
 
+      {/* Register Modal */}
       {showRegister && (
         <RegisterPage
           onClose={() => setShowRegister(false)}
@@ -86,16 +94,9 @@ const Layout = () => {
           }}
         />
       )}
-    </>
+   </Router> 
   );
 };
 
-const App = () => {
-  return (
-    <Router>
-      <Layout />
-    </Router>
-  );
-};
 
 export default App;

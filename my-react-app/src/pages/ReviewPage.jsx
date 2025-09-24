@@ -43,8 +43,8 @@ const ReviewCard = ({ review }) => {
       </div>
       <StarRating rating={review.rating} />
       {/* Use fields from your schema for title and content */}
-      <h4 className="review-title">{review.user_experience || "A Review"}</h4>
-      <p className="review-text">{review.review}</p>
+      <h4 className="review-title">{review.review || "A Review"}</h4>
+      <p className="review-text">{review.user_experience || "User Experience Here"}</p>
     </div>
   );
 };

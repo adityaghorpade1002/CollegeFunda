@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./Navbar.css";
+import { useAuth } from "../context/AuthContext";
 import {
   FaGraduationCap,
   FaHome,
@@ -18,6 +19,7 @@ const Navbar = ({ onLoginClick }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const { isAuthenticated, logout } = useAuth();
 
   useEffect(() => {
     const isHomePage = location.pathname.toLowerCase() === "/" || location.pathname.toLowerCase() === "/home";
@@ -137,12 +139,19 @@ const Navbar = ({ onLoginClick }) => {
           ))}
         </nav>
 
-        {/* Desktop Login Button */}
+        {/* Desktop Auth Button */}
         <div className="nav-right">
-          <button onClick={handleLoginClick} className="login-btn" aria-label="Login" style={{ display: "flex", alignItems: "center", gap: "5px", padding: "14px 20px", fontSize: "17px",backgroundColor: "#007bff", color: "white", border: "none", borderRadius: "9px", cursor: "pointer" }}>
-            <FaLock />
+          {isAuthenticated ? (
+            <button onClick={logout} className="login-btn" aria-label="Logout" style={{ display: "flex", alignItems: "center", gap: "5px", padding: "14px 20px", fontSize: "17px", backgroundColor: "#dc3545", color: "white", border: "none", borderRadius: "9px", cursor: "pointer" }}>
+              <FaLock />
+              <span>Logout</span>
+            </button>
+          ) : (
+            <button onClick={handleLoginClick} className="login-btn" aria-label="Login" style={{ display: "flex", alignItems: "center", gap: "5px", padding: "14px 20px", fontSize: "17px",backgroundColor: "#007bff", color: "white", border: "none", borderRadius: "9px", cursor: "pointer" }}>
+              <FaLock />
               <span>Login</span>
-          </button>
+            </button>
+          )}
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -175,14 +184,25 @@ const Navbar = ({ onLoginClick }) => {
             </Link>
           ))}
 
-          <button
-            onClick={handleLoginClick}
-            className="mobile-login-btn"
-            aria-label="Login to Account"
-          >
-            <FaLock className="mobile-login-icon" />
-            <span>Login to Account</span>
-          </button>
+          {isAuthenticated ? (
+            <button
+              onClick={logout}
+              className="mobile-login-btn"
+              aria-label="Logout"
+            >
+              <FaLock className="mobile-login-icon" />
+              <span>Logout</span>
+            </button>
+          ) : (
+            <button
+              onClick={handleLoginClick}
+              className="mobile-login-btn"
+              aria-label="Login to Account"
+            >
+              <FaLock className="mobile-login-icon" />
+              <span>Login to Account</span>
+            </button>
+          )}
 
           <div className="mobile-menu-footer">
             <div className="mobile-menu-brand">

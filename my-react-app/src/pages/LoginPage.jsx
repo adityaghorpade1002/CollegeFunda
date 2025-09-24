@@ -1,55 +1,64 @@
+// LoginPage.js
+
 import React, { useState, useEffect } from "react";
-import { FaTimes, FaEnvelope, FaLock } from "react-icons/fa";
+import { FaTimes, FaPhone } from "react-icons/fa"; // 👈 Import FaPhone
 import "./LoginPage.css";
+import { loginWithPhone } from "../api/Student.js"; // 👈 Import your new API function
+import { useAuth } from '../context/AuthContext';
 
 const LoginPage = ({ onClose, onOpenRegister }) => {
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  });
-
+  // --- STATE MANAGEMENT ---
+  
+  const [phone, setPhone] = useState(""); // 👈 State for phone number
   const [errors, setErrors] = useState({});
+  const [apiError, setApiError] = useState(""); // 👈 State for server-side errors
+  const [isLoading, setIsLoading] = useState(false); // 👈 State for loading indicator
 
+  const { login } = useAuth();
+  // --- HANDLERS ---
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    setErrors((prev) => ({ ...prev, [name]: "" }));
+    setPhone(e.target.value);
+    setErrors({}); // Clear errors on change
+    setApiError(""); // Clear API error on change
   };
 
   const validate = () => {
     const newErrors = {};
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+    const phoneRegex = /^\d{10}$/; // Simple regex for a 10-digit phone number
 
-    if (!formData.email.trim()) {
-      newErrors.email = "Email is required.";
-    } else if (!emailRegex.test(formData.email.trim())) {
-      newErrors.email = "Please enter a valid email address.";
+    if (!phone.trim()) {
+      newErrors.phone = "Phone number is required.";
+    } else if (!phoneRegex.test(phone.trim())) {
+      newErrors.phone = "Please enter a valid 10-digit phone number.";
     }
-
-    if (!formData.password) {
-      newErrors.password = "Password is required.";
-    } else if (formData.password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters.";
-    }
-
     return newErrors;
   };
-
-  const handleSubmit = (e) => {
+const handleSubmit = async (e) => {
     e.preventDefault();
+    setApiError("");
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
 
-    setErrors({});
-    console.log("Login Data:", formData);
-    // TODO: Add login action
+    setIsLoading(true);
+    try {
+      // The API call remains the same
+      const { token, student } = await loginWithPhone(phone); 
+
+      // 👇 INSTEAD of localStorage, use the context function
+      login(token, student);
+      
+      console.log("Login Successful!");
+      onClose(); // Just close the modal, no need to reload
+
+    } catch (error) {
+      setApiError(error.message);
+      console.error("Login failed:", error.message);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -59,11 +68,14 @@ const LoginPage = ({ onClose, onOpenRegister }) => {
     };
   }, []);
 
+
+  // --- JSX ---
   return (
     <div className="login-modal">
       <div className="login-container">
-        {/* Left panel */}
+        {/* Left panel (no changes) */}
         <div className="login-left">
+          {/* ... your existing left panel code */}
           <div className="logo-section">
             <div className="logo-icon" style={{ marginBottom: "10px" }}>🎓</div>
             <div style={{ textAlign: "center" }}>
@@ -80,67 +92,44 @@ const LoginPage = ({ onClose, onOpenRegister }) => {
 
         {/* Right panel */}
         <div className="login-right">
-          <button
-            className="close-btn"
-            onClick={onClose}
-            aria-label="Close login form"
-          > ×
-          </button>
-
+          <button className="close-btn" onClick={onClose}>×</button>
           <div className="login-header">
             <div className="login-icon">👤</div>
             <h2>Student Login</h2>
           </div>
-          <p className="form-subtitle" style={{ marginLeft: "90px" }}>Enter your credentials to continue</p>
+          <p className="form-subtitle" style={{ marginLeft: "90px" }}>
+            Enter your phone number to continue
+          </p>
 
           <form onSubmit={handleSubmit} noValidate>
+            {/* 👈 PHONE INPUT GROUP */}
             <div className="input-group">
-              <FaEnvelope className="input-icon" />
+              <FaPhone className="input-icon" />
               <input
-                type="email"
-                name="email"
-                placeholder="Email Address *"
-                value={formData.email}
+                type="tel"
+                name="phone"
+                placeholder="Phone Number *"
+                value={phone}
                 onChange={handleChange}
-                className={errors.email ? "error" : ""}
-                aria-describedby="emailError"
+                className={errors.phone ? "error" : ""}
+                maxLength="10"
               />
-              {errors.email && (
-                <span id="emailError" className="error-text">
-                  {errors.email}
-                </span>
-              )}
+              {errors.phone && <span className="error-text">{errors.phone}</span>}
             </div>
 
-            <div className="input-group">
-              <FaLock className="input-icon" />
-              <input
-                type="password"
-                name="password"
-                placeholder="Password *"
-                value={formData.password}
-                onChange={handleChange}
-                className={errors.password ? "error" : ""}
-                aria-describedby="passwordError"
-              />
-              {errors.password && (
-                <span id="passwordError" className="error-text">
-                  {errors.password}
-                </span>
-              )}
-            </div>
+            {/* 👈 Display API Error Message */}
+            {apiError && <p className="error-text api-error">{apiError}</p>}
 
-
-            <button type="submit" className="login-btn">
-              LOGIN
+            <button type="submit" className="login-btn" disabled={isLoading}>
+              {isLoading ? "LOGGING IN..." : "LOGIN"}
             </button>
-              <br />
+
             <p className="register-text">
-  Don’t have an account?{" "}
-  <a href="#register" className="register-link" onClick={onOpenRegister}>
-    Register Now
-  </a>
-</p>
+              Don’t have an account?{" "}
+              <a href="#register" className="register-link" onClick={onOpenRegister}>
+                Register Now
+              </a>
+            </p>
           </form>
         </div>
       </div>
