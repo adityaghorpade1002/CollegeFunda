@@ -199,3 +199,65 @@
   justify-content: center; /* Center the company boxes */
   margin-top: 20px;
 }
+
+
+
+/* This wrapper is used as a positioning container for the overlay */
+.placements-wrapper {
+  position: relative;
+  border-radius: 8px; /* Optional: ensures blur doesn't leak out of corners */
+  overflow: hidden;   /* Optional: same as above */
+}
+
+/* This applies the blur effect to the content container WHEN the wrapper has the 'blurred' class */
+.placements-wrapper.blurred .placements-container {
+  filter: blur(8px);
+  -webkit-filter: blur(8px); /* For Safari support */
+  pointer-events: none;      /* Prevents clicking on blurred content */
+  user-select: none;         /* Prevents selecting blurred text */
+}
+
+/* The overlay that appears on top of the blurred content */
+.login-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10; /* Ensures it's on top */
+  
+  /* Centering the content */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  background-color: rgba(255, 255, 255, 0.5); /* A semi-transparent white background */
+  backdrop-filter: blur(2px); /* Optional: slight blur on the overlay itself for a frosted glass effect */
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.login-overlay h3 {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+/* Re-using the button style from the previous step for consistency */
+.login-prompt-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.login-prompt-button:hover {
+  background-color: #0056b3;
+}

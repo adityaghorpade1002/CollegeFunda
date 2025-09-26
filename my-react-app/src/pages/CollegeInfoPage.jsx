@@ -1,8 +1,9 @@
 import { useParams } from "react-router-dom";
-import { useState } from "react";
 import { Star } from "lucide-react";
 import Navbar from "./Navbar";
-
+import { useState, useEffect } from "react"; // 👈 1. Import useEffect
+import { useAuth } from "../context/AuthContext"; // 👈 2. Import your useAuth hook
+import { logCollegeView } from "../api/Lead";
 
 import './CollegeInfoPage.css';
 import { universities } from "./TopUniversities";
@@ -46,9 +47,25 @@ const tabs = [
 
 export default function CollegeInfoPage() {
   const { cid } = useParams(); 
+  const { isAuthenticated, student } = useAuth(); 
   const [activeTab, setActiveTab] = useState("Info");
   const [showAll, setShowAll] = useState(true);
 
+   useEffect(() => {
+    // This function will run once when the component loads.
+    const recordView = async () => {
+      // ONLY proceed if the user is logged in AND we have all the required IDs.
+      if (isAuthenticated && student && student.id && cid) {
+        console.log(`Logging view for student: ${student.id}, college: ${cid}`);
+        await logCollegeView(student.id, cid);
+      }
+    };
+
+    recordView(); // Call the async function
+
+    // The dependency array ensures this effect runs only when these values change.
+  }, [isAuthenticated, student, cid]);
+  
    const university = universities[1];
   if (!university) {
     return <p>College not found</p>;
@@ -125,7 +142,6 @@ export default function CollegeInfoPage() {
 
 {(showAll || activeTab === "Placement") && (
   <>
-   
     <Placement collegeId={cid}  />
   </>
 )}

@@ -43,17 +43,18 @@ const App = () => {
   const [showRegister, setShowRegister] = useState(false);
   const { isAuthenticated } = useAuth();
   // ⏳ Auto open login after 10 sec
-   useEffect(() => {
-    if (!isAuthenticated) {
-      const timer = setTimeout(() => {
-        if (!showLogin && !showRegister) {
-          setShowLogin(true);
-        }
-      }, 10000); // 10 seconds
+   // In your App.js file
 
-      return () => clearTimeout(timer);
-    }
-  }, [isAuthenticated, showLogin, showRegister]);
+useEffect(() => {
+ 
+  if (!isAuthenticated && !sessionStorage.getItem('popupShown')) {
+    const timer = setTimeout(() => {
+      setShowLogin(true);
+      sessionStorage.setItem('popupShown', 'true');
+    }, 10000); 
+    return () => clearTimeout(timer);
+  }
+}, [isAuthenticated]);
 
   return(
       <Router>
