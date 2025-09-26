@@ -3,6 +3,8 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 // 1. Create the context
 const AuthContext = createContext(null);
 
+
+
 // 2. Create the provider component
 export const AuthProvider = ({ children }) => {
   const [authToken, setAuthToken] = useState(null);

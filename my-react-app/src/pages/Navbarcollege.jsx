@@ -3,10 +3,11 @@ import "./Navbarcollege.css";
 import { useAuth } from "../context/AuthContext"; 
 
 const Navbar = ({ onLoginClick }) => {
-  const { isAuthenticated, logout } = useAuth();
+  const { isAuthenticated, student, logout } = useAuth();  
+
   return (
     <nav className="navbar">
-    { console.log("Navbar Authenticated:", isAuthenticated) }
+      {console.log("Navbar Authenticated:", isAuthenticated, "Student:", student)}
       <div className="navbar-logo">
         🎓 <span>CollegeFunda</span>
       </div>
@@ -20,10 +21,12 @@ const Navbar = ({ onLoginClick }) => {
       </ul>
       <div className="navbar-login">
         {isAuthenticated ? (
-          <button onClick={logout}>🔑 Logout</button>
+          <>
+            <span className="welcome-msg">👋 Hi </span>
+            <button onClick={logout}>🔑 Logout</button>
+          </>
         ) : (
-        
-           <button onClick={onLoginClick}>🔐 Login</button>
+          <button onClick={onLoginClick}>🔐 Login</button>
         )}
       </div>
     </nav>

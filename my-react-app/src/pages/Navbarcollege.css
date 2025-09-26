@@ -13,6 +13,12 @@
   z-index: 1000;
 }
 
+.welcome-msg {
+  margin-right: 10px;
+  font-weight: bold;
+  color: #fff;
+}
+
 /* Logo */
 .navbar-logo {
   font-size: 24px;
