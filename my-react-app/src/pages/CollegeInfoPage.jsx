@@ -142,7 +142,6 @@ export default function CollegeInfoPage() {
 
 {(showAll || activeTab === "Placement") && (
   <>
-   
     <Placement collegeId={cid}  />
   </>
 )}
