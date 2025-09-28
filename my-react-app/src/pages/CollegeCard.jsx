@@ -10,10 +10,37 @@ import {
 } from "react-icons/fa";
 import collegeBg from "../assets/collegebg.jpeg";   // fallback background
 import logo from "../assets/company8.png";         // fallback logo
-import "./CollegeCard.css";                        
+import "./CollegeCard.css";                    
+import { FaStar, FaStarHalfAlt, FaRegStar } from 'react-icons/fa';    
+
+
+const StarRating = ({ rating }) => {
+  const stars = [];
+  for (let i = 1; i <= 5; i++) {
+    if (rating >= i) {
+      stars.push(<FaStar key={i} />);
+    } else if (rating >= i - 0.5) {
+      stars.push(<FaStarHalfAlt key={i} />);
+    } else {
+      stars.push(<FaRegStar key={i} />);
+    }
+  }
+  // You can apply color and size directly via props or CSS
+  return <span className="star-rating" style={{ color: '#f59e0b' }}>{stars}</span>;
+};
 
 const CollegeHeader = ({ cid }) => {
   const [college, setCollege] = useState(null);
+  const [averageRating, setAverageRating] = useState(null);
+
+  useEffect(() => {
+    // Retrieve the stored rating from localStorage
+    const storedRating = localStorage.getItem(`college_${cid}_avgRating`);
+    if (storedRating) {
+      // Convert the string value back to a number
+      setAverageRating(parseFloat(storedRating));
+    }
+  }, [cid]);
 
   useEffect(() => {
     const loadData = async () => {
@@ -75,13 +102,13 @@ const CollegeHeader = ({ cid }) => {
             </div>
           </div>
           <div className="college-right">
-            <div className="rating">
-              <span className="rating-score">{college.rating}</span>
-              <span className="stars">★★★★☆</span>
-              <a href="#">({college.reviews} Reviews)</a>
+            <div className="rating" style={{display:"flex"}}>
+              <span className="rating-score">{averageRating.toFixed(1)}</span>
+              <span className="stars"> <StarRating rating={averageRating} /></span><br/>
+              
             </div>
-            <button className="cta-btn">Will You Get In</button>
-            <button className="cta-btn">Get Contact Details</button>
+            <button className="cta-btn">Download Brochure</button>
+            <button className="cta-btn">Apply Now</button>
             <a href="#" className="claim-link">
               Claim this college
             </a>

@@ -84,8 +84,7 @@ const CourseInfoModule = ({ collegeId }) => {
     return (
       course.course?.course_name?.toLowerCase().includes(lowerSearch) ||
       course.specialization?.toLowerCase().includes(lowerSearch) ||
-      course.fees_details?.toString().toLowerCase().includes(lowerSearch) ||
-      course.eligibility?.toLowerCase().includes(lowerSearch)
+      course.fees_details?.toString().toLowerCase().includes(lowerSearch) 
     );
   });
 
@@ -151,7 +150,7 @@ const CourseInfoModule = ({ collegeId }) => {
                 <th>Course Name</th>
                 <th>Specialization</th>
                 <th>Fees Details</th>
-                <th>Eligibility</th>
+                <th>Intake</th>
                 <th>Application Start</th>
                 <th>Application End</th>
               </tr>
@@ -162,7 +161,7 @@ const CourseInfoModule = ({ collegeId }) => {
                   <td>{course.course?.course_name || course.course_name || "-"}</td>
                   <td>{course.specialization || "-"}</td>
                   <td>{course.fees_details || "-"}</td>
-                  <td>{course.eligibility || "-"}</td>
+                  <td>{course.intake || "-"}</td>
                   <td>{course.application_start || "-"}</td>
                   <td>{course.application_end || "-"}</td>
                 </tr>

@@ -165,3 +165,39 @@ export const getReviewData = async (cid) => {
     throw error;
   }
 };
+
+
+export const getFacilitiesByCollegeId = async (collegeId) => {
+  const API_URL = 'http://localhost:3001/api/facilityDetail'; // Your backend URL
+  const response = await axios.get(`${API_URL}/${collegeId}`);
+  console.log("INside get facility by college id  : "+response.data);
+  console.log(response);
+  return response.data;
+};
+
+export const getFacilityCategories = async (collegeId) => {
+  const API_URL = 'http://localhost:3001/api/facilityDetail'; // Your backend URL
+  const response = await axios.get(`${API_URL}/categories/${collegeId}`);
+  return response.data;
+};
+
+
+
+
+
+export const fetchDepartmentsWithFaculty = async (collegeId) => {
+  const API_URL = 'http://localhost:3001/api/collegeDepartment'; // Your backend URL
+  const response = await axios.get(`${API_URL}/with-faculty/${collegeId}`);
+  return response.data;
+};
+
+
+
+
+export const fetchCollegeMembers = async (collegeId) => {
+  
+  const MEMBER_API_URL = 'http://localhost:3001/api/collegeMember';
+  const response = await axios.get(`${MEMBER_API_URL}/${collegeId}`);
+  return response.data;
+};
+

@@ -68,6 +68,9 @@ export default function ReviewPage({ collegeId }) {
         setLoading(true);
         const data = await getReviewData(collegeId);
         setReviewData(data);
+         if (data && data.summary && data.summary.average) {
+          localStorage.setItem(`college_${collegeId}_avgRating`, data.summary.average);
+        }
       } catch (err) {
         setError("Failed to load reviews. Please try again later.");
       } finally {

@@ -20,7 +20,8 @@ import CampusGallery from './CampusGallery';
 import Department  from "./Department";
 import Hostel  from "./Hostel";
 import Faculty  from "./Faculty";
-
+import Cutoff from "./Cutoff";
+import Admissions from "./Admissions";
 
 
 import { Info as InfoIcon, BookOpen, UserCheck, Star as StarIcon, Layers, TrendingUp, Briefcase, Award, Image, Gift, Users, Home } from "lucide-react";
@@ -31,7 +32,7 @@ const tabs = [
 { name: "Info", icon: <InfoIcon size={16}/> },
 
   { name: "Courses & Fees", icon: <BookOpen size={16}/> },
-  { name: "Admission 2025", icon: <UserCheck size={16}/> },
+  { name: "Admission", icon: <UserCheck size={16}/> },
   { name: "Reviews", icon: <Star size={16}/> },
   { name: "Departments", icon: <Layers size={16}/> },
   { name: "Cutoff", icon: <TrendingUp size={16}/> },
@@ -113,7 +114,8 @@ export default function CollegeInfoPage() {
       <div className="tab-content">
 
          {(showAll || activeTab === "Info") && (
-  <Info university={university} activeTab={activeTab} showAll={showAll} />
+        <Info  university={university} activeTab={activeTab} showAll={showAll} />
+  
 )}
 
 
@@ -137,7 +139,10 @@ export default function CollegeInfoPage() {
 
 <Department  university={university} activeTab={activeTab} showAll={showAll} />
 )}
-     
+  {(showAll || activeTab === "Cutoff") && (
+
+<Cutoff collegeId={cid}  />
+)}   
  
 
 {(showAll || activeTab === "Placement") && (
@@ -145,14 +150,20 @@ export default function CollegeInfoPage() {
     <Placement collegeId={cid}  />
   </>
 )}
- 
-
-   {(showAll || activeTab === "Rankings") && (
-  <CollegeRanks  university={university} activeTab={activeTab} showAll={showAll} />
+{(showAll || activeTab === "Admission") && (
+  <>
+    <Admissions collegeId={cid}  />
+  </>
 )}
 
+ 
+
+   {/* {(showAll || activeTab === "Rankings") && (
+  <CollegeRanks  university={university} activeTab={activeTab} showAll={showAll} />
+)} */}
+
  {(showAll || activeTab === "Facilities") && (
-  <Facilities  university={university} activeTab={activeTab} showAll={showAll} />
+  <Facilities  collegeId={cid}  university={university} activeTab={activeTab} showAll={showAll} />
 )}
 
  {(showAll || activeTab === "Hostel") && (
@@ -161,7 +172,7 @@ export default function CollegeInfoPage() {
 
 
  {(showAll || activeTab === "Faculty") && (
-  <Faculty  university={university} activeTab={activeTab} showAll={showAll} />
+  <Faculty collegeId={cid}  />
 )}
 
       

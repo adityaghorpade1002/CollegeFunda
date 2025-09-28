@@ -1,75 +1,124 @@
-import React from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import "./Admissions.css";
+import { fetchAllAdmissionStepsByCollege, fetchAllEligibilityByCollege } from "../api/CollegeCourse";
 
-export default function Admissions() {
+// The component now accepts 'collegeId'
+export default function Admissions({ collegeId }) {
+  // State for all data, loading, and errors
+  const [allSteps, setAllSteps] = useState([]);
+  const [allCriteria, setAllCriteria] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  // State to manage the selected course
+  const [selectedCourseId, setSelectedCourseId] = useState('');
+
+  useEffect(() => {
+    if (!collegeId) {
+      setLoading(false);
+      return;
+    }
+    const loadAdmissionData = async () => {
+      try {
+        setLoading(true);
+        const [stepsData, criteriaData] = await Promise.all([
+          fetchAllAdmissionStepsByCollege(collegeId),
+          fetchAllEligibilityByCollege(collegeId)
+        ]);
+        setAllSteps(stepsData);
+        setAllCriteria(criteriaData);
+        // Set the first available course as the default selection
+        if (criteriaData.length > 0) {
+          setSelectedCourseId(criteriaData[0].ccid);
+        }
+      } catch (err) {
+        setError("Failed to load admission information.");
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadAdmissionData();
+  }, [collegeId]);
+
+  // useMemo to efficiently derive data for display
+  const { availableCourses, stepsForSelectedCourse, criteriaForSelectedCourse } = useMemo(() => {
+    if (allCriteria.length === 0) return { availableCourses: [], stepsForSelectedCourse: [], criteriaForSelectedCourse: [] };
+
+    // Create a unique list of courses for the dropdown
+    const coursesMap = new Map();
+    allCriteria.forEach(c => {
+      if (c.college_course) {
+        coursesMap.set(c.ccid, c.college_course);
+      }
+    });
+    const courses = Array.from(coursesMap.values());
+
+    // Filter the steps and criteria based on the selected course
+      const steps = allSteps.filter(step => Number(step.ccid) === Number(selectedCourseId));
+      const criteria = allCriteria.filter(c => Number(c.ccid) === Number(selectedCourseId));
+
+
+    return { availableCourses: courses, stepsForSelectedCourse: steps, criteriaForSelectedCourse: criteria };
+  }, [selectedCourseId, allSteps, allCriteria]);
+
+
+  if (loading) return <p className="admission-status">Loading admission details...</p>;
+  if (error) return <p className="admission-status error">{error}</p>;
+
   return (
     <div className="admission-container">
       <header className="admission-header">
         <h1><b>Admission Information</b></h1>
-        <p>
-          Get complete details about the admission process, eligibility,
-          important dates, and required documents for your chosen college.
-        </p>
+        <p>Select a course to view its specific admission process and eligibility criteria.</p>
       </header>
+      
+      {/* Course Selection Dropdown */}
+      {availableCourses.length > 0 && (
+         <section className="admission-section">
+            <h2>Select a Course</h2>
+            <select 
+              className="course-selector"
+              value={selectedCourseId} 
+              onChange={e => setSelectedCourseId(Number(e.target.value))}
+            >
+              {availableCourses.map(course => (
+                 <option key={course.ccid} value={course.ccid}>
+                   {course.course.course_name} {course.specialization ? `(${course.specialization})` : ''}
+                 </option>
+              ))}
+            </select>
+         </section>
+      )}
 
-      {/* Admission Steps */}
+      {/* Dynamic Admission Steps */}
       <section className="admission-section">
         <h2>Admission Process</h2>
-        <ol className="admission-steps">
-          <li>Register online through the official portal.</li>
-          <li>Fill out the application form with personal and academic details.</li>
-          <li>Upload required documents and recent passport-size photo.</li>
-          <li>Pay the application fee online.</li>
-          <li>Download and save the confirmation receipt.</li>
-          <li>Appear for entrance exam / counseling if applicable.</li>
-          <li>Confirm admission by paying the first installment of fees.</li>
-        </ol>
+        {stepsForSelectedCourse.length > 0 ? (
+          <ol className="admission-steps">
+            {stepsForSelectedCourse.map((step) => (
+              <li key={step.step_id}>
+                <strong>{step.title}:</strong> {step.description}
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p>Admission process details not available for this selection.</p>
+        )}
       </section>
 
-      {/* Eligibility Criteria */}
+      {/* Dynamic Eligibility Criteria */}
       <section className="admission-section">
         <h2>Eligibility Criteria</h2>
-        <ul className="eligibility-list">
-          <li>Minimum 50% aggregate in 10+2 or equivalent (for UG courses).</li>
-          <li>Graduation degree with minimum 50% marks (for PG courses).</li>
-          <li>Valid entrance exam score (if required by the program).</li>
-          <li>Proof of age, nationality, and character certificate.</li>
-        </ul>
-      </section>
-
-      {/* Important Dates */}
-      <section className="admission-section">
-        <h2>Important Dates</h2>
-        <table className="dates-table">
-          <thead>
-            <tr>
-              <th>Event</th>
-              <th>Date</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Application Start</td>
-              <td>March 1, 2025</td>
-            </tr>
-            <tr>
-              <td>Last Date to Apply</td>
-              <td>April 30, 2025</td>
-            </tr>
-            <tr>
-              <td>Entrance Exam</td>
-              <td>May 15, 2025</td>
-            </tr>
-            <tr>
-              <td>Results Declaration</td>
-              <td>June 5, 2025</td>
-            </tr>
-            <tr>
-              <td>Final Admission</td>
-              <td>July 2025</td>
-            </tr>
-          </tbody>
-        </table>
+        {criteriaForSelectedCourse.length > 0 ? (
+          <ul className="eligibility-list">
+            {criteriaForSelectedCourse.map((criterion) => (
+              <li key={criterion.eligibility_id}>{criterion.value}</li>
+            ))}
+          </ul>
+        ) : (
+          <p>Eligibility criteria not available for this selection.</p>
+        )}
       </section>
 
       {/* Documents Required */}
@@ -85,45 +134,7 @@ export default function Admissions() {
         </div>
       </section>
 
-      {/* Fee Structure */}
-      <section className="admission-section">
-        <h2>Fee Structure</h2>
-        <table className="fee-table">
-          <thead>
-            <tr>
-              <th>Program</th>
-              <th>Annual Fee</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Bachelor of Computer Applications (BCA)</td>
-              <td>₹ 45,000</td>
-            </tr>
-            <tr>
-              <td>Master of Computer Applications (MCA)</td>
-              <td>₹ 65,000</td>
-            </tr>
-            <tr>
-              <td>Bachelor of Business Administration (BBA)</td>
-              <td>₹ 40,000</td>
-            </tr>
-            <tr>
-              <td>MBA</td>
-              <td>₹ 85,000</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      {/* Call to Action */}
-      <section className="admission-cta">
-        <h2>Ready to Apply?</h2>
-        <p>
-          Click below to start your admission process and secure your seat today.
-        </p>
-        <button className="apply-btn">Apply Now</button>
-      </section>
+    
     </div>
   );
 }

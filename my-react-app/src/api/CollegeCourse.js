@@ -90,14 +90,41 @@ export const fetchCoursesByStream = async (cid, pid) => {
 
 
 export const fetchAllCollegeCourses = async (cid) => {
-    try{
+    try {
         console.log("Fetching all courses for college ID:", cid);
         const response = await axios.get(`${API_BASE}/collegeCourse/${Number(cid)}`);
         console.log("Courses fetched:", response.data);
         return response.data;
     }
-    catch(err){
+    catch (err) {
         console.log("Error Fetching College Course Details");
     }
 
+};
+
+
+
+
+
+
+export const fetchAllCutoffsByCollege = async (collegeId) => {
+    const API_URL = 'http://localhost:3001/api/collegeCourse/by-college'; // Your backend URL
+    const response = await axios.get(`${API_URL}/${collegeId}`);
+    return response.data;
+};
+
+
+
+// ... (keep existing functions)
+
+export const fetchAllAdmissionStepsByCollege = async (collegeId) => {
+    const ADMISSION_API_URL = 'http://localhost:3001/api/admission-process';
+    const response = await axios.get(`${ADMISSION_API_URL}/by-college/${collegeId}`);
+    return response.data;
+};
+
+export const fetchAllEligibilityByCollege = async (collegeId) => {
+    const ELIGIBILITY_API_URL = 'http://localhost:3001/api/eligibility';
+    const response = await axios.get(`${ELIGIBILITY_API_URL}/by-college/${collegeId}`);
+    return response.data;
 };
