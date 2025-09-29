@@ -83,26 +83,21 @@
 
 
 .management-title {
-  font-size: 1.8rem; /* Make the font larger */
-  font-weight: 600;
-  color: #2c3e50; /* A dark, professional color */
-  margin-top: 20px;
+  font-size: 2rem;
+  font-weight: 700;
   margin-bottom: 25px;
-  padding-bottom: 10px;
-  border-bottom: 2px solid #e0e0e0; /* A light grey underline for separation */
-  text-align: left; /* Align to the left */
+  color: #111827;
 }
 
 /* Style for individual department name headings (e.g., "Computer Science") */
 .department-title {
-  font-size: 1.6rem;
-  font-weight: 600;
-  color: #34495e; /* A slightly softer dark color */
-  margin-top: 40px; /* Add more space above each new department section */
-  margin-bottom: 20px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #eaeaea;
-  text-align: left;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Container for the management section for consistent spacing */
@@ -115,4 +110,9 @@
 .department-section {
   width: 100%;
   margin-bottom: 20px;
+}
+
+.view-more-button{
+  border-radius: 10px;
+  background-color: #0073e6;
 }

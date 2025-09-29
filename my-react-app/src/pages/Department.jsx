@@ -47,42 +47,9 @@ export default function Department() {
 
   return (
     <div className="department-container">
-      <h2 className="title">Departments</h2>
-
-      <div className="filter-bar">
-        <input
-          type="text"
-          placeholder="Search department..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="search-input"
-        />
-
      
-      </div>
 
-      <div className="admission-table-container">
-        <table className="admission-table">
-          <thead>
-            <tr>
-              <th>Department</th>
-              <th>Head of Department</th>
-              <th>Contact</th>
-              <th>Courses Offered</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredDepartments.map((dept) => (
-              <tr key={dept.name}>
-                <td>{dept.name}</td>
-                <td>{dept.head}</td>
-                <td>{dept.contact}</td>
-                <td>{dept.courses.join(", ")}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+    
     </div>
   );
 }

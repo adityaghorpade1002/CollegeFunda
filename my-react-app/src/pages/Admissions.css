@@ -15,9 +15,10 @@
 }
 
 .admission-header h1 {
-  color: #004aad;
-  font-size:clamp(2rem, 2.6vw + 1rem, 3.2rem);line-height:1.1;margin:.9rem 0 0;
-  margin-bottom: 10px;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #111827;
 }
 
 .admission-header p {

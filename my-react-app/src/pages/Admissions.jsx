@@ -69,7 +69,7 @@ export default function Admissions({ collegeId }) {
   return (
     <div className="admission-container">
       <header className="admission-header">
-        <h1><b>Admission Information</b></h1>
+        <h1>Admission Information</h1>
         <p>Select a course to view its specific admission process and eligibility criteria.</p>
       </header>
       

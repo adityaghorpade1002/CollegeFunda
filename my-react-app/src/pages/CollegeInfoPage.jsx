@@ -177,11 +177,6 @@ export default function CollegeInfoPage() {
 
       
       </div>
-
-      <div className="action-buttons">
-        <button className="apply-button">Apply Now</button>
-        <button className="brochure-button">Download Brochure</button>
-      </div>
     </div>
   );
 }
