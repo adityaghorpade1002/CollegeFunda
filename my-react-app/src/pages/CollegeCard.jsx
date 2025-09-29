@@ -10,8 +10,9 @@ import {
 } from "react-icons/fa";
 import collegeBg from "../assets/collegebg.jpeg";   // fallback background
 import logo from "../assets/company8.png";         // fallback logo
-import "./CollegeCard.css";                    
-import { FaStar, FaStarHalfAlt, FaRegStar } from 'react-icons/fa';    
+import "./CollegeCard.css";
+import { FaStar, FaStarHalfAlt, FaRegStar ,FaDownload, FaPaperPlane  } from 'react-icons/fa';
+
 
 
 const StarRating = ({ rating }) => {
@@ -48,7 +49,7 @@ const CollegeHeader = ({ cid }) => {
         console.log("Fetching college id:", cid);
         const data = await getCollegeById(cid);
         setCollege(data);
-        console.log("Inside college card : "+data);
+        console.log("Inside college card : " + data);
       } catch (err) {
         console.error(err);
       }
@@ -60,11 +61,15 @@ const CollegeHeader = ({ cid }) => {
     return <p>Loading college details...</p>;
   }
 
+  const backgroundImageUrl = college.college_detail?.bg_image || collegeBg;
+  const brochureUrl = college.college_detail?.brochure;
+  const collegeApplicationUrl = college.college_url;
+
   return (
     <div
       className="college-header"
       style={{
-        backgroundImage: `url(${college.backgroundImage || collegeBg})`,
+        backgroundImage: `url(${backgroundImageUrl || collegeBg})`,
       }}
     >
       <div className="overlay">
@@ -84,7 +89,7 @@ const CollegeHeader = ({ cid }) => {
                 <span>
                   <FaUniversity /> {college.affiliation}
                 </span>{" "}
-                
+
                 <span>
                   <FaCalendarAlt /> Estd {college.established_year}
                 </span>
@@ -102,16 +107,32 @@ const CollegeHeader = ({ cid }) => {
             </div>
           </div>
           <div className="college-right">
-            <div className="rating" style={{display:"flex"}}>
-              <span className="rating-score">{averageRating.toFixed(1)}</span>
-              <span className="stars"> <StarRating rating={averageRating} /></span><br/>
-              
+            <div className="rating" style={{ display: "flex" }}>
+              {averageRating ? (
+                <>
+                  <span className="rating-score">{averageRating.toFixed(1)}</span>
+                  <span className="stars"><StarRating rating={averageRating} /></span>
+                </>
+              ) : (
+                <span className="rating-score">No Ratings Yet</span>
+              )}
             </div>
-            <button className="cta-btn">Download Brochure</button>
-            <button className="cta-btn">Apply Now</button>
-            <a href="#" className="claim-link">
-              Claim this college
-            </a>
+
+
+            {brochureUrl && (
+              <a href={brochureUrl} download target="_blank" rel="noopener noreferrer" className="cta-btn brochure">
+                <FaDownload /> Download Brochure
+              </a>
+            )}
+
+            {/* 👇 **NEW LOOK for Apply Now button** 👇 */}
+            {collegeApplicationUrl && (
+              <a href={collegeApplicationUrl} target="_blank" rel="noopener noreferrer" className="cta-btn apply">
+                <FaPaperPlane /> Apply Now
+              </a>
+            )}
+
+            <a href="#" className="claim-link">Claim this college</a>
           </div>
         </div>
       </div>

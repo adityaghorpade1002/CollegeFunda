@@ -392,3 +392,43 @@
     font-size: 0.8rem;
   }
 }
+
+
+/* In CollegeCard.css */
+
+.college-right .cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* Adds space between the icon and text */
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 10px; /* Space between buttons */
+}
+
+/* Specific style for the "Download Brochure" button */
+.cta-btn.brochure {
+  /* background: linear-gradient(45deg, #007bff, #0056b3); Blue gradient */
+  border : 1px solid white;
+}
+
+/* Specific style for the "Apply Now" button */
+.cta-btn.apply {
+  /* background: linear-gradient(45deg, #28a745, #1e7e34);  */
+  border : 1px solid white;
+  color : linear-gradient(45deg, #28a745, #1e7e34);  
+}
+
+/* Hover effect for both buttons */
+.college-right .cta-btn:hover {
+  transform: translateY(-3px); /* Lifts the button slightly */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
