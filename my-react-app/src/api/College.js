@@ -201,3 +201,84 @@ export const fetchCollegeMembers = async (collegeId) => {
   return response.data;
 };
 
+
+export const fetchSearchSuggestions = async (query = '') => {
+  // This function now points to your comprehensive search endpoint
+  console.log("Fetching search suggestions for query: ", query);
+  const q = query;
+  const API_ENDPOINT = `http://localhost:3001/api/college/search?q=${q}&page=1`; // Limit to 5 for suggestions
+
+  try {
+    const response = await fetch(API_ENDPOINT);
+    if (!response.ok) {
+      throw new Error(`Network response was not ok: ${response.statusText}`);
+    }
+
+    const result = await response.json();
+    
+    // The colleges are in the 'data' property of the response
+    console.log("Search Suggestions: ", result);
+    return result.data || [];
+
+  } catch (error) {
+    console.error("Failed to fetch search suggestions:", error);
+    throw error;
+  }
+};
+
+
+
+
+export const fetchSearchResults = async (filters = {}) => {
+  const API_URL = 'http://localhost:3001/api/college/search';
+  try {
+    // This creates a query string (e.g., "?q=engineering&city=Pune")
+    // from the filters object, automatically handling empty values.
+    const params = new URLSearchParams();
+    const limit = filters.limit || 10; 
+    const page = filters.page || 1;
+
+    params.append('limit', limit);
+    params.append('page', page);
+    if (filters.query) params.append('q', filters.query);
+    if (filters.city) params.append('city', filters.city);
+    if (filters.state) params.append('state', filters.state);
+    if (filters.rating) params.append('rating', filters.rating);
+    if (filters.minFees) params.append('minFees', filters.minFees);
+    if (filters.maxFees) params.append('maxFees', filters.maxFees);
+    // Add other filters like programId, courseId here if needed
+
+    const response = await axios.get(`${API_URL}?${params.toString()}`);
+    
+    // The backend returns { message, data, pagination }
+    // We return the useful parts to the component.
+    console.log("Search Results: ", response.data);
+    return {
+      colleges: response.data.data,
+      pagination: response.data.pagination
+    };
+
+  } catch (error) {
+    console.error("Failed to fetch search results:", error.response?.data || error.message);
+    // Re-throw the error so the component can catch it and display a message.
+    throw error;
+  }
+};
+
+
+// ... (keep your other API functions)
+export const fetchCitiesByState = async (stateName) => {
+  const response = await axios.get(`http://localhost:3001/api/college/states/${stateName}/cities`);
+  return response.data;
+};
+
+// Also, create a function to get all unique states
+export const fetchAllStates = async () => {
+    const response = await axios.get('http://localhost:3001/api/college/states');
+    return response.data;
+};
+// Also, create a function to get all unique states
+export const fetchAllCities = async () => {
+    const response = await axios.get('http://localhost:3001/api/college/cities');
+    return response.data;
+};

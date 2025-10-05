@@ -1,6 +1,7 @@
+/* General Header Styles */
 .rankings-header-v2 {
   padding: 60px 20px;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.6); /* Slightly darker for better contrast */
   color: white;
   text-align: center;
   min-height: 400px;
@@ -24,95 +25,89 @@
 .subtitle-v2 {
   font-size: 1.2rem;
   margin-top: 10px;
+  color: rgba(255, 255, 255, 0.9);
 }
 
+/* --- Search Bar & Dropdown Styles (Corrected) --- */
+
 .elastic-search {
-  display: flex;
-  justify-content: center;
   margin-top: 30px;
-  flex-wrap: wrap; /* Helps in mobile view */
+}
+
+/* This is the main container for positioning the dropdown */
+.search-wrapper {
+  position: relative; /* Crucial for positioning the dropdown */
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex; /* Makes input and button align side-by-side */
 }
 
 .search-input {
-  width: 60%;
-  padding: 12px;
+  flex-grow: 1; /* Allows input to take up available space */
+  padding: 15px 20px;
+  font-size: 1rem;
   border: none;
-  border-radius: 4px 0 0 4px;
+  border-radius: 8px 0 0 8px; /* Rounded corners on the left */
+  outline: none;
 }
 
 .search-btn {
-  padding: 12px 20px;
+  padding: 15px 25px;
   background-color: #ff6600;
   color: white;
   border: none;
-  border-radius: 10px 10px 10px 10px;
+  border-radius: 0 8px 8px 0; /* Rounded corners on the right */
   cursor: pointer;
-  margin-left: 3px;
+  font-size: 1.1rem;
 }
 
-.search-drawer {
-  position: fixed;
-  top: 0;
-  right: -100%;
-  width: 400px;
-  height: 100%;
-  background: white;
-  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
-  transition: right 0.3s ease-in-out;
-  z-index: 1000;
-  padding: 20px;
-  overflow-y: auto;
-}
-
-.search-drawer.open {
-  right: 0;
-  margin-top: 70px;
-}
-
-.drawer-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.close-btn {
-  font-size: 1.5rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
-.drawer-content {
-  margin-top: 20px;
-}
-
-.trending-title {
-  font-weight: bold;
-  margin-bottom: 10px;
-}
-
-.trending-list li {
-  margin-bottom: 8px;
-  cursor: pointer;
-}
-
-.result-list li {
-  margin-bottom: 8px;
-}
-
-.drawer-overlay {
-  position: fixed;
-  top: 0;
+/* New search results dropdown */
+.search-results-dropdown {
+  position: absolute;
+  top: 105%; /* Position it right below the input with a small gap */
   left: 0;
-  right: 400px;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 999;
+  right: 0;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  max-height: 300px;
+  overflow-y: auto;
+  text-align: left;
 }
 
-/* ===========================
-   RESPONSIVE DESIGN
-=========================== */
+.search-results-dropdown .result-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.search-results-dropdown .result-list li {
+  padding: 12px 20px;
+  color: #333;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.search-results-dropdown .result-list li:last-child {
+  border-bottom: none;
+}
+
+.search-results-dropdown .result-list li:hover {
+  background-color: #f5f5f5;
+}
+
+.search-results-dropdown .result-list strong {
+  color: #007bff;
+  margin-right: 8px;
+}
+
+.search-results-dropdown .no-results {
+  padding: 15px 20px;
+  color: #666;
+}
+
+/* --- Responsive Design --- */
 @media (max-width: 768px) {
   .main-title-v2 {
     font-size: 1.8rem;
@@ -122,33 +117,27 @@
     font-size: 1rem;
   }
 
+  .rankings-header-v2 {
+    padding: 40px 15px;
+    min-height: auto;
+  }
+
+  /* On mobile, stack the search input and button */
+  .search-wrapper {
+    flex-direction: column;
+  }
+
   .search-input {
-    width: 100%;
-    border-radius: 4px;
+    border-radius: 8px; /* Full radius when stacked */
     margin-bottom: 10px;
   }
 
   .search-btn {
-    width: 100%;
-    border-radius: 4px;
+    border-radius: 8px; /* Full radius when stacked */
   }
 
-  .elastic-search {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .search-drawer {
-    width: 100%; /* Full width on mobile */
-  }
-
-  .drawer-overlay {
-    right: 0; /* Adjust for full-width drawer */
-  }
-
-  .rankings-header-v2 {
-    padding: 40px 15px;
-    min-height: auto;
+  .search-results-dropdown {
+    top: 100%; /* Adjust position for stacked layout */
   }
 }
 
@@ -164,4 +153,90 @@
   .rankings-header-v2 {
     padding: 30px 10px;
   }
+}
+
+/* Add these to RankingsHeaderV2.css */
+
+.search-results-dropdown .loading-state,
+.search-results-dropdown .error-state {
+  padding: 15px 20px;
+  color: #666;
+  text-align: center;
+}
+
+.search-results-dropdown .error-state {
+  color: #d9534f; /* A reddish color for errors */
+}
+
+
+/* In RankingsHeaderV2.css */
+
+/* Style for each clickable item in the results */
+.result-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  text-decoration: none;
+  color: #333;
+  transition: background-color 0.2s ease;
+  border-radius: 4px;
+}
+
+.result-item:hover {
+  background-color: #f0f4f8;
+}
+
+/* 👇 **THIS IS THE FIX FOR THE IMAGE SIZE** 👇 */
+.result-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain; /* Ensures the logo fits without being stretched */
+  margin-right: 12px;
+  border-radius: 4px; /* Slightly rounded corners for the logo */
+  background-color: #fff; /* Adds a white background if the logo is transparent */
+}
+
+/* Styles for the text next to the logo */
+.result-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.result-name {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.result-location {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* In RankingsHeaderV2.css */
+
+/* ... keep your existing styles ... */
+
+/* This is the container for the input and the icon */
+.search-wrapper {
+  position: relative; /* This is crucial for positioning the icon */
+  width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  padding: 15px 45px 15px 20px; /* Right padding increased to make space for the icon */
+  /* ... keep your other input styles (font-size, border, etc.) */
+}
+
+/* This positions the icon inside the input field */
+.search-icon-inside {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%); /* Perfectly centers the icon vertically */
+  color: #888;
+  font-size: 1.2rem;
+  pointer-events: none; /* Allows clicks to go "through" the icon to the input field */
+  border-left:1px solid gray;
+  padding-left: 8px;
 }

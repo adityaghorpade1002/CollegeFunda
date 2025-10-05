@@ -5,6 +5,7 @@ const Info = ({ university, activeTab, showAll }) => {
   return (
     (showAll || activeTab === "Info") && (
       <div className="info-section">
+
         <h2 className="info-heading">{university.name} – Latest Updates</h2>
         <ul className="info-list">
           <li>

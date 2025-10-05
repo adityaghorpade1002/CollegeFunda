@@ -104,7 +104,6 @@ const Navbar = ({ onLoginClick }) => {
   const navItems = [
     { to: "/", icon: FaHome, text: "Home" },
     { to: "/about", icon: FaInfoCircle, text: "About" },
-    { to: "/admissions", icon: FaUsers, text: "Admissions" },
     { to: "/events", icon: FaCalendarAlt, text: "Events" },
     { to: "/contact", icon: FaEnvelope, text: "Contact" }
   ];

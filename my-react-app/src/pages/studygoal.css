@@ -99,3 +99,95 @@
 .study-card:hover h3::after {
   width: 70px;
 }
+
+
+.studygoal-container {
+  padding: 50px 20px;
+  text-align: center;
+  background-color: #f8f9fa;
+}
+
+.studygoal-container h2 {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: #1a1a1a;
+}
+
+.card-grid {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 10px 20px 20px 20px; /* Add padding for shadow */
+  scroll-snap-type: x mandatory;
+}
+
+.card-grid::-webkit-scrollbar {
+  height: 8px;
+}
+.card-grid::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.study-card-link {
+  text-decoration: none;
+  color: inherit;
+  flex: 0 0 280px; /* Give cards a fixed width */
+  scroll-snap-align: start;
+}
+
+.study-card {
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  height: 100%; /* Make card fill the link container */
+  
+  /* 👇 This ensures all cards have the same height and content is spaced out */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 25px;
+}
+
+.study-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0, 123, 255, 0.15);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  color: #007bff;
+}
+
+.study-card h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.card-stats {
+  margin-top: 20px;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.stat-item svg { /* Style for the lucide icons */
+  stroke-width: 2px;
+  color: #007bff;
+}

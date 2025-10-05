@@ -95,11 +95,7 @@ const CollegeHeader = ({ cid }) => {
                 </span>
               </div>
               <div className="college-ranking">
-                <span className="ranking-badge">{college.ranking}</span>
-                <a href="#" className="course-finder">
-                  Course Finder
-                </a>{" "}
-                |
+                {/* <span className="ranking-badge">{college.ranking}</span> */}
                 <a href="#" className="compare">
                   <FaBalanceScale /> Compare
                 </a>

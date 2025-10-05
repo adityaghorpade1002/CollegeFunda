@@ -32,7 +32,7 @@ import Hostel from "./pages/Hostel";
 import Faculty from "./pages/Faculty";
 import CollegeSearch from "./pages/CollegeSearch";
 import CollegesDirectory from "./pages/CollegesDirectory";
-
+import SearchResultsPage from "./pages/SearchResultsPage"; 
 
 import './App.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
@@ -77,6 +77,7 @@ useEffect(() => {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/login" element={<LoginPage />} />
+         <Route path="/search" element={<SearchResultsPage />} />
       </Routes>
 
        {showLogin && (

@@ -1,245 +1,299 @@
-/* ========================= */
-/* Base Styles               */
-.college-search-container {
+/* CollegeSearch.css */
+.college-search-page {
+  max-width: 1200px;
+  margin: 40px auto;
   padding: 20px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(180deg, #f8faff, #eef3ff);
-  box-sizing: border-box;
-
-  /* ✅ Center the container */
-  max-width: 1200px;   /* prevent too wide stretch */
-  margin: 0 auto;      /* auto margins centers it */
+  font-family: 'Segoe UI', sans-serif;
 }
 
-/* Title */
-h1 {
+.page-title {
   text-align: center;
+  font-size: 2.5rem;
+  color: #2c3e50;
   margin-bottom: 30px;
-  color: #2a2a2a;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
 }
 
-/* ========================= */
-/* Filters Section           */
-/* ========================= */
-.filter-container,
-.advanced-filters {
-  display: flex;
+/* --- Filters --- */
+.filters-wrapper {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: 15px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-  justify-content: center;
+  margin-bottom: 40px;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
 }
 
-select,
-button {
-  padding: 10px 18px;
-  font-size: 14px;
-  border: none;
-  border-radius: 25px;
-  outline: none;
-  cursor: pointer;
-  transition: all 0.3s ease-in-out;
-}
-
-select {
-  background: #ffffff;
-  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
-  min-width: 150px;
-}
-
-select:hover {
-  background: #f0f4ff;
-}
-
-button {
-  background: #4a90e2;
-  color: #fff;
-  font-weight: 600;
-  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.15);
-}
-
-button:hover {
-  background: #357ac8;
-  transform: translateY(-2px);
-}
-
-.advanced-filters {
-  background: #fff;
-  padding: 15px;
-  border-radius: 15px;
-  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
-  animation: fadeIn 0.3s ease-in-out;
-}
-
-/* ========================= */
-/* Table Section             */
-/* ========================= */
-/* Table Wrapper for Responsiveness */
-.table-wrapper {
+.filters-wrapper input,
+.filters-wrapper select {
   width: 100%;
-  overflow-x: auto;       /* Enables horizontal scroll */
-  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
-  margin-top: 20px;
-  border-radius: 10px;
-  box-shadow: 0px 3px 12px rgba(0,0,0,0.1);
+  padding: 12px 15px;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
 }
 
-/* Keep table styling */
-.college-table {
+.filters-wrapper select[disabled] {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+}
+
+/* --- Results Grid --- */
+.college-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+}
+
+.college-result-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(41, 82, 163, 0.1);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.college-result-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 35px rgba(41, 82, 163, 0.2);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.card-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.card-title h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.2rem;
+  color: #333;
+}
+.card-title p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #777;
+}
+
+.card-body {
+  padding: 20px;
+  flex-grow: 1; /* Pushes footer down */
+}
+
+.card-courses {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.6;
+  font-style: italic;
+  /* Limit to 2 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;  
+  overflow: hidden;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: #f8f9fa;
+  border-top: 1px solid #f0f0f0;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.card-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.card-rating strong {
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.star-rating {
+  color: #f59e0b;
+}
+
+.card-button {
+  padding: 8px 18px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.card-button:hover {
+  background-color: #0056b3;
+}
+
+.no-results-message {
+  text-align: center;
+  padding: 40px;
+  font-size: 1.2rem;
+  color: #777;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .filters-wrapper {
+    grid-template-columns: 1fr 1fr;
+  }
+  .main-search-input {
+    grid-column: 1 / -1; /* Make search span full width */
+  }
+}
+@media (max-width: 768px) {
+  .filters-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CollegeSearch.css */
+
+/* Keep your existing .college-search-page, .page-title, and .filters-wrapper styles */
+.college-search-page {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+.page-title { /* ... */ }
+.filters-wrapper { /* ... */ }
+/* ... etc. */
+
+
+/* --- NEW CSS FOR TABLE LAYOUT --- */
+.table-responsive-wrapper {
+  width: 100%;
+  overflow-x: auto; /* Ensures table is scrollable on small screens */
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(41, 82, 163, 0.1);
+}
+
+.results-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 600px;  /* Ensures horizontal scroll on small screens */
-  background: #fff;
+  min-width: 800px; /* Forces horizontal scroll if viewport is too narrow */
 }
 
-
-.college-table th,
-.college-table td {
-  border: none;
-  padding: 14px 12px;
-  text-align: center;
-  font-size: 14px;
+.results-table th,
+.results-table td {
+  padding: 16px;
+  text-align: left;
   vertical-align: middle;
+  border-bottom: 1px solid #e9ecef;
 }
 
-.college-table th {
-  background: #4a90e2;
-  color: #fff;
-  font-size: 15px;
+.results-table th {
+  background-color: #f8f9fa;
   font-weight: 600;
+  color: #495057;
+  font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
-.college-table tr:nth-child(even) {
-  background: #f9f9f9;
+.results-table tbody tr:hover {
+  background-color: #f1f3f5;
 }
 
-.college-table tr:hover {
-  background: #eef4ff;
-  transition: 0.2s ease-in-out;
+.college-cell {
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
-.college-table td button {
-  padding: 6px 14px;
-  font-size: 13px;
-  margin: 2px;
-  border-radius: 20px;
-  background: #6c63ff;
+.table-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.college-cell-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.college-cell-info strong {
+  font-weight: 600;
+  color: #212529;
+}
+
+.college-cell-info span {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.courses-cell {
+  font-size: 0.9rem;
+  color: #495057;
+  max-width: 300px; /* Prevents this column from getting too wide */
+  white-space: normal;
+}
+
+.rating-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.rating-cell .star-rating {
+  color: #f59e0b;
+}
+
+.table-button {
+  padding: 8px 18px;
+  background-color: #007bff;
   color: #fff;
   border: none;
-  transition: 0.3s ease;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
 }
 
-.college-table td button:hover {
-  background: #5146d6;
-  transform: scale(1.05);
+.table-button:hover {
+  background-color: #0056b3;
 }
 
-.no-data {
+.loading-message,
+.no-results-message {
   text-align: center;
-  font-size: 16px;
-  color: #555;
-  margin-top: 20px;
-  font-style: italic;
+  padding: 40px;
+  font-size: 1.2rem;
+  color: #777;
 }
 
-/* ========================= */
-/* Animations                */
-/* ========================= */
-@keyframes fadeIn {
-  from {opacity: 0; transform: translateY(-5px);}
-  to {opacity: 1; transform: translateY(0);}
-}
-
-/* ========================= */
-/* Responsive Media Queries  */
-/* ========================= */
-
-/* Tablets */
-@media (max-width: 992px) {
-  h1 {
-    font-size: 24px;
-    margin-bottom: 20px;
-  }
-
-  select, button {
-    padding: 8px 14px;
-    font-size: 13px;
-  }
-
-  .college-table th,
-  .college-table td {
-    font-size: 13px;
-    padding: 10px;
-  }
-
-  .college-table td button {
-    font-size: 12px;
-    padding: 5px 12px;
-  }
-}
-
-/* Mobile (Small Screens) */
+/* Responsive adjustments for the table */
 @media (max-width: 768px) {
-  h1 {
-    font-size: 22px;
+  .results-table th,
+  .results-table td {
+    padding: 12px 8px;
   }
-
-  .filter-container,
-  .advanced-filters {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-
-  select,
-  button {
-    width: 100%;
-    border-radius: 10px;
-  }
-
-  .college-table {
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
-    border-radius: 8px;
-  }
-
-  .college-table th,
-  .college-table td {
-    font-size: 12px;
-    padding: 8px;
-  }
-
-  .college-table td button {
-    font-size: 11px;
-    padding: 5px 10px;
-  }
-}
-
-/* Very Small Mobile */
-@media (max-width: 480px) {
-  h1 {
-    font-size: 20px;
-  }
-
-  .filter-container,
-  .advanced-filters {
-    gap: 8px;
-  }
-
-  .college-table th,
-  .college-table td {
-    font-size: 11px;
-    padding: 6px;
-  }
-
-  /* .college-table td button {
-    font-size: 10px;
-    padding: 4px 8px;
-  } */
 }

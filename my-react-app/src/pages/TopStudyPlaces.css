@@ -87,3 +87,8 @@
   right: 0;
   z-index: 1;
 }
+
+.town-card-link {
+  text-decoration: none;
+  color: inherit; /* This makes sure the text color isn't the default blue */
+}

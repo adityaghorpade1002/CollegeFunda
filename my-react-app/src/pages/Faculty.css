@@ -115,4 +115,7 @@
 .view-more-button{
   border-radius: 10px;
   background-color: #0073e6;
+  padding: 10px 14px;
+  color: white;
+  border:none;
 }

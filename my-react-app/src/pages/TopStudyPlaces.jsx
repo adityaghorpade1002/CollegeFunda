@@ -2,8 +2,10 @@ import React, { useRef } from "react";
 import "./TopStudyPlaces.css";
 import { FaUniversity, FaCity, FaHospital, FaBuilding, FaLandmark } from "react-icons/fa";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+import { Link } from 'react-router-dom'; // 👈 1. Import Link
 
 const towns = [
+  
   { name: "Mumbai", icon: <FaCity /> },
   { name: "Delhi", icon: <FaLandmark /> },
   { name: "Bangalore", icon: <FaBuilding /> },
@@ -43,10 +45,17 @@ const TopStudyPlaces = () => {
 
         <div className="towns-scroll" ref={scrollRef}>
           {towns.map((town, index) => (
-            <div key={index} className="town-card">
-              <div className="icon">{town.icon}</div>
-              <p>{town.name}</p>
-            </div>
+            // 👇 2. Wrap the card in a Link component
+            <Link 
+              to={`/search?city=${encodeURIComponent(town.name)}`} 
+              key={index} 
+              className="town-card-link"
+            >
+              <div className="town-card">
+                <div className="icon">{town.icon}</div>
+                <p>{town.name}</p>
+              </div>
+            </Link>
           ))}
         </div>
 
