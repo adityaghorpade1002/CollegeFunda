@@ -1,11 +1,19 @@
 // Add this new function to your existing API file
  import axios from 'axios';
 
-export const getColleges = async () => {
+export const getColleges = async (page = 1, searchQuery = '') => {
     try {
-        const response = await axios.get('http://localhost:3001/api/college');
-        console.log(response.data.data);
-        return response.data.data; 
+        // Build the URL with query parameters
+        let url = `http://localhost:3001/api/college?page=${page}`;
+        
+        // NEW: If there's a search query, add it to the URL
+        if (searchQuery) {
+            // encodeURIComponent handles spaces and special characters
+            url += `&search=${encodeURIComponent(searchQuery)}`;
+        }
+        
+        const response = await axios.get(url);
+        return response.data;
     } catch (error) {
         console.error("API Error fetching colleges:", error);
         throw error;

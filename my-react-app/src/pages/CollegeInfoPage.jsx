@@ -22,6 +22,7 @@ import Hostel  from "./Hostel";
 import Faculty  from "./Faculty";
 import Cutoff from "./Cutoff";
 import Admissions from "./Admissions";
+import Footer from "./Footer";
 
 
 import { Info as InfoIcon, BookOpen, UserCheck, Star as StarIcon, Layers, TrendingUp, Briefcase, Award, Image, Gift, Users, Home } from "lucide-react";
@@ -176,6 +177,7 @@ export default function CollegeInfoPage() {
 
       
       </div>
+      <Footer/>
     </div>
   );
 }

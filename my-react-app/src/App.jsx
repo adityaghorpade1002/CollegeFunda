@@ -1,8 +1,8 @@
 // App.js
 import React, { useState, useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
-
+import AdminPage from "./admin/AdminPage";
 import Navbar from "./pages/Navbar";
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -33,9 +33,9 @@ import Faculty from "./pages/Faculty";
 import CollegeSearch from "./pages/CollegeSearch";
 import CollegesDirectory from "./pages/CollegesDirectory";
 import SearchResultsPage from "./pages/SearchResultsPage"; 
-
 import './App.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
+
 
 
 const App = () => {
@@ -56,51 +56,62 @@ useEffect(() => {
   }
 }, [isAuthenticated]);
 
+  const AppRoutes = () => {
+    const location = useLocation();
+    const isAdminRoute = location.pathname.startsWith('/admin');
+
+    return (
+      <>
+        {!isAdminRoute && (
+          <Navbar onLoginClick={() => setShowLogin(true)} />
+        )}
+
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/admissions" element={<Admissions />} />
+          <Route path="/events" element={<Events />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/faculty-login" element={<FacultyLogin />} />
+          <Route path="/horizontal" element={<HorizontalTabs />} />
+          <Route path="/btech" element={<TopColleges />} />
+          <Route path="/college/:cid" element={<CollegeInfoPage />} />
+          <Route path="/college-ranks" element={<CollegeRanks />} />
+          <Route path="/top-universities" element={<TopUniversities />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/review" element={<ReviewPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/search" element={<SearchResultsPage />} />
+          <Route path="/admin/*" element={<AdminPage />} />
+        </Routes>
+
+        {showLogin && (
+          <LoginPage
+            onClose={() => setShowLogin(false)}
+            onOpenRegister={() => {
+              setShowLogin(false);
+              setShowRegister(true);
+            }}
+          />
+        )}
+
+        {showRegister && (
+          <RegisterPage
+            onClose={() => setShowRegister(false)}
+            onOpenLogin={() => {
+              setShowRegister(false);
+              setShowLogin(true);
+            }}
+          />
+        )}
+      </>
+    );
+  };
+
   return(
-      <Router>
-
-      {/* ✅ Navbar will always be visible */}
-      <Navbar onLoginClick={() => setShowLogin(true)} />
-
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/admissions" element={<Admissions />} />
-        <Route path="/events" element={<Events />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/faculty-login" element={<FacultyLogin />} />
-        <Route path="/horizontal" element={<HorizontalTabs />} />
-        <Route path="/btech" element={<TopColleges />} />
-        <Route path="/college/:cid" element={<CollegeInfoPage />} />
-        <Route path="/college-ranks" element={<CollegeRanks />} />
-        <Route path="/top-universities" element={<TopUniversities />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/review" element={<ReviewPage />} />
-        <Route path="/login" element={<LoginPage />} />
-         <Route path="/search" element={<SearchResultsPage />} />
-      </Routes>
-
-       {showLogin && (
-        <LoginPage
-          onClose={() => setShowLogin(false)}
-          onOpenRegister={() => {
-            setShowLogin(false);
-            setShowRegister(true);
-          }}
-        />
-      )}
-
-      {/* Register Modal */}
-      {showRegister && (
-        <RegisterPage
-          onClose={() => setShowRegister(false)}
-          onOpenLogin={() => {
-            setShowRegister(false);
-            setShowLogin(true);
-          }}
-        />
-      )}
-   </Router> 
+    <Router>
+      <AppRoutes />
+    </Router>
   );
 };
 

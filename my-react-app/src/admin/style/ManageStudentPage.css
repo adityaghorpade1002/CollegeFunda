@@ -1,0 +1,375 @@
+/* Import a modern font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ====== CSS Variables for Easy Theming ====== */
+:root {
+    --font-family: 'Inter', sans-serif;
+    --bg-main: #f8f9fa;
+    --bg-content: #ffffff;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --danger: #ef4444;
+    --danger-light: #fee2e2;
+    --danger-text: #b91c1c;
+    --border-color: #e5e7eb;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --border-radius: 8px;
+    --transition-speed: 0.2s;
+}
+
+/* ====== General Page Layout ====== */
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-main);
+}
+
+.page-container-student {
+    padding: 0.5rem; /* further reduced */
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== Header & Search ====== */
+.page-header-student{
+    display: flex;
+    
+    justify-content: space-between; /* align items to the left */
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.page-title-student {
+    /* font-size: 1.25rem; */
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.search-container-student {
+    position: relative;
+    margin-left: 1rem; /* place search just to the right of heading */
+}
+
+.search-input-student {
+    padding: 0.6rem 0.75rem 0.6rem 2.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    width: 300px;
+    transition: all var(--transition-speed) ease;
+    background-color: var(--bg-content);
+}
+
+.search-input-student:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.search-container-student .search-name-student {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: default;
+}
+
+.search-container-student .search-name-student svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ====== NEW: Attractive Grid Layout ====== */
+.table-container-student {
+    background: var(--bg-content);
+    border-radius: var(--border-radius);
+    padding: 0rem; /* reduced from 1.5rem */
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+}
+
+.student-grid {
+    display: grid;
+    /* Sr.No, Name, Course, Gender, Email, Contact */
+    grid-template-columns: 100px 1.5fr 1.5fr 1fr 1.5fr 1fr 0.5fr;
+    align-items: stretch;
+    min-height: 50px;
+}
+
+/* Style the header cells */
+.grid-header {
+    display: contents;
+}
+
+.grid-header > div {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    font-weight: 600;
+    padding: 0.25rem 0.25rem; /* reduced header padding */
+    border-bottom: 2px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    min-height: 36px; /* reduced header height */
+}
+
+/* Align specific header cells */
+.grid-header > div:nth-child(1) { /* Sr. No. column */
+    justify-content: center;
+}
+.grid-header > div:nth-child(2) { /* Name column */
+    justify-content: flex-start;
+}
+.grid-header > div:nth-child(5) { /* Course column */
+    justify-content: flex-start;
+}
+
+/* Style each data "row" */
+.student-card {
+    display: contents;
+}
+
+/* Style each data "cell" */
+.student-card > div {
+    color: var(--text-primary);
+    font-weight: 500;
+    padding: 0; /* no extra padding */
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color var(--transition-speed) ease;
+    display: flex;
+    align-items: center;
+    min-height: 32px; /* further reduced row height */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Hover effect */
+.student-grid:hover .student-card:hover > div {
+    background-color: color-mix(in srgb, var(--primary) 5%, transparent);
+}
+
+/* Style specific cells */
+.card-srno {
+    justify-content: center;
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.card-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.4;
+}
+
+.card-course {
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.card-gender {
+    justify-content: flex-start;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.card-email {
+    color: var(--text-primary);
+    line-height: 1.4;
+    font-size: 0.875rem;
+}
+
+.card-contact {
+    color: var(--text-secondary);
+    line-height: 1.4;
+    font-size: 0.875rem;
+}
+
+.card-actions {
+    justify-content: flex-end;
+}
+
+/* ====== Action Buttons ====== */
+.action-buttons-student {
+    display: flex;
+    justify-content: center;
+    margin : 8px auto;
+    width: 100%;
+}
+
+.action-btn-student {
+    padding: 0.4rem 0.8rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    width: 90%;
+    justify-content: center;
+}
+
+.delete-btn-student {
+    background-color: var(--danger-light);
+    color: var(--danger-text);
+}
+
+.delete-btn-student:hover {
+    background-color: color-mix(in srgb, var(--danger) 30%, transparent);
+    transform: translateY(-1px);
+    /* border: none;s */
+}
+
+/* ====== Status & Info Messages ====== */
+.error-message, .info-message {
+    text-align: center;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    margin-top: 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.error-message {
+    background-color: var(--danger-light);
+    color: var(--danger-text);
+}
+
+.info-message {
+    background-color: #f9fafb;
+    color: var(--text-secondary);
+    border: 1px dashed var(--border-color);
+}
+
+/* ====== Loading Spinner ====== */
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid var(--border-color);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ====== Responsive Mobile Card Layout ====== */
+@media (max-width: 768px) {
+    .page-container-student{
+        padding: 1rem;
+    }
+    .page-header-student {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .search-input-student, .search-container-student {
+        width: 100%;
+    }
+    .table-container-student {
+        background: none;
+        box-shadow: none;
+        padding: 0;
+    }
+    .grid-header {
+        display: none;
+    }
+    .student-grid {
+        display: block;
+    }
+    .student-card {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "name"
+            "course"
+            "gender"
+            "email"
+            "contact"
+            "actions";
+        gap: 8px;
+        background: var(--bg-content);
+        padding: 1rem;
+        border-radius: var(--border-radius);
+        margin-bottom: 1.5rem;
+        box-shadow: var(--shadow-md);
+    }
+    
+    /* Style headers in mobile view */
+    .grid-header > div {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--border-color);
+        margin-bottom: 0.5rem;
+    }
+    .student-card > div {
+        padding: 0;
+        border: none;
+    }
+    .card-srno     { display: none !important; }
+    .card-name     { grid-area: name; font-weight: 600; font-size: 1.1rem; }
+    .card-course   { grid-area: course; font-size: 0.9rem; color: var(--text-secondary); }
+    .card-gender   { grid-area: gender; font-size: 0.9rem; color: var(--text-secondary); justify-content: flex-start; }
+    .card-email    { grid-area: email; font-size: 0.9rem; color: var(--text-secondary); }
+    .card-contact  { grid-area: contact; font-size: 0.9rem; color: var(--text-secondary); }
+    .card-actions  { grid-area: actions; padding-top: 0.75rem; justify-self: end; }
+}
+
+/* ADD THIS RULE FOR ALTERNATING COLORS */
+.student-card:nth-child(even) > div {
+    background-color: #f9fafb;
+}
+
+/* Remove alternating colors in mobile view for consistent background */
+@media (max-width: 768px) {
+    .student-card:nth-child(even) > div {
+        background-color: transparent;
+    }
+}
+
+/* --- Admin-scoped override to beat global RegisterPage input styles --- */
+.admin-app .search-container-student input.search-input-student {
+    padding: 0.6rem 0.75rem 0.6rem 2.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    width: 300px;
+    transition: all var(--transition-speed) ease;
+    background-color: var(--bg-content);
+}
+.admin-app .search-container-student input.search-input-student:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+}

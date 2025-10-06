@@ -1,0 +1,408 @@
+/* Import a modern font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ====== CSS Variables for Easy Theming ====== */
+:root {
+    --font-family: 'Inter', sans-serif;
+    --bg-main: #f8f9fa;
+    --bg-content: #ffffff;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --danger: #ef4444;
+    --danger-light: #fee2e2;
+    --danger-text: #b91c1c;
+    --border-color: #e5e7eb;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --border-radius: 8px;
+    --transition-speed: 0.2s;
+}
+
+/* ====== General Page Layout ====== */
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-main);
+}
+
+.page-container-college {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== Header & Search ====== */
+.page-header-college {
+    display: flex;
+    justify-content: space-between; /* align items to the left */
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.page-title-college {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.search-container-college {
+    position: relative;
+    margin-left: 1rem; /* place search just to the right of heading */
+}
+
+.search-input-college {
+    padding: 0.6rem 0.75rem 0.6rem 2.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    width: 250px;
+    transition: all var(--transition-speed) ease;
+    background-color: var(--bg-content);
+}
+
+.search-input-college:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.search-container-college .search-name-college {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: default;
+}
+
+.search-container-college .search-name-college svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ====== NEW: Attractive Grid Layout ====== */
+.table-container {
+    background: var(--bg-content);
+    border-radius: var(--border-radius);
+    /* padding: 0px 10px; Add padding all around for better spacing */
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+}
+
+.college-grid {
+    display: grid;
+    /* grid-template-columns: 100px 150px 3fr 2fr 1.5fr; */
+    align-items: stretch; 
+    min-height: 50px; 
+}
+
+/* Style the header cells */
+.grid-header {
+    display: contents; /* Allows this div's children to be direct grid items */
+}
+
+.grid-header > div {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    font-weight: 600;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 2px solid var(--border-color);
+    display: flex;
+    
+    align-items: center;
+    min-height: 50px;
+}
+
+/* Align specific header cells to match their data columns */
+.grid-header > div:nth-child(1) { /* Sr. No. column */
+    justify-content: center;
+}
+
+.grid-header > div:nth-child(2) { /* Logo column */
+    justify-content: center;
+}
+
+.grid-header > div:nth-child(5) { /* Actions column */
+    justify-content: flex-end;
+}
+
+/* Style each data "row" */
+.college-card {
+    display: contents; /* The magic! The card's children become direct grid items. */
+}
+
+/* Style each data "cell" */
+.college-card > div {
+    color: var(--text-primary);
+    font-weight: 500;
+    padding: 3px 10px; /* Reduced vertical padding */
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color var(--transition-speed) ease;
+    display: flex;
+    align-items: center; /* Center content vertically within each cell */
+    min-height: 50px; /* Reduced minimum height */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    justify-content: flex-start;
+}
+
+/* Hover effect: Targets the children since the parent has display: contents */
+.college-grid:hover .college-card:hover > div {
+    background-color: color-mix(in srgb, var(--primary) 5%, transparent);
+}
+
+/* Style specific cells */
+.card-srno-college {
+    text-align: center;
+    display :flex;
+    justify-content: center; /* Center the serial number */
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.card-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.4;
+    
+}
+.card-location {
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.card-actions {
+    justify-content: flex-end; /* Push buttons to the right edge of the cell */
+}
+
+/* ====== Logo & Images ====== */
+.college-logo-thumbnail {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 6px;
+    background-color: #f9fafb;
+    border: 1px solid var(--border-color);
+}
+
+/* ====== Action Buttons ====== */
+.action-buttons-college {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-btn-college {
+    padding: 0.4rem 0.8rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.edit-btn-college {
+    background-color: color-mix(in srgb, var(--primary) 15%, transparent);
+    color: var(--primary);
+}
+
+.edit-btn-college:hover {
+    background-color: color-mix(in srgb, var(--primary) 25%, transparent);
+    transform: translateY(-1px);
+}
+
+.delete-btn-college {
+    background-color: var(--danger-light);
+    color: var(--danger-text);
+}
+
+.delete-btn-college:hover {
+    background-color: color-mix(in srgb, var(--danger) 30%, transparent);
+    transform: translateY(-1px);
+}
+
+/* ====== Status & Info Messages ====== */
+.error-message, .info-message {
+    text-align: center;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    margin-top: 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.error-message {
+    background-color: var(--danger-light);
+    color: var(--danger-text);
+}
+
+.info-message {
+    background-color: #f9fafb;
+    color: var(--text-secondary);
+    border: 1px dashed var(--border-color);
+}
+
+/* ====== Loading Spinner ====== */
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid var(--border-color);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ====== Responsive Mobile Card Layout ====== */
+@media (max-width: 768px) {
+    .page-container-college {
+        padding: 1rem;
+    }
+    .page-header-college {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .search-input-college, .search-container-college {
+        width: 100%;
+    }
+    .table-container {
+        background: none;
+        box-shadow: none;
+        padding: 0;
+    }
+    .grid-header {
+        display: none;
+    }
+    .college-grid {
+        display: block; /* Turn off grid for the main container */
+    }
+    .college-card {
+        display: grid; /* Each card is now its OWN grid */
+        grid-template-columns: 40px 1fr;
+        grid-template-areas:
+            "logo name"
+            "logo location"
+            "actions actions";
+        gap: 4px 12px;
+        background: var(--bg-content);
+        padding: 0.75rem;
+        border-radius: var(--border-radius);
+        margin-bottom: 0.75rem;
+        box-shadow: var(--shadow-md);
+    }
+    .college-card > div {
+        padding: 0;
+        border: none;
+    }
+    .card-srno-college     { display: none !important; } /* Hide Sr. No. in mobile */
+    .card-logo-college     { grid-area: logo; align-self: start; }
+    .card-name     { grid-area: name; font-weight: 600; font-size: 1.1rem; }
+    .card-location { grid-area: location; font-size: 0.9rem; color: var(--text-secondary); }
+    .card-actions  { grid-area: actions; padding-top: 0.75rem; justify-self: end; } /* Right align actions */
+}
+
+/* ADD THIS RULE FOR ALTERNATING COLORS */
+.college-card:nth-child(even) > div {
+    background-color: #f9fafb; /* A very light gray for even rows */
+}
+
+/* Remove alternating colors in mobile view for consistent background */
+@media (max-width: 768px) {
+    .college-card:nth-child(even) > div {
+        background-color: transparent; /* Remove alternating colors in mobile */
+    }
+}
+
+
+/* ... your existing styles ... */
+
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+    gap: 8px; /* Adds space between buttons */
+}
+
+.pagination-button {
+    background-color: #f0f0f0;
+    border: 1px solid #ddd;
+    color: #333;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    font-size: 14px;
+}
+
+.pagination-button:hover:not(:disabled) {
+    background-color: #e0e0e0;
+}
+
+.pagination-button.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+    font-weight: bold;
+}
+
+.pagination-button:disabled {
+    background-color: #f9f9f9;
+    color: #ccc;
+    cursor: not-allowed;
+    border-color: #eee;
+}
+/* Add this to your existing pagination styles */
+.pagination-ellipsis {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    color: #666;
+}
+
+
+/* --- Admin-scoped override to beat global RegisterPage input styles --- */
+.admin-app .search-container-college input.search-input-college {
+    padding: 0.6rem 0.75rem 0.6rem 2.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    width: 300px;
+    transition: all var(--transition-speed) ease;
+    background-color: var(--bg-content);
+}
+.admin-app .search-container-college input.search-input-college:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+}
