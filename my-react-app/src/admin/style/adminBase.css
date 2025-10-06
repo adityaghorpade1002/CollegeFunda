@@ -56,9 +56,6 @@
     .admin-app a:hover {
         color: #747bff;
     }
-    .admin-app button {
-        /* background-color: #f9f9f9; */
-    }
 }
 
 /* App.css styles from the admin project (scoped) */
