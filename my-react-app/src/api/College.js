@@ -290,3 +290,9 @@ export const fetchAllCities = async () => {
     const response = await axios.get('http://localhost:3001/api/college/cities');
     return response.data;
 };
+
+
+export const getCollegeNbaPrograms = async (cid) => {
+    const response = await axios.get(`http://localhost:3001/api/nbaPrograms/${cid}`);
+    return response.data;
+};

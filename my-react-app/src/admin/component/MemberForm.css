@@ -1,0 +1,52 @@
+/* --- Member Form Specific Styles --- */
+
+.member-form-modal .modal-content { 
+  /* Optional: Adjust max-width if needed */
+  max-width: 550px; 
+}
+
+.member-image-preview-container {
+  width: 150px; /* Adjust width as needed */
+  height: 150px; /* Adjust height as needed */
+  border-radius: 8px; /* Optional: Rounded corners */
+  overflow: hidden; /* Important to contain the image */
+  margin-bottom: 1rem;
+  border: 1px solid #e0e0e0; /* Light border */
+  background-color: #f8f9fa; /* Light background for empty state */
+  display: flex; /* Center placeholder/image */
+  justify-content: center;
+  align-items: center;
+}
+
+.member-preview-image {
+  display: block;
+  width: 100%; /* Make image fill the container width */
+  height: 100%; /* Make image fill the container height */
+  object-fit: cover; /* Crucial: Scales image to cover the area, cropping if necessary */
+  object-position: center; /* Center the image within the container */
+}
+
+/* Ensure form groups still have space */
+.member-form-modal .form-group-edit {
+    margin-bottom: 1rem;
+}
+
+.member-form-modal .form-group-edit label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.member-form-modal input[type="text"],
+.member-form-modal textarea,
+.member-form-modal input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.member-form-modal textarea {
+    resize: vertical;
+}

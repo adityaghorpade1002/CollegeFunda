@@ -34,7 +34,10 @@ import CollegeSearch from "./pages/CollegeSearch";
 import CollegesDirectory from "./pages/CollegesDirectory";
 import SearchResultsPage from "./pages/SearchResultsPage"; 
 import './App.css';
-import '@fortawesome/fontawesome-free/css/all.min.css';
+// import '@fortawesome/fontawesome-free/css/all.min.css'; // Commented out to prevent global CSS conflicts
+import CollegePage from "./college/CollegePage";
+import CollegeLogin from "./college/pages/CollegeLogin";
+import { CollegeAuthProvider } from "./college/context/CollegeAuthContext";
 
 
 
@@ -56,13 +59,14 @@ useEffect(() => {
   }
 }, [isAuthenticated]);
 
-  const AppRoutes = () => {
-    const location = useLocation();
+    const AppRoutes = () => {
+      const location = useLocation();
     const isAdminRoute = location.pathname.startsWith('/admin');
+    const isCollegeRoute = location.pathname.startsWith('/college/collegeAdmin');
 
     return (
       <>
-        {!isAdminRoute && (
+        {!isAdminRoute && !isCollegeRoute && (
           <Navbar onLoginClick={() => setShowLogin(true)} />
         )}
 
@@ -83,6 +87,8 @@ useEffect(() => {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/search" element={<SearchResultsPage />} />
           <Route path="/admin/*" element={<AdminPage />} />
+          <Route path="/college/login" element={<CollegeLogin />} />
+          <Route path="/college/*" element={<CollegePage />} />
         </Routes>
 
         {showLogin && (
@@ -110,7 +116,9 @@ useEffect(() => {
 
   return(
     <Router>
-      <AppRoutes />
+      <CollegeAuthProvider>
+        <AppRoutes />
+      </CollegeAuthProvider>
     </Router>
   );
 };

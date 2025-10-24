@@ -111,7 +111,7 @@ const ManageCollege = () => {
         fetchColleges();
     }, [currentPage, debouncedSearchQuery]); // <-- Re-fetches on page or search change
 
-    const handleEdit = (id) => navigate(`/college-edit/${id}`);
+    const handleEdit = (id) => navigate(`/admin/college-edit/${id}`);
     const handleDelete = (id) => console.log(`Deleting college with ID: ${id}`);
     
     const indexOfFirstCollege = (currentPage - 1) * itemsPerPage;

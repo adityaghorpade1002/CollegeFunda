@@ -38,7 +38,7 @@ export const saveCollegeCourse = async (data) => {
     try {
         console.log("📡 Saving new college-course relation:", data);
         const response = await axios.post(
-            `${API_BASE}/collegeCourse/addCollegeCourse/addCutoff`,
+            `${API_BASE}/collegeCourse/college-courses`,
             data
         );
         console.log("✅ College-course saved:", response.data);
@@ -126,5 +126,20 @@ export const fetchAllAdmissionStepsByCollege = async (collegeId) => {
 export const fetchAllEligibilityByCollege = async (collegeId) => {
     const ELIGIBILITY_API_URL = 'http://localhost:3001/api/eligibility';
     const response = await axios.get(`${ELIGIBILITY_API_URL}/by-college/${collegeId}`);
+    return response.data;
+};
+
+export const deleteCollegeCourse = async (ccid) => {
+    const response = await axios.delete(`${API_BASE}/collegeCourse/${ccid}`);
+    return response.data;
+};
+
+export const fetchCollegeCourseById = async (ccid) => {
+    const response = await axios.get(`${API_BASE}/collegeCourse/college-courses/${ccid}`);
+    return response.data;
+};
+
+export const updateCollegeCourse = async (ccid, courseData) => {
+    const response = await axios.put(`${API_BASE}/collegeCourse/update-course/${ccid}`, courseData);
     return response.data;
 };

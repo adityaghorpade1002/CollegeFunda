@@ -11,6 +11,7 @@ import CollegeCourse from './CollegeCourse';
 import PlaceholderPage from './PlaceholderPage';
 import Header from './Header';
 import SidebarAdmin from './SidebarAdmin';
+import CollegeCourseEdit from './component/CollegeCourseEdit';
 import './admin_style.css';
 import './style/adminBase.css';
 import CollegeEdit from './CollegeEdit';
@@ -51,6 +52,7 @@ const AdminPage = () => {
                 <Route path="manage-course" element={<ManageCourse />} />
                 <Route path="college-course/:cid" element={<CollegeCourse />}/>
                 <Route path="college-edit/:cid" element={<CollegeEdit />}/>
+                <Route path="edit-college/:cid/course/:ccid" element={<CollegeCourseEdit />} />
                 {/* You can add a "Not Found" page for unmatched admin routes */}
                 <Route path="*" element={<PlaceholderPage title="404 - Page Not Found" />} />
             </Route>

@@ -1,14 +1,47 @@
 import React, { useState } from 'react';
 import {createCollege} from '../api/CreateCollege.js'
 import './style/addCollege.css';
-const FormInput = ({ label, name, ...props }) => (
+import toast, { Toaster } from 'react-hot-toast';
+const FormInput = ({ label, name, as, rows, ...props }) => (
     <div>
         <label htmlFor={name} className="form-label">{label}</label>
-        <input id={name} name={name} {...props} className="form-input" />
+        {as === 'textarea' ? (
+            <textarea id={name} name={name} rows={rows || 3} {...props} className="form-input" />
+        ) : (
+            <input id={name} name={name} {...props} className="form-input" />
+        )}
     </div>
 );
 
-const StepOne = ({step, setStep}) => {
+const StepOne = ({ onCollegeCreated }) => {
+    // ... (remove the const [step, setStep] if it's only used here)
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setIsLoading(true);
+        
+        const promise = createCollege(formData);
+
+       toast.promise(promise, {
+        loading: 'Creating college...',
+        success: (response) => `Successfully created ${response.data.college_name}!`,
+        error: (err) => err.message || 'Something went wrong.',
+    });
+
+        try {
+            // 2. Capture the response from the API call
+            const response = await promise;
+            
+            // 3. Call the parent's function with the new data
+            onCollegeCreated(response.data); 
+
+        } catch (error) {
+            // Error is already handled by toast.promise
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
     const [formData, setFormData] = useState({
         college_name: '',
         college_short_name: '',
@@ -40,41 +73,35 @@ const StepOne = ({step, setStep}) => {
         }
     };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setIsLoading(true);
-        console.log("Submitting Form Data:", formData);
-        // This is where you would make the API call to your backend
-        alert("College data submitted! Check the console for the final object.");
-        await createCollege(formData);
-        setIsLoading(false);
-        setStep('StepTwo');
-    };
+    
+
+
 
     return (
         <div>
+            <Toaster position="top-center" />
             <h1 className="page-title">Add New College</h1>
             <div className="page-content-container">
                 <form onSubmit={handleSubmit} className="form">
                     {/* --- Basic Info Section --- */}
                     <h3 className="form-section-header">Basic Information</h3>
                     <div className="form-input-grid">
-                        <FormInput label="College Name" name="college_name" value={formData.college_name} onChange={handleInputChange} required />
-                        <FormInput label="College Short Name" name="college_short_name" value={formData.college_short_name} onChange={handleInputChange} />
+                        <FormInput label="College Name" name="college_name" placeholder="e.g., Indian Institute of Technology Bombay" value={formData.college_name} onChange={handleInputChange} required />
+                        <FormInput label="College Short Name" name="college_short_name" placeholder="e.g., IIT Bombay" value={formData.college_short_name} onChange={handleInputChange} />
                     </div>
-                    <FormInput label="Description" name="description" as="textarea" rows="4" value={formData.description} onChange={handleInputChange} />
+                    <FormInput label="Description" name="description" as="textarea" rows="4" placeholder="Brief description of the college" value={formData.description} onChange={handleInputChange} />
                     <div className="form-input-grid">
-                        <FormInput label="Email" name="email" type="email" value={formData.email} onChange={handleInputChange} required />
-                        <FormInput label="Contact Number" name="contact" type="tel" value={formData.contact} onChange={handleInputChange} />
-                    </div>
-                    <div className="form-input-grid">
-                        <FormInput label="City" name="city" value={formData.city} onChange={handleInputChange} />
-                        <FormInput label="State" name="state" value={formData.state} onChange={handleInputChange} />
-                        <FormInput label="Country" name="country" value={formData.country} onChange={handleInputChange} />
-                        <FormInput label="Established Year" name="established_year" type="number" value={formData.established_year} onChange={handleInputChange} />
+                        <FormInput label="Email" name="email" type="email" placeholder="e.g., info@iitb.ac.in" value={formData.email} onChange={handleInputChange} required />
+                        <FormInput label="Contact Number" name="contact" type="tel" placeholder="e.g., +91 22 2572 2545" value={formData.contact} onChange={handleInputChange} />
                     </div>
                     <div className="form-input-grid">
-                        <FormInput label="College URL" name="college_url" type="url" value={formData.college_url} onChange={handleInputChange} />
+                        <FormInput label="City" name="city" placeholder="e.g., Mumbai" value={formData.city} onChange={handleInputChange} />
+                        <FormInput label="State" name="state" placeholder="e.g., Maharashtra" value={formData.state} onChange={handleInputChange} />
+                        <FormInput label="Country" name="country" placeholder="e.g., India" value={formData.country} onChange={handleInputChange} />
+                        <FormInput label="Established Year" name="established_year" type="number" placeholder="e.g., 1958" value={formData.established_year} onChange={handleInputChange} />
+                    </div>
+                    <div className="form-input-grid">
+                        <FormInput label="College URL" name="college_url" type="url" placeholder="e.g., https://www.iitb.ac.in" value={formData.college_url} onChange={handleInputChange} />
                         <FormInput label="College Logo" name="college_logo" type="file" onChange={handleFileChange} accept="image/*" />
                     </div>
                     <div className="form-input-grid">
@@ -95,8 +122,8 @@ const StepOne = ({step, setStep}) => {
                     {/* --- Accreditation Section --- */}
                     <h3 className="form-section-header">NAAC Accreditation</h3>
                     <div className="form-input-grid">
-                        <FormInput label="NAAC Grade" name="naac_grade" value={formData.naac_grade} onChange={handleInputChange} />
-                        <FormInput label="NAAC CGPA" name="naac_cgpa" type="number" step="0.01" value={formData.naac_cgpa} onChange={handleInputChange} />
+                        <FormInput label="NAAC Grade" name="naac_grade" placeholder="e.g., A++" value={formData.naac_grade} onChange={handleInputChange} />
+                        <FormInput label="NAAC CGPA" name="naac_cgpa" type="number" step="0.01" placeholder="e.g., 3.78" value={formData.naac_cgpa} onChange={handleInputChange} />
                         <FormInput label="NAAC Validity" name="naac_validity" type="date" value={formData.naac_validity} onChange={handleInputChange} />
                     </div>
 
@@ -110,6 +137,6 @@ const StepOne = ({step, setStep}) => {
             </div>
         </div>
     );
-};
 
+};
 export default StepOne;

@@ -21,7 +21,7 @@ const StatCard = ({ icon, label, value }) => (
 
 // 2. Refactor the link component to use <Link> and accept an onClick handler
 const AddCollegeLink = ({ onClick }) => (
-    <Link to="add-college" onClick={onClick} className="add-college-link">
+    <Link to="/admin/add-college" onClick={onClick} className="add-college-link">
         <PlusCircle size={20} />
         <span>Add College</span>
     </Link>

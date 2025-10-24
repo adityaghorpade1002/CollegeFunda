@@ -1,0 +1,262 @@
+/* --- Base Modal Styles --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px); /* Optional: Adds a nice blur effect */
+}
+
+.modal-content {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 600px; /* Increased width for more content */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.modal-actions {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    border-top: 1px solid #eee;
+    padding-top: 1.5rem;
+}
+
+/* --- Sub-section for Faculties --- */
+.sub-section {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+
+.sub-section legend {
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 0 10px;
+    margin-left: 10px;
+}
+
+/* --- Faculty List Styles --- */
+.sub-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 200px; /* Make the list scrollable if it gets too long */
+    overflow-y: auto;
+    border: 1px solid #f0f0f0;
+    border-radius: 6px;
+}
+
+.sub-section li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.sub-section li:last-child {
+    border-bottom: none;
+}
+
+.sub-section li span {
+    font-size: 0.95rem;
+}
+
+.remove-faculty-btn {
+    background: transparent;
+    border: none;
+    color: #ef4444; /* Red color for delete icon */
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.remove-faculty-btn:hover {
+    background-color: #fbe9e7; /* Light red background on hover */
+}
+
+
+/* --- Add New Faculty Form Styles --- */
+.add-faculty-form {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed #ccc;
+}
+
+.add-faculty-form h5 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.add-faculty-form input[type="text"],
+.add-faculty-form input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    margin-bottom: 0.75rem;
+}
+
+.add-faculty-form .add-btn-edit {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+
+/* --- General Button Styles (assuming you have these) --- */
+.save-button-edit {
+    background-color: #16a34a; /* Green */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.save-button-edit:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.cancel-btn-edit {
+    background-color: #f1f1f1;
+    color: #333;
+    border: 1px solid #ddd;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.add-btn-edit {
+    background-color: #3b82f6; /* Blue */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* --- Add New Faculty Form Styles --- */
+.add-faculty-form {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed #ccc;
+}
+
+.add-faculty-form h5 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* This selector group styles the text, number, and file inputs consistently.
+  The new 'description' (text) and 'experience' (number) fields are
+  automatically styled by these rules.
+*/
+.add-faculty-form input[type="text"],
+.add-faculty-form input[type="number"],
+.add-faculty-form input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    margin-bottom: 0.75rem; /* Adds space between each input */
+}
+
+.add-faculty-form .add-btn-edit {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+
+/* --- Modal Styles --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 2rem; /* Add padding for smaller screens */
+    box-sizing: border-box;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 0; /* Remove padding from the main container */
+    border-radius: 8px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    
+    /* --- NEW SCROLLING LOGIC --- */
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh; /* Set a max height (e.g., 90% of the viewport height) */
+}
+
+.modal-content h2 {
+    margin: 0;
+    padding: 1.5rem 2rem; /* Add padding here instead */
+    border-bottom: 1px solid #eee;
+    font-size: 1.5rem;
+    flex-shrink: 0; /* Prevent header from shrinking */
+}
+
+/* NEW: Create a scrollable form body */
+.modal-content form {
+    overflow-y: auto; /* This makes the form content scrollable */
+    padding: 1.5rem 2rem; /* Add padding to the form itself */
+}
+
+.modal-actions {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    border-top: 1px solid #eee;
+    padding: 1.5rem 2rem; /* Add padding here instead */
+    flex-shrink: 0; /* Prevent footer from shrinking */
+}
