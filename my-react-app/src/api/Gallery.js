@@ -92,3 +92,106 @@ export const createCollegeMember = async (memberData) => {
 
     return response.data;
 };
+
+
+// src/api/Gallery.js
+// import axios from 'axios'; // Or your preferred HTTP client
+
+// Helper to get the auth token (if you use it)
+// const getAuthHeaders = () => {
+//   const token = localStorage.getItem('token');
+//   return { Authorization: `Bearer ${token}` };
+// };
+
+/**
+ * Fetches all galleries for a specific college.
+ * GET /api/college/:cid/galleries
+ */
+export const getCollegeGalleries = async (collegeId) => {
+    try {
+        const response = await axios.get(`${BASE_URL}/collegeFacilities/gallery/${collegeId}/galleries`);
+        return response.data; // Expected: [{ cfaid, facility_name, ... }]
+    } catch (error) {
+        console.error("Error fetching college galleries:", error);
+        throw error;
+    }
+};
+
+/**
+ * Creates a new gallery (just the name).
+ * POST /api/college/:cid/gallery
+ */
+export const createCollegeGallery = async (collegeId, galleryData) => {
+    try {
+        // galleryData = { facility_name: "New Name" }
+        const response = await axios.post(`${BASE_URL}/collegeFacilities/gallery/${collegeId}/gallery`, galleryData, {
+            // headers: getAuthHeaders() 
+        });
+        return response.data; // Expected: { cfaid, cid, facility_name }
+    } catch (error) {
+        console.error("Error creating college gallery:", error);
+        throw error;
+    }
+};
+
+/**
+ * Deletes a gallery (and its images via cascade).
+ * DELETE /api/gallery/:cfaid
+ */
+export const deleteCollegeGallery = async (galleryId) => {
+    try {
+        const response = await axios.delete(`${BASE_URL}/collegeFacilities/gallery-data/${galleryId}`, {
+            // headers: getAuthHeaders() 
+        });
+        return response.data;
+    } catch (error) {
+        console.error("Error deleting college gallery:", error);
+        throw error;
+    }
+};
+
+// --- Facility Images API ---
+
+/**
+ * Fetches all images for a specific gallery.
+ * GET /api/gallery/:cfaid/images
+ */
+export const getGalleryImages = async (galleryId) => {
+    try {
+        const response = await axios.get(`${BASE_URL}/collegeFacilities/gallery/${galleryId}/images`);
+        return response.data; // Expected: [{ fid, fi_image, ... }]
+    } catch (error) {
+        console.error("Error fetching gallery images:", error);
+        throw error;
+    }
+};
+
+/**
+ * Adds a new image to a specific gallery.
+ * POST /api/gallery/:cfaid/images
+ */
+export const addGalleryImage = async (galleryId, formData) => {
+    try {
+        
+        const response = await axios.post(`${BASE_URL}/collegeFacilities/gallery/${galleryId}/images`, formData, {
+            headers: {
+                'Content-Type': 'multipart/form-data',
+            }
+        });
+        return response.data; // Expected: { fid, cfaid, fi_image }
+    } catch (error) {
+        console.error("Error adding gallery image:", error);
+        throw error;
+    }
+};
+
+
+export const deleteGalleryImage = async (imageId) => {
+    try {
+        const response = await axios.delete(`${BASE_URL}/collegeFacilities/gallery/image/${imageId}`);
+        return response.data;
+    } catch (error) {
+        console.error("Error deleting gallery image:", error);
+        throw error;
+    }
+};

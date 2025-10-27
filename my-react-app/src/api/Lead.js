@@ -1,4 +1,5 @@
 import axios from 'axios';
+let BASE_URL = 'http://localhost:3001/api';
 export const logCollegeView = async (studentId, collegeId) => {
   try {
     // Replace with your actual backend endpoint URL
@@ -15,4 +16,61 @@ export const logCollegeView = async (studentId, collegeId) => {
     console.error("Error logging college view:", error.response ? error.response.data : error.message);
     // We don't need to re-throw the error here as it's a background task
   }
+};
+
+
+
+
+
+// --- Configuration ---
+// If your API is hosted elsewhere, set the base URL
+// axios.defaults.baseURL = 'http://localhost:8000'; // Example for local Django dev server
+
+// Optional: Helper to get authentication token if needed
+// const getAuthHeaders = () => {
+//   const token = localStorage.getItem('adminToken'); // Or however you store your token
+//   if (!token) return {};
+//   return { Authorization: `Bearer ${token}` };
+// };
+
+export const getAdminLeads = async (page = 1, limit = 50) => {
+    try {
+        const response = await axios.get(`${BASE_URL}/lead/admin/leads`, {
+            params: { page, limit },
+        });
+        // The backend now returns { leads: [...], totalLeads: ... }
+        return response.data;
+    } catch (error) {
+        console.error("API Error fetching admin leads:", error.response?.data || error.message);
+        // Throw a more specific error or return a default structure
+        throw new Error(error.response?.data?.message || 'Failed to fetch leads');
+    }
+};
+
+
+export const getAllCollegesBasic = async () => {
+    try {
+        const response = await axios.get(`${BASE_URL}/lead/colleges/basic`);
+        return response.data || []; // Ensure it always returns an array
+    } catch (error) {
+        console.error("API Error fetching basic colleges:", error.response?.data || error.message);
+        throw new Error(error.response?.data?.message || 'Failed to fetch colleges');
+    }
+};
+
+
+export const pushLeadsToCollege = async ({ collegeId, studentIds }) => {
+    if (!collegeId || !studentIds || studentIds.length === 0) {
+        return Promise.reject(new Error("College ID and at least one Student ID are required."));
+    }
+    try {
+        const response = await axios.post(`${BASE_URL}/lead/admin/push-leads`,
+            { collegeId, studentIds }
+        );
+        // Backend returns { success: true, message: "...", updatedLeads: [...] }
+        return response.data;
+    } catch (error) {
+        console.error("API Error pushing leads:", error.response?.data || error.message);
+        throw new Error(error.response?.data?.message || 'Failed to push leads');
+    }
 };

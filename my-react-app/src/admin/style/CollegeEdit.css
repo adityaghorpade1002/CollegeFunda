@@ -247,3 +247,12 @@
     color: #333;
     border: 1px solid #ddd;
 }
+
+
+.facility-thumbnail {
+    width: 50px;       /* Adjust size as needed */
+    height: 50px;      /* Adjust size as needed */
+    object-fit: cover; /* Keeps aspect ratio */
+    border-radius: 4px; /* Optional: rounded corners */
+    vertical-align: middle; /* Align nicely within table cell */
+}

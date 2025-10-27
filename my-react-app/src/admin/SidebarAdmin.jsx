@@ -1,12 +1,10 @@
 import React from 'react';
-// 1. Import NavLink from react-router-dom
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Building, Users, School } from 'lucide-react';
+// 1. Import the 'Send' icon for the new Leads tab
+import { LayoutDashboard, Building, Users, School, Send, Book } from 'lucide-react'; 
 
-// 2. Remove 'setPage' and 'page' from props, as they are no longer needed.
 const SidebarAdmin = ({ isSidebarOpen, setIsSidebarOpen }) => {
 
-    // This function will be called on any link click to close the sidebar on mobile.
     const handleLinkClick = () => {
         if (window.innerWidth < 768) {
             setIsSidebarOpen(false);
@@ -21,10 +19,7 @@ const SidebarAdmin = ({ isSidebarOpen, setIsSidebarOpen }) => {
                     <h1 className="sidebar-title">CollegeFunda</h1>
                 </div>
                 <nav className="sidebar-nav">
-                    {/* 3. Replace your custom NavLink component with the one from react-router-dom */}
                     
-                    {/* Use the 'to' prop for the URL path */}
-                    {/* Use the 'className' prop as a function to determine the active state */}
                     <NavLink
                         to="dashboard"
                         className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
@@ -52,12 +47,23 @@ const SidebarAdmin = ({ isSidebarOpen, setIsSidebarOpen }) => {
                         <span className="nav-link-text">Manage Students</span>
                     </NavLink>
 
+                    {/* --- 2. NEW LEAD TAB ADDED --- */}
+                    <NavLink
+                        to="manage-leads"
+                        className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                        onClick={handleLinkClick}
+                    >
+                        <Send /> {/* Using the Send icon */}
+                        <span className="nav-link-text">Manage Leads</span>
+                    </NavLink>
+                    {/* --- END NEW LEAD TAB --- */}
+
                     <NavLink
                         to="manage-course"
                         className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
                         onClick={handleLinkClick}
                     >
-                        <Users />
+                        <Book /> {/* Changed to 'Book' icon for clarity */}
                         <span className="nav-link-text">Manage Course</span>
                     </NavLink>
                 </nav>

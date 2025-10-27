@@ -1,0 +1,296 @@
+/* FacilityForm.css */
+/* Styles for the FacilityForm component with _facility suffix */
+
+/* --- Modal Overlay --- */
+.modal-overlay_facility { /* SUFFIX ADDED */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* --- Modal Content Box --- */
+.modal-content_facility.form-modal_facility { /* SUFFIX ADDED */
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* --- Modal Header --- */
+.form-modal_facility h2 { /* SUFFIX ADDED */
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #333;
+    text-align: center;
+    font-size: 1.5em;
+}
+
+/* --- Close Button --- */
+.close-button_facility { /* SUFFIX ADDED */
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #888;
+    cursor: pointer;
+    line-height: 1;
+    padding: 5px;
+}
+
+.close-button_facility:hover { /* SUFFIX ADDED */
+    color: #333;
+}
+
+/* --- General Form Styling --- */
+.modal-form_facility { /* SUFFIX ADDED */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group_facility { /* SUFFIX ADDED */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group_facility label { /* SUFFIX ADDED */
+    font-weight: 600;
+    color: #555;
+    font-size: 0.9em;
+}
+
+/* --- Input & Textarea Styling --- */
+.modal-form_facility input[type="text"], /* SUFFIX ADDED */
+.modal-form_facility textarea { /* SUFFIX ADDED */
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.modal-form_facility textarea { /* SUFFIX ADDED */
+    resize: vertical;
+    min-height: 80px;
+}
+
+.modal-form_facility input:focus, /* SUFFIX ADDED */
+.modal-form_facility textarea:focus { /* SUFFIX ADDED */
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* --- Image Upload Styling --- */
+.image-upload-group_facility label { /* SUFFIX ADDED */
+    margin-bottom: 8px;
+}
+
+.image-preview-container_facility { /* SUFFIX ADDED */
+    border: 2px dashed #ccc;
+    border-radius: 4px;
+    padding: 10px;
+    min-height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease-in-out;
+    background-color: #f9f9f9;
+    position: relative;
+    overflow: hidden;
+}
+
+.image-preview-container_facility:hover { /* SUFFIX ADDED */
+    border-color: #007bff;
+}
+
+.image-preview_facility { /* SUFFIX ADDED */
+    max-width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    display: block;
+}
+
+.image-placeholder_facility { /* SUFFIX ADDED */
+    color: #888;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+/* --- Details Section Styling --- */
+.details-group_facility { /* SUFFIX ADDED */
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.detail-row_facility { /* SUFFIX ADDED */
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.detail-heading-input_facility { /* SUFFIX ADDED */
+    flex: 1;
+    max-width: 30%;
+}
+
+.detail-content-input_facility { /* SUFFIX ADDED */
+    flex: 2;
+}
+
+.remove-detail-button_facility { /* SUFFIX ADDED */
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: bold;
+    line-height: 1;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    margin-top: 5px;
+    transition: background-color 0.2s ease;
+}
+
+.remove-detail-button_facility:hover { /* SUFFIX ADDED */
+    background-color: #f5c6cb;
+    color: #721c24;
+}
+
+.add-detail-button_facility { /* SUFFIX ADDED */
+    background-color: #e2e6ea;
+    color: #343a40;
+    border: 1px solid #dae0e5;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    margin-top: 5px;
+    transition: background-color 0.2s ease;
+}
+
+.add-detail-button_facility:hover { /* SUFFIX ADDED */
+    background-color: #d3d9df;
+}
+
+
+/* --- Form Actions (Buttons) --- */
+.form-actions_facility { /* SUFFIX ADDED */
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.save-button_facility, /* SUFFIX ADDED */
+.cancel-button_facility { /* SUFFIX ADDED */
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.save-button_facility { /* SUFFIX ADDED */
+    background-color: #28a745;
+    color: white;
+}
+
+.save-button_facility:hover { /* SUFFIX ADDED */
+    background-color: #218838;
+}
+
+.cancel-button_facility { /* SUFFIX ADDED */
+    background-color: #6c757d;
+    color: white;
+}
+
+.cancel-button_facility:hover { /* SUFFIX ADDED */
+    background-color: #5a6268;
+}
+
+/* Disabled state for buttons */
+.save-button_facility:disabled, /* SUFFIX ADDED */
+.cancel-button_facility:disabled, /* SUFFIX ADDED */
+.remove-detail-button_facility:disabled, /* SUFFIX ADDED */
+.add-detail-button_facility:disabled { /* SUFFIX ADDED */
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* --- Error Message Styling --- */
+.error-message_facility { /* SUFFIX ADDED */
+    color: #dc3545;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 10px 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+}
+
+/* --- Required Field Indicator --- */
+.form-group_facility label span { /* SUFFIX ADDED */
+    color: #dc3545;
+    margin-left: 2px;
+}
+
+/* --- Responsive Adjustments (Optional) --- */
+@media (max-width: 600px) {
+    .modal-content_facility.form-modal_facility { /* SUFFIX ADDED */
+        padding: 20px;
+        max-width: 95%;
+    }
+
+    .form-actions_facility { /* SUFFIX ADDED */
+        flex-direction: column-reverse;
+        gap: 10px;
+    }
+
+    .save-button_facility, /* SUFFIX ADDED */
+    .cancel-button_facility { /* SUFFIX ADDED */
+        width: 100%;
+    }
+
+    .detail-row_facility { /* SUFFIX ADDED */
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .detail-heading-input_facility { /* SUFFIX ADDED */
+       max-width: 100%;
+    }
+
+    .remove-detail-button_facility { /* SUFFIX ADDED */
+        align-self: flex-end;
+        margin-top: -35px;
+        margin-right: 5px;
+    }
+}

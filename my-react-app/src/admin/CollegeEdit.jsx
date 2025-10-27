@@ -7,10 +7,14 @@ import { deleteCollegeNbaProgram, deleteCollegeDepartment } from '../api/Departm
 import DepartmentForm from './component/DepartmentForm'; // 👈 1. IMPORT the new department form
 import NbaProgramForm from './component/NbaProgramForm'; // NEW: Import the NBA form component
 import { deleteCollegeCourse } from '../api/CollegeCourse'; // NEW: Import delete function for courses
-import { getCollegeMembers, deleteCollegeMember,  } from '../api/Member';
+import { getCollegeMembers, deleteCollegeMember, } from '../api/Member';
 import MemberForm from './component/MemberForm';
 import './style/CollegeEdit.css';
-
+import { getCollegeFacilities, deleteFacility } from '../api/Facility'; // 👈 1. Import Facility API functions
+import FacilityForm from './component/FacilityForm'; // 👈 2. Import FacilityForm
+import { getCollegeGalleries, deleteCollegeGallery } from '../api/Gallery';
+import GalleryAddForm from './component/GalleryAddForm'; // NEW: Component to add a gallery
+import GalleryImagesForm from './component/GalleryImagesForm'; // NEW: Component to edit gallery images
 // Reusable Spinner Component (no changes)
 const Spinner = () => (
     <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '80vh' }}>
@@ -25,7 +29,7 @@ const CollegeEdit = () => {
     // --- STATE MANAGEMENT ---
     const [college, setCollege] = useState(null);
     const [relatedData, setRelatedData] = useState({
-        nbaList: [], courses: [], departments: [], leads: [], facilities: [], members: [] // Added members
+        nbaList: [], courses: [], departments: [], leads: [], facilities: [], members: [], campusGalleries: []
     });
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -36,7 +40,11 @@ const CollegeEdit = () => {
     const [editingDept, setEditingDept] = useState(null);
     const [isMemberModalOpen, setIsMemberModalOpen] = useState(false); // New state for Member modal
     const [editingMember, setEditingMember] = useState(null); // New state for Member editing
-
+    const [isFacilityModalOpen, setIsFacilityModalOpen] = useState(false); // 👈 3. Facility Modal State
+    const [editingFacility, setEditingFacility] = useState(null); // 👈 Facility Editing State
+    const [isGalleryAddModalOpen, setIsGalleryAddModalOpen] = useState(false); // NEW: Gallery Add Modal
+    const [isGalleryImagesModalOpen, setIsGalleryImagesModalOpen] = useState(false); // NEW: Gallery Edit Modal
+    const [editingGallery, setEditingGallery] = useState(null);
     // File Upload States
     const [logoFile, setLogoFile] = useState(null);
     const [logoPreview, setLogoPreview] = useState('');
@@ -48,15 +56,17 @@ const CollegeEdit = () => {
             try {
                 setLoading(true);
                 const [
-                    collegeDetails, collegeCourses, collegeDepartments, 
-                    collegeRelatedData, collegeNbaList, collegeMembers // Added collegeMembers
+                    collegeDetails, collegeCourses, collegeDepartments,
+                    collegeRelatedData, collegeNbaList, collegeMembers, collegeFacilities, collegeGalleries
                 ] = await Promise.all([
                     getCollegeById(cid),
                     getCollegeCourses(cid),
                     getCollegeDepartments(cid),
                     getCollegeRelatedData(cid),
                     getCollegeNbaPrograms(cid),
-                    getCollegeMembers(cid) // Fetch Members
+                    getCollegeMembers(cid),
+                    getCollegeFacilities(cid),
+                    getCollegeGalleries(cid)
                 ]);
 
                 setCollege(collegeDetails);
@@ -65,7 +75,9 @@ const CollegeEdit = () => {
                     courses: collegeCourses || [],
                     departments: collegeDepartments || [],
                     nbaList: collegeNbaList || [],
-                    members: collegeMembers || [] // Set Members data
+                    members: collegeMembers || [],
+                    facilities: collegeFacilities || [],
+                    campusGalleries: collegeGalleries || []
                 });
             } catch (err) {
                 console.error("Error fetching college data:", err);
@@ -125,6 +137,11 @@ const CollegeEdit = () => {
         } else if (type === "Member") { // Handle Add Member
             setEditingMember(null);
             setIsMemberModalOpen(true);
+        } else if (type === "Facility") { // 👈 6. Handle Add Facility Click
+            setEditingFacility(null);      // Ensure editing state is clear
+            setIsFacilityModalOpen(true); // Open the modal
+        } else if (type === "Gallery") { // NEW: Handle Add Gallery
+            setIsGalleryAddModalOpen(true);
         }
     };
 
@@ -137,6 +154,12 @@ const CollegeEdit = () => {
         } else if (type === 'Member') { // Handle Edit Member
             setEditingMember(item);
             setIsMemberModalOpen(true);
+        } else if (type === 'Facility') { // 👈 7. Handle Edit Facility Click
+            setEditingFacility(item);     // Set the item to be edited
+            setIsFacilityModalOpen(true); // Open the modal
+        } else if (type === 'Gallery') { // NEW: Handle Edit Gallery
+            setEditingGallery(item);
+            setIsGalleryImagesModalOpen(true);
         } else {
             alert(`Editing ${type} with ID: ${item.id || item.cdid}`);
         }
@@ -158,6 +181,12 @@ const CollegeEdit = () => {
             } else if (type === 'Member') { // Handle Remove Member
                 await deleteCollegeMember(itemId);
                 setRelatedData(prev => ({ ...prev, members: prev.members.filter(m => m.id !== itemId) }));
+            } else if (type === 'Facility') { // 👈 8. Handle Remove Facility Click
+                await deleteFacility(itemId); // Assumes itemId is facility_id
+                setRelatedData(prev => ({ ...prev, facilities: prev.facilities.filter(f => f.facility_id !== itemId) }));
+            } else if (type === 'Gallery') { // NEW: Handle Remove Gallery
+                await deleteCollegeGallery(itemId); // Assumes itemId is cfaid
+                setRelatedData(prev => ({ ...prev, campusGalleries: prev.campusGalleries.filter(g => g.cfaid !== itemId) }));
             }
             alert(`${type} removed successfully!`);
         } catch (err) {
@@ -181,26 +210,119 @@ const CollegeEdit = () => {
         setIsDeptModalOpen(false);
     };
     const handleMemberSave = (savedMemberResponse) => { // Rename parameter for clarity
-    // Check if the API response structure includes a 'data' property
-    const newMember = savedMemberResponse.data ? savedMemberResponse.data : savedMemberResponse;
+        // Check if the API response structure includes a 'data' property
+        const newMember = savedMemberResponse.data ? savedMemberResponse.data : savedMemberResponse;
 
-    const exists = relatedData.members.some(m => m.id === newMember.id);
-    
-    if (exists) {
-        // Update existing member in the list
-        setRelatedData(prev => ({ 
-            ...prev, 
-            members: prev.members.map(m => m.id === newMember.id ? newMember : m) 
-        }));
-    } else {
-        // Add the NEW member data (extracted from response) to the list
-        setRelatedData(prev => ({ 
-            ...prev, 
-            members: [...prev.members, newMember] // Use the extracted 'newMember'
-        }));
-    }
-    setIsMemberModalOpen(false);
-};
+        const exists = relatedData.members.some(m => m.id === newMember.id);
+
+        if (exists) {
+            // Update existing member in the list
+            setRelatedData(prev => ({
+                ...prev,
+                members: prev.members.map(m => m.id === newMember.id ? newMember : m)
+            }));
+        } else {
+            // Add the NEW member data (extracted from response) to the list
+            setRelatedData(prev => ({
+                ...prev,
+                members: [...prev.members, newMember] // Use the extracted 'newMember'
+            }));
+        }
+        setIsMemberModalOpen(false);
+    };
+    // CollegeEdit.jsx -> handleFacilitySave
+
+    // UPDATED Facility Modal Save Handler
+    // CollegeEdit.jsx
+
+    // ... other code ...
+
+    // --- Modal Save Handlers ---
+    // ... handleNbaSave, handleDeptSave, handleMemberSave ...
+
+    // ENHANCED Facility Modal Save Handler
+    const handleFacilitySave = (savedFacilityResponse) => {
+        // 1. Log the raw response
+        console.log("Data received in handleFacilitySave:", savedFacilityResponse);
+
+        // 2. Extract Facility Data (Handle BOTH Create and Update structures)
+        let facilityFromServer = null;
+
+        // Check Structure 1: Nested (Likely from CREATE: { data: { facility: ..., details: ... } })
+        if (savedFacilityResponse?.data?.facility?.facility_id) {
+            console.log("Detected nested response structure (CREATE).");
+            facilityFromServer = {
+                ...savedFacilityResponse.data.facility, // Base data
+                facility_details: savedFacilityResponse.data.details || [] // Add details
+            };
+            // Check Structure 2: Flat (Likely from UPDATE: { data: { facility_id: ..., facility_details: ... } })
+        } else if (savedFacilityResponse?.data?.facility_id) { // Check for facility_id directly within data
+            console.log("Detected flat response structure (UPDATE).");
+            facilityFromServer = {
+                ...savedFacilityResponse.data, // The data object is the facility
+                // Ensure facility_details exists and is an array
+                facility_details: savedFacilityResponse.data.facility_details || []
+            };
+        } else {
+            // If neither structure is recognized
+            console.error("handleFacilitySave error: Unexpected API response structure.", savedFacilityResponse);
+            alert("Received unexpected data from server. The list might not update correctly. Please refresh.");
+            setIsFacilityModalOpen(false);
+            setEditingFacility(null);
+            return; // Exit if structure is wrong
+        }
+
+        // 3. Validate the extracted/reconstructed data
+        if (!facilityFromServer?.facility_id) {
+            console.error("handleFacilitySave error: Invalid or incomplete facility data extracted.", facilityFromServer);
+            alert("Error processing saved facility data. The list might not update correctly. Please refresh.");
+            setIsFacilityModalOpen(false);
+            setEditingFacility(null);
+            return;
+        }
+        // Ensure facility_details is always an array after extraction
+        if (!Array.isArray(facilityFromServer.facility_details)) {
+            facilityFromServer.facility_details = [];
+        }
+
+        // 4. Update component state (This part should now work correctly)
+        setRelatedData(prev => {
+            const currentFacilities = Array.isArray(prev.facilities) ? prev.facilities : [];
+            const facilityIndex = currentFacilities.findIndex(f => f.facility_id === facilityFromServer.facility_id);
+            let updatedFacilities;
+
+            if (facilityIndex > -1) { // Found existing - UPDATE
+                console.log(`Updating facility ID ${facilityFromServer.facility_id} in state.`);
+                // Use map to replace the specific item immutably
+                updatedFacilities = currentFacilities.map(facility =>
+                    facility.facility_id === facilityFromServer.facility_id
+                        ? facilityFromServer // Replace with the new data
+                        : facility           // Keep the old data
+                );
+            } else { // Not found - ADD
+                console.log(`Adding new facility ID ${facilityFromServer.facility_id} to state.`);
+                updatedFacilities = [...currentFacilities, facilityFromServer];
+            }
+
+            return { ...prev, facilities: updatedFacilities };
+        });
+
+        // 5. Close modal and clear state
+        setIsFacilityModalOpen(false);
+        setEditingFacility(null);
+    };
+
+    const handleGalleryAddSave = (newGallery) => {
+        setRelatedData(prev => ({ ...prev, campusGalleries: [...prev.campusGalleries, newGallery] }));
+        setIsGalleryAddModalOpen(false);
+    };
+
+    // This handler just closes the "Manage Images" modal
+    // All saving/deleting of images happens *inside* the GalleryImagesForm component
+    const handleGalleryImagesClose = () => {
+        setIsGalleryImagesModalOpen(false);
+        setEditingGallery(null);
+    };
     // --- RENDER LOGIC ---
     if (loading) return <Spinner />;
     if (error) return <div className="error-message">{error}</div>;
@@ -398,8 +520,60 @@ const CollegeEdit = () => {
                     </tbody>
                 </table>
             </div>
+            <div className="edit-section">
+                <div className="section-header-edit">
+                    <h2 className="section-title-edit">College Facilities</h2>
+                    <button className="add-btn-edit" onClick={() => handleAddItem('Facility')} disabled={loading}>Add Facility</button>
+                </div>
+                <table className="data-table-edit">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {relatedData.facilities?.map(facility => ( // Optional chaining
+                            <tr key={facility.facility_id}>
+                                <td>
+                                    {/* Add placeholder image and error handling */}
+                                    {facility.images ?
+                                        <img
+                                            src={facility.images}
+                                            alt={facility.title || 'Facility'}
+                                            className="facility-thumbnail"
+                                            onError={(e) => { e.target.onerror = null; e.target.src = '/path/to/placeholder-img.png'; }} // Handle broken links
+                                        />
+                                        : <div className="facility-thumbnail-placeholder">No Image</div>
+                                    }
+                                </td>
+                                <td>{facility.title}</td>
+                                <td>{facility.category}</td>
+                                {/* Shorten description */}
+                                <td>{facility.description?.substring(0, 50)}{facility.description?.length > 50 ? '...' : ''}</td>
+                                <td>
+                                    <div className="action-buttons-edit">
+                                        <button onClick={() => handleEditItem('Facility', facility)} className="action-btn-edit edit-btn-edit" disabled={loading}>Edit</button>
+                                        {/* Pass facility object for context if needed by remove handler */}
+                                        <button onClick={() => handleRemoveItem('Facility', facility.facility_id, facility)} className="action-btn-edit remove-btn-edit" disabled={loading}>Remove</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        ))}
+                        {/* Display message if no facilities */}
+                        {(!relatedData.facilities || relatedData.facilities.length === 0) && (
+                            <tr>
+                                <td colSpan="5" style={{ textAlign: 'center' }}>No facilities added yet.</td>
+                            </tr>
+                        )}
+                    </tbody>
+                </table>
+            </div>
             {isMemberModalOpen && (
-                <MemberForm 
+                <MemberForm
                     collegeId={cid}
                     existingMember={editingMember}
                     onSave={handleMemberSave}
@@ -426,24 +600,60 @@ const CollegeEdit = () => {
                 </table>
             </div>
 
-            {/* Section 6: Facilities */}
+            {/* --- NEW: Section 8: Campus Gallery --- */}
+            {/* This section is now mapped to your 'college_facilities' and 'facility_images' schema */}
             <div className="edit-section">
-                <div className="section-header-edit"><h2 className="section-title-edit">Facilities</h2></div>
+                <div className="section-header-edit">
+                    <h2 className="section-title-edit">Campus Gallery</h2>
+                    <button className="add-btn-edit" onClick={() => handleAddItem('Gallery')}>Add Gallery</button>
+                </div>
                 <table className="data-table-edit">
-                    <thead><tr><th>Facility Name</th><th>Actions</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Gallery Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        {relatedData.facilities.map(facility => (
-                            <tr key={facility.id}>
-                                <td>{facility.name}</td>
-                                <td><div className="action-buttons-edit">
-                                    <button onClick={() => handleEditItem('Facility', facility.id)} className="action-btn-edit edit-btn-edit">View</button>
-                                    <button onClick={() => handleRemoveItem('Facility', facility.id)} className="action-btn-edit remove-btn-edit">Remove</button>
-                                </div></td>
+                        {relatedData.campusGalleries.map(gallery => (
+                            <tr key={gallery.cfaid}>
+                                <td>{gallery.facility_name}</td>
+                                <td>
+                                    <div className="action-buttons-edit">
+                                        <button onClick={() => handleEditItem('Gallery', gallery)} className="action-btn-edit edit-btn-edit">
+                                            Manage Images
+                                        </button>
+                                        <button onClick={() => handleRemoveItem('Gallery', gallery.cfaid)} className="action-btn-edit remove-btn-edit">
+                                            Remove
+                                        </button>
+                                    </div>
+                                </td>
                             </tr>
                         ))}
+                        {(!relatedData.campusGalleries || relatedData.campusGalleries.length === 0) && (
+                            <tr>
+                                <td colSpan="2" style={{ textAlign: 'center' }}>No galleries added yet.</td>
+                            </tr>
+                        )}
                     </tbody>
                 </table>
             </div>
+
+            {/* --- NEW: Modals for Campus Gallery --- */}
+            {isGalleryAddModalOpen && (
+                <GalleryAddForm
+                    collegeId={cid}
+                    onSave={handleGalleryAddSave} // Saves the new gallery name
+                    onClose={() => setIsGalleryAddModalOpen(false)}
+                />
+            )}
+            {isGalleryImagesModalOpen && (
+                <GalleryImagesForm
+                    collegeId={cid}
+                    gallery={editingGallery} // Passes { cfaid, facility_name } to the modal
+                    onClose={handleGalleryImagesClose} // Just closes the modal
+                />
+            )}
         </div>
     );
 };
