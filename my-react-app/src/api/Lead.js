@@ -32,17 +32,20 @@ export const logCollegeView = async (studentId, collegeId) => {
 //   if (!token) return {};
 //   return { Authorization: `Bearer ${token}` };
 // };
-
-export const getAdminLeads = async (page = 1, limit = 50) => {
+export const getAdminLeads = async (page = 1, limit = 50, filterStatus, filterCollegeId, searchTerm) => {
     try {
         const response = await axios.get(`${BASE_URL}/lead/admin/leads`, {
-            params: { page, limit },
+            params: { 
+                page, 
+                limit, 
+                filterStatus,     // <-- WAS MISSING
+                filterCollegeId,  // <-- WAS 'collegeId'
+                searchTerm        // <-- WAS MISSING
+            },
         });
-        // The backend now returns { leads: [...], totalLeads: ... }
         return response.data;
     } catch (error) {
         console.error("API Error fetching admin leads:", error.response?.data || error.message);
-        // Throw a more specific error or return a default structure
         throw new Error(error.response?.data?.message || 'Failed to fetch leads');
     }
 };

@@ -2,9 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Send, Search, ChevronDown, ChevronUp, FileDown } from 'lucide-react';
 import './style/LeadPage.css'; // Import the CSS file
 
-// --- 1. IMPORT YOUR REAL API FUNCTIONS ---
-import { getAdminLeads, pushLeadsToCollege ,getAllCollegesBasic} from '../api/Lead'; // Adjust path as needed
-
+// --- IMPORT YOUR REAL API FUNCTIONS ---
+import { getAdminLeads, pushLeadsToCollege, getAllCollegesBasic } from '../api/Lead'; // Adjust path as needed
 
 const Spinner = () => (
     <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '50px' }}>
@@ -13,6 +12,7 @@ const Spinner = () => (
 );
 
 const LeadDetailModal = ({ lead, onClose, colleges }) => {
+    // ... (LeadDetailModal component remains the same)
     if (!lead) return null;
     return (
         <div className="modal-overlay-lead">
@@ -22,7 +22,7 @@ const LeadDetailModal = ({ lead, onClose, colleges }) => {
                     <button onClick={onClose} className="modal-close-btn-lead">&times;</button>
                 </div>
                 <div className="modal-body-lead">
-                    <p><strong>Lead ID (lid):</strong> {lead.lid || 'N/A'}</p> {/* Displaying lid */}
+                    <p><strong>Lead ID (lid):</strong> {lead.lid || 'N/A'}</p>
                     <p><strong>Student ID (id):</strong> {lead.id || 'N/A'}</p>
                     <p><strong>Email:</strong> {lead.email || 'N/A'}</p>
                     <p><strong>Phone:</strong> {lead.phone || 'N/A'}</p>
@@ -57,9 +57,10 @@ const LeadDetailModal = ({ lead, onClose, colleges }) => {
     );
 };
 
+
 const LeadPage = () => {
     // --- STATE ---
-    const [leadsOnPage, setLeadsOnPage] = useState([]); // Renamed from allLeads
+    const [leadsOnPage, setLeadsOnPage] = useState([]);
     const [totalLeadsCount, setTotalLeadsCount] = useState(0);
     const [colleges, setColleges] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -67,48 +68,61 @@ const LeadPage = () => {
 
     // --- FILTER & SELECTION STATE ---
     const [filterStatus, setFilterStatus] = useState('unpushed');
-    const [filterCollegeId, setFilterCollegeId] = useState('all');
+    // Removed filterCollegeId state
+    // const [filterCollegeId, setFilterCollegeId] = useState('all');
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedLeads, setSelectedLeads] = useState(new Set());
-    const [pushCollegeId, setPushCollegeId] = useState('');
+    const [pushCollegeId, setPushCollegeId] = useState(''); // Stores the ID of the selected college
+    const [pushCollegeNameInput, setPushCollegeNameInput] = useState(''); // Stores the text in the input field
     const [isPushing, setIsPushing] = useState(false);
 
     // --- PAGINATION STATE ---
     const [currentPage, setCurrentPage] = useState(1);
-    const itemsPerPage = 50; // Set items per page
+    const itemsPerPage = 50;
 
     // --- SORTING STATE ---
-    const [sortConfig, setSortConfig] = useState({ key: 'pushed_at', direction: 'descending' }); // Default sort by push date
+    const [sortConfig, setSortConfig] = useState({ key: 'pushed_at', direction: 'descending' });
 
     // --- VIEW DETAILS MODAL STATE ---
     const [viewingLead, setViewingLead] = useState(null);
-
-    // --- DATA FETCHING ---
+    // --- DATA FETCHING (Colleges) ---
     useEffect(() => {
-        const fetchData = async () => {
+        const fetchColleges = async () => {
+            try {
+                const collegesData = await getAllCollegesBasic();
+                setColleges(collegesData || []);
+
+                // Set default *only if* no college is selected (on initial load)
+                // if (collegesData && collegesData.length > 0 && !pushCollegeId) {
+                    // setPushCollegeId(collegesData[0].cid);
+                    // setPushCollegeNameInput(collegesData[0].college_name);
+                // }
+            } catch (err) {
+                console.error("Error fetching colleges:", err);
+                setError(err.message || 'Failed to load colleges.');
+            }
+        };
+        fetchColleges();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []); // <-- Empty dependency array. This runs ONCE on mount.
+    // --- DATA FETCHING ---
+    // --- DATA FETCHING (Leads) ---
+    useEffect(() => {
+        const fetchLeads = async () => {
             setLoading(true);
             setError(null);
             try {
-                // --- Pass all filters, search, sort?, and pagination params ---
-                // NOTE: Sorting parameters are not yet passed in this example.
-                //       You would add sortKey=sortConfig.key & sortDir=sortConfig.direction
+                const collegeIdToFilter = pushCollegeId || '';
+
                 const leadsResponse = await getAdminLeads(
-                    currentPage,
-                    itemsPerPage,
-                    filterStatus,
-                    filterCollegeId,
-                    searchTerm
-                    // Add sort parameters here if backend supports them
+                    currentPage, itemsPerPage, filterStatus, collegeIdToFilter, searchTerm
                 );
-                const collegesData = await getAllCollegesBasic();
 
                 setLeadsOnPage(leadsResponse.leads || []);
                 setTotalLeadsCount(leadsResponse.totalLeads || 0);
-                setColleges(collegesData || []);
 
-                if (collegesData && collegesData.length > 0 && !pushCollegeId) {
-                    setPushCollegeId(collegesData[0].cid);
-                }
+                // --- REMOVED ALL THE LOGIC THAT SETS pushCollegeNameInput ---
+                // This was the cause of your problem.
 
             } catch (err) {
                 console.error("Error fetching data:", err);
@@ -117,51 +131,48 @@ const LeadPage = () => {
                 setLoading(false);
             }
         };
-        fetchData();
-    // Refetch whenever these change
-    }, [currentPage, filterStatus, filterCollegeId, searchTerm, pushCollegeId]);
 
-    // --- DERIVED STATE (Sorting - applied to current page data) ---
+        // We only fetch leads if the college list has been populated
+        // or if no college is selected.
+        if (colleges.length > 0 || !pushCollegeId) {
+            fetchLeads();
+        }
+
+        // This effect now correctly re-runs when filters change
+    }, [currentPage, filterStatus, searchTerm, pushCollegeId, colleges]); // Add 'colleges'
+
+    // --- DERIVED STATE (Sorting) ---
     const sortedLeadsOnPage = useMemo(() => {
-        let leads = [...leadsOnPage]; // Start with data for the current page
+        // ... (Sorting logic remains the same)
+        let leads = [...leadsOnPage];
         if (sortConfig.key) {
-             leads.sort((a, b) => {
-                 let aValue = a[sortConfig.key] || '';
-                 let bValue = b[sortConfig.key] || '';
-
-                 // Handle date sorting specifically if needed
-                 if (sortConfig.key === 'pushed_at') {
-                    aValue = new Date(aValue);
-                    bValue = new Date(bValue);
-                 } else {
-                    // Fallback to string comparison
-                    aValue = String(aValue).toLowerCase();
-                    bValue = String(bValue).toLowerCase();
-                 }
-
-                 if (aValue < bValue) return sortConfig.direction === 'ascending' ? -1 : 1;
-                 if (aValue > bValue) return sortConfig.direction === 'ascending' ? 1 : -1;
-                 return 0;
-             });
+            leads.sort((a, b) => {
+                let aValue = a[sortConfig.key] || '';
+                let bValue = b[sortConfig.key] || '';
+                if (sortConfig.key === 'pushed_at') {
+                    aValue = new Date(aValue); bValue = new Date(bValue);
+                } else {
+                    aValue = String(aValue).toLowerCase(); bValue = String(bValue).toLowerCase();
+                }
+                if (aValue < bValue) return sortConfig.direction === 'ascending' ? -1 : 1;
+                if (aValue > bValue) return sortConfig.direction === 'ascending' ? 1 : -1;
+                return 0;
+            });
         }
         return leads;
     }, [leadsOnPage, sortConfig]);
 
-
-    // --- PAGINATION LOGIC (using total count from API) ---
+    // --- PAGINATION LOGIC ---
     const totalPages = Math.max(1, Math.ceil(totalLeadsCount / itemsPerPage));
-
-     // Effect to reset page if filters result in current page being invalid
-     useEffect(() => {
+    useEffect(() => {
         if (currentPage > totalPages) {
-            setCurrentPage(1); // Reset to page 1 if current page exceeds total
+            setCurrentPage(1);
         }
     }, [currentPage, totalPages]);
 
-
     // --- EVENT HANDLERS ---
     const handleSelectAll = (e) => {
-        // Operates only on the currently visible (sorted) leads
+        // ... (Select all logic remains the same)
         if (e.target.checked) {
             const currentPageIds = new Set(sortedLeadsOnPage.map(lead => lead.id));
             setSelectedLeads(prev => new Set([...prev, ...currentPageIds]));
@@ -176,6 +187,7 @@ const LeadPage = () => {
     };
 
     const handleSelectLead = (leadId) => {
+        // ... (Select individual logic remains the same)
         setSelectedLeads(prevSelected => {
             const newSelected = new Set(prevSelected);
             if (newSelected.has(leadId)) newSelected.delete(leadId);
@@ -184,44 +196,67 @@ const LeadPage = () => {
         });
     };
 
+    // --- NEW: Handler for the searchable push college input ---
+    // --- UPDATED: Handler for the searchable push college input ---
+    const handlePushCollegeInputChange = (event) => {
+        const enteredName = event.target.value;
+        setPushCollegeNameInput(enteredName); // Update the input field text
+
+        // Find the college that matches the entered name
+        const selectedCollege = colleges.find(college => college.college_name === enteredName);
+
+        // If a match is found, update the pushCollegeId state
+        if (selectedCollege) {
+            // --- THIS IS THE LOGIC YOU WANT ---
+            // Check if this is a *new* selection
+            if (pushCollegeId !== selectedCollege.cid) {
+                setPushCollegeId(selectedCollege.cid);
+
+                // --- CALL YOUR NEW FUNCTION HERE ---
+                onCollegeSelected(selectedCollege.cid);
+            }
+        } else {
+            // If no exact match (user is typing or entered invalid name), clear the ID
+            if (pushCollegeId !== '') {
+                setPushCollegeId('');
+            }
+        }
+    };
+
+
     const handlePushLeads = async () => {
-        if (selectedLeads.size === 0 || !pushCollegeId) return;
+        // ... (Push leads logic remains mostly the same, uses pushCollegeId)
+        if (selectedLeads.size === 0 || !pushCollegeId) {
+            alert(!pushCollegeId ? "Please select a valid college from the list." : "Please select at least one lead.");
+            return;
+        }
         const collegeName = colleges.find(c => String(c.cid) === String(pushCollegeId))?.college_name;
         if (!window.confirm(`Push ${selectedLeads.size} selected leads to ${collegeName}? This only pushes leads not already sent to this college.`)) return;
 
         setIsPushing(true);
         try {
             const leadIdsToPush = Array.from(selectedLeads);
-            const result = await pushLeadsToCollege({ // Call real API
+            const result = await pushLeadsToCollege({
                 collegeId: pushCollegeId,
                 studentIds: leadIdsToPush
             });
 
-            // --- Correctly merge ONLY the newly pushed leads ---
             if (result.success && result.updatedLeads && result.updatedLeads.length > 0) {
-                 // Create a map of the newly pushed leads for quick lookup
-                 const newlyPushedMap = new Map(result.updatedLeads.map(l => [l.id, l]));
-
-                 setLeadsOnPage(prevPageLeads =>
+                const newlyPushedMap = new Map(result.updatedLeads.map(l => [l.id, l]));
+                setLeadsOnPage(prevPageLeads =>
                     prevPageLeads.map(lead => {
-                        // Check if this lead on the current page was one of the newly pushed ones
                         if (newlyPushedMap.has(lead.id)) {
-                             const update = newlyPushedMap.get(lead.id);
-                             // Update its pushed_to_colleges and status_per_college
-                             const newPushedSet = new Set([...lead.pushed_to_colleges, ...update.pushed_to_colleges]);
-                             const newStatus = { ...lead.status_per_college, ...update.status_per_college };
-                             return { ...lead, pushed_to_colleges: Array.from(newPushedSet), status_per_college: newStatus };
+                            const update = newlyPushedMap.get(lead.id);
+                            const newPushedSet = new Set([...lead.pushed_to_colleges, ...update.pushed_to_colleges]);
+                            const newStatus = { ...lead.status_per_college, ...update.status_per_college };
+                            return { ...lead, pushed_to_colleges: Array.from(newPushedSet), status_per_college: newStatus };
                         }
-                        return lead; // Otherwise, keep the lead as it was
+                        return lead;
                     })
                 );
-                // Optionally refetch to ensure data consistency, especially if filters change
-                // await fetchData(); // You might need to turn fetchData into a useCallback
             }
-
-            setSelectedLeads(new Set()); // Clear selection
+            setSelectedLeads(new Set());
             alert(result.message || `${result.updatedLeads.length} new leads pushed successfully!`);
-
         } catch (err) {
             console.error("Error pushing leads:", err);
             alert(err.message || "An error occurred while pushing leads.");
@@ -231,57 +266,59 @@ const LeadPage = () => {
     };
 
     const requestSort = (key) => {
-        // If implementing backend sorting, trigger API refetch here.
-        // For frontend sorting of the current page:
+        // ... (Sorting logic remains the same)
         let direction = 'ascending';
         if (sortConfig.key === key && sortConfig.direction === 'ascending') {
             direction = 'descending';
         }
         setSortConfig({ key, direction });
     };
-
+    // Add this new function inside your LeadPage component
+    const onCollegeSelected = async (collegeId) => {
+        // This is the function you asked for.
+        // The collegeId is passed in.
+        console.log("A valid college was selected. ID:", collegeId);
+        
+        // --- MAKE YOUR NEW API CALL HERE ---
+        // Example:
+        // try {
+        //   const details = await getCollegeDetailsById(collegeId);
+        //   setSomeOtherState(details);
+        // } catch (err) {
+        //   console.error("Failed to fetch college details", err);
+        // }
+    };
     const handleNextPage = () => setCurrentPage(prev => Math.min(prev + 1, totalPages));
     const handlePrevPage = () => setCurrentPage(prev => Math.max(prev - 1, 1));
     const handleViewLead = (lead) => setViewingLead(lead);
-
     const handleExportCsv = () => {
-        // Exports the currently visible (sorted) page data
+        // ... (Export CSV logic remains the same)
         const leadsToExport = sortedLeadsOnPage;
         if (leadsToExport.length === 0) return alert("No leads to export in the current view.");
-
         const headers = ["Student ID", "Lead ID", "Name", "Email", "Phone", "College Code", "College Name", "Status", "Pushed At"];
-        const rows = leadsToExport.flatMap(lead => {
-            // Create a row for each college the lead was pushed to (if filtering by 'all' or 'pushed')
-            // Or just show the lead once if 'unpushed'
+        const rows = leadsToExport.flatMap(lead => { /* ... mapping logic ... */
             if (lead.pushed_to_colleges && lead.pushed_to_colleges.length > 0) {
-                 return lead.pushed_to_colleges.map(cid => {
-                     const college = colleges.find(c => c.cid === cid);
-                     const status = lead.status_per_college[cid] || 'N/A';
-                     return [
-                         lead.id, lead.lid, `"${(lead.name || '').replace(/"/g, '""')}"`,
-                         lead.email || '', lead.phone || '',
-                         college?.college_code || `ID:${cid}`,
-                         `"${(college?.college_name || '').replace(/"/g, '""')}"`,
-                         status,
-                         lead.pushed_at ? new Date(lead.pushed_at).toLocaleString() : '' // Format date
-                     ];
-                 });
+                return lead.pushed_to_colleges.map(cid => { /* ... pushed lead row data ... */
+                    const college = colleges.find(c => c.cid === cid);
+                    const status = lead.status_per_college[cid] || 'N/A';
+                    return [
+                        lead.id, lead.lid, `"${(lead.name || '').replace(/"/g, '""')}"`,
+                        lead.email || '', lead.phone || '',
+                        college?.college_code || `ID:${cid}`, `"${(college?.college_name || '').replace(/"/g, '""')}"`,
+                        status, lead.pushed_at ? new Date(lead.pushed_at).toLocaleString() : ''
+                    ];
+                });
             } else {
-                 // For 'unpushed' leads
-                 return [[
-                     lead.id, lead.lid || '', `"${(lead.name || '').replace(/"/g, '""')}"`,
-                     lead.email || '', lead.phone || '',
-                     'N/A', 'N/A', 'New', '' // Default values for unpushed
-                 ]];
+                return [[ /* ... unpushed lead row data ... */
+                    lead.id, lead.lid || '', `"${(lead.name || '').replace(/"/g, '""')}"`,
+                    lead.email || '', lead.phone || '', 'N/A', 'N/A', 'New', ''
+                ]];
             }
         });
-
-
         const csvContent = [headers.join(','), ...rows.map(row => row.join(','))].join('\n');
         const blob = new Blob([`\uFEFF${csvContent}`], { type: 'text/csv;charset=utf-8;' });
         const link = document.createElement("a");
-
-        if (link.download !== undefined) {
+        if (link.download !== undefined) { /* ... download logic ... */
             const url = URL.createObjectURL(blob);
             link.setAttribute("href", url);
             link.setAttribute("download", `leads_export_page${currentPage}_${new Date().toISOString().split('T')[0]}.csv`);
@@ -290,14 +327,11 @@ const LeadPage = () => {
             link.click();
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
-        } else {
-            alert("CSV export not supported.");
-        }
+        } else { alert("CSV export not supported."); }
     };
 
-    // Check if all leads *on the current page* are selected
-    const isCurrentPageAllSelected = sortedLeadsOnPage.length > 0 && sortedLeadsOnPage.every(lead => selectedLeads.has(lead.id));
 
+    const isCurrentPageAllSelected = sortedLeadsOnPage.length > 0 && sortedLeadsOnPage.every(lead => selectedLeads.has(lead.id));
     const getSortIndicator = (key) => {
         if (sortConfig.key !== key) return null;
         return sortConfig.direction === 'ascending' ? <ChevronUp size={16} /> : <ChevronDown size={16} />;
@@ -313,7 +347,6 @@ const LeadPage = () => {
                     <input
                         id="searchLeads" type="text" placeholder="Name, email, or phone..."
                         value={searchTerm}
-                        // Trigger refetch on change (debouncing recommended for real app)
                         onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
                         style={{ minWidth: '250px' }}
                     />
@@ -329,18 +362,15 @@ const LeadPage = () => {
                         <option value="all">All Leads (DB)</option>
                     </select>
                 </div>
+
+                {/* --- REMOVED College Filter --- */}
+                {/*
                 <div className="filter-group-lead">
                     <label htmlFor="collegeFilter">Filter by College</label>
-                    <select
-                        id="collegeFilter" value={filterCollegeId}
-                        onChange={(e) => { setFilterCollegeId(e.target.value); setCurrentPage(1); }}
-                    >
-                        <option value="all">Any College</option>
-                        {colleges.map(college => (
-                            <option key={college.cid} value={college.cid}>{college.college_name}</option>
-                        ))}
-                    </select>
+                    <select ... > ... </select>
                 </div>
+                */}
+
                 <div className="filter-group-lead">
                     <button className="export-button-lead" onClick={handleExportCsv} title="Export current view to CSV">
                         <FileDown size={16} /> Export View
@@ -350,19 +380,31 @@ const LeadPage = () => {
 
             <div className="lead-push-action-lead edit-section-lead">
                 <div className="push-group-lead">
-                    <label htmlFor="pushCollege">Push {selectedLeads.size} Selected Leads to:</label>
-                    <select
-                        id="pushCollege" value={pushCollegeId} onChange={(e) => setPushCollegeId(e.target.value)}
+                    <label htmlFor="pushCollegeInput">Push {selectedLeads.size} Selected Leads to:</label>
+
+                    {/* --- REPLACED Select with Input + Datalist --- */}
+                    <input
+                        type="text"
+                        id="pushCollegeInput"
+                        list="college-list" // Link to datalist
+                        value={pushCollegeNameInput} // Controlled input using name state
+                        onChange={handlePushCollegeInputChange} // Use the new handler
+                        placeholder="Type or select college..."
                         disabled={!colleges || colleges.length === 0 || isPushing}
-                    >
+                        style={{ minWidth: '250px' }} // Added styling for consistency
+                    />
+                    <datalist id="college-list">
                         {!colleges || colleges.length === 0 ? <option value="">Loading colleges...</option> : null}
                         {colleges.map(college => (
-                            <option key={college.cid} value={college.cid}>{college.college_name}</option>
+                            <option key={college.cid} value={college.college_name}>
+                                {college.college_code ? `${college.college_name} (${college.college_code})` : college.college_name}
+                            </option>
                         ))}
-                    </select>
+                    </datalist>
+
                     <button
                         className="push-button-lead" onClick={handlePushLeads}
-                        disabled={isPushing || selectedLeads.size === 0 || !pushCollegeId}
+                        disabled={isPushing || selectedLeads.size === 0 || !pushCollegeId} // Still disable based on ID
                     >
                         <Send size={16} />
                         {isPushing ? 'Pushing...' : `Push (${selectedLeads.size})`}
@@ -380,9 +422,9 @@ const LeadPage = () => {
                         <div className="table-responsive-lead">
                             <table className="data-table-edit-lead">
                                 <thead>
+                                    {/* ... (Table Header remains the same) ... */}
                                     <tr>
-                                        <th><input type="checkbox" onChange={handleSelectAll} checked={isCurrentPageAllSelected} title="Select/Deselect all on this page"/></th>
-                                        {/* Added 'pushed_at' to sort options */}
+                                        <th><input type="checkbox" onChange={handleSelectAll} checked={isCurrentPageAllSelected} title="Select/Deselect all on this page" /></th>
                                         <th onClick={() => requestSort('name')} style={{ cursor: 'pointer' }}>Name {getSortIndicator('name')}</th>
                                         <th onClick={() => requestSort('email')} style={{ cursor: 'pointer' }}>Email {getSortIndicator('email')}</th>
                                         <th onClick={() => requestSort('phone')} style={{ cursor: 'pointer' }}>Phone {getSortIndicator('phone')}</th>
@@ -392,19 +434,20 @@ const LeadPage = () => {
                                 </thead>
                                 <tbody>
                                     {sortedLeadsOnPage.length > 0 ? (
-                                        sortedLeadsOnPage.map(lead => ( // Use sortedLeadsOnPage
-                                            <tr key={lead.id + '-' + (lead.pushed_to_colleges.join('-') || 'new')}> {/* More unique key */}
+                                        sortedLeadsOnPage.map(lead => (
+                                            <tr key={lead.id + '-' + (lead.pushed_to_colleges.join('-') || 'new')}>
                                                 <td><input type="checkbox" checked={selectedLeads.has(lead.id)} onChange={() => handleSelectLead(lead.id)} /></td>
                                                 <td>{lead.name || '-'}</td>
                                                 <td>{lead.email || '-'}</td>
                                                 <td>{lead.phone || '-'}</td>
                                                 <td className="pushed-colleges-cell-lead">
+                                                    {/* ... (Status Tag logic remains the same) ... */}
                                                     {(lead.pushed_to_colleges || []).length > 0
                                                         ? lead.pushed_to_colleges.map(cid => {
                                                             const college = colleges.find(c => c.cid === cid);
                                                             const status = lead.status_per_college[cid] || 'N/A';
                                                             return (
-                                                                <span key={cid} className={`college-tag-lead status-${status.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-lead`} title={`${college ? college.college_name : `ID: ${cid}`} - ${status} (${new Date(lead.pushed_at).toLocaleDateString()})`}>
+                                                                <span key={cid} className={`college-tag-lead status-${status.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-lead`} title={`${college ? college.college_name : `ID: ${cid}`} - ${status} (${lead.pushed_at ? new Date(lead.pushed_at).toLocaleDateString() : ''})`}>
                                                                     {college ? college.college_code : `ID: ${cid}`} ({status})
                                                                 </span>
                                                             );
@@ -428,8 +471,9 @@ const LeadPage = () => {
                             </table>
                         </div>
 
+                        {/* ... (Pagination Controls remain the same) ... */}
                         {totalPages > 1 && (
-                             <div className="pagination-controls-lead">
+                            <div className="pagination-controls-lead">
                                 <span>
                                     Page {currentPage} of {totalPages}
                                     <span style={{ marginLeft: '10px' }}>({totalLeadsCount} leads total)</span>
@@ -441,9 +485,9 @@ const LeadPage = () => {
                             </div>
                         )}
                         {totalPages <= 1 && totalLeadsCount > 0 && (
-                             <div className="pagination-controls-lead single-page-lead">
+                            <div className="pagination-controls-lead single-page-lead">
                                 <span>Total Leads: {totalLeadsCount}</span>
-                             </div>
+                            </div>
                         )}
                     </>
                 )}
