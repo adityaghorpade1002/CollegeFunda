@@ -1,8 +1,7 @@
-/* Base Styles */
+/* ================= BASE CONTAINER ================= */
 .course-module {
   padding: 30px;
   background-color: #f9fafb;
-  min-height: 100vh;
   font-family: 'Segoe UI', sans-serif;
   color: #1f2937;
 }
@@ -14,57 +13,10 @@
   color: #111827;
 }
 
-/* Filters Section */
-/* ====== FILTERS IN 2 PARTS ====== */
-/* ===== MOBILE HORIZONTAL SCROLL FILTERS ===== */
-/* ===== MOBILE 2-COLUMN FILTERS WITH SCROLL ===== */
-@media (max-width: 480px) {
-  .filters {
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* two parts */
-    gap: 12px;
-    max-height: 250px; /* limit height */
-    overflow-y: auto; /* scroll if content overflows */
-    padding-right: 6px; /* space for scrollbar */
-  }
-
-  .filter-section {
-    min-width: unset;
-  }
-
-  .filter-buttons {
-    flex-direction: column; /* stack inside each column */
-    gap: 6px;
-  }
-
-  .filter-btn {
-    width: 100%;
-    font-size: 0.8rem;
-    padding: 6px 10px;
-    text-align: center;
-  }
-
-  /* custom scrollbar for better mobile look */
-  .filters::-webkit-scrollbar {
-    width: 6px;
-  }
-  .filters::-webkit-scrollbar-thumb {
-    background-color: rgba(99, 102, 241, 0.5);
-    border-radius: 4px;
-  }
-  .filters::-webkit-scrollbar-track {
-    background: transparent;
-  }
+/* ================= FILTER SECTIONS ================= */
+.filter-section {
+  margin-bottom: 20px;
 }
-
-
-/* ====== RESPONSIVE ====== */
-@media (max-width: 768px) {
-  .filters {
-    grid-template-columns: 1fr; /* single column on small screens */
-  }
-}
-
 
 .filter-label {
   display: block;
@@ -102,7 +54,7 @@
   border-color: #6366f1;
 }
 
-/* Search Input */
+/* ================= SEARCH BOX ================= */
 .search-input {
   width: 100%;
   padding: 10px 15px;
@@ -118,53 +70,48 @@
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
 }
 
-/* Table Styles */
+/* ================= TABLE WRAPPER ================= */
 .table-wrapper {
-  overflow-x: auto;
   border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
   background-color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
 }
 
+/* Scroll only when there are more than 6 rows */
+.table-wrapper.scrollable {
+  max-height: 420px; /* ~6 rows */
+  overflow-y: auto;
+}
+
+/* ================= TABLE STYLING ================= */
 .course-table {
   width: 100%;
   border-collapse: collapse;
-}
-
-.course-table thead {
-  background-color: #f3f4f6;
+  table-layout: fixed; /* Prevent uneven column jump */
 }
 
 .course-table th,
 .course-table td {
-  padding: 14px 16px;
+  padding: 10px 12px;
   text-align: left;
   border-bottom: 1px solid #e5e7eb;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  vertical-align: middle;
+  word-break: break-word;
 }
 
-.course-table th {
+.course-table thead th {
+  background-color: #f3f4f6;
   font-weight: 600;
   color: #374151;
+  position: sticky;
+  top: 0;
+  z-index: 2;
 }
 
-.course-table td {
-  color: #4b5563;
-}
-
-.course-count {
-  color: #6366f1;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 0.9rem;
-  display: inline-block;
-  margin-top: 4px;
-}
-
-.course-count:hover {
-  text-decoration: underline;
-}
-
-/* Apply Button */
+/* ================= APPLY BUTTON ================= */
 .apply-btn {
   padding: 8px 16px;
   background-color: #10b981;
@@ -179,444 +126,77 @@
 .apply-btn:hover {
   background-color: #059669;
 }
-/* ===== Common Close Button ===== */
-/* ===== Overlay ===== */
-.popup-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.6);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 999;
-}
 
-/* ===== Popup Box ===== */
-.popup-box {
-  position: relative;
-  background-color: #fff;
-  padding: 20px;
-  border-radius: 12px;
-  max-height: 90vh;
-  overflow-y: auto;
-  width: 95%;
-  max-width: 1200px;
-  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
-}
+/* ================= RESPONSIVE MODE ================= */
 
-/* ===== Common Close Button (X) ===== */
-.popup-close {
-  background: transparent;
-  border: none;
-  font-size: 1.8rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: transform 0.2s ease, color 0.2s ease;
-  line-height: 1;
-}
-
-
-/* Hover effect */
-.popup-close:hover {
-  transform: scale(1.2);
-}
-
-/* ===== Top X (sticky) ===== */
-.popup-close.top {
-  position: sticky;
-  top: 8px;
-  float: right;
-  color: #6b7280; /* gray */
-  z-index: 10;
-}
-
-/* ===== Bottom X (left corner after table) ===== */
-.popup-bottom {
-  margin-top: 15px;
-  text-align: left; /* aligns the X to bottom-left */
-}
-
-.popup-close.bottom {
-  color: #ef4444; /* red */
-  font-size: 2rem;
-}
-
-/* ===== Table Styling (optional, adjust to match your UI) ===== */
-.course-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 10px;
-}
-
-.course-table th,
-.course-table td {
-  border: 1px solid #ddd;
-  padding: 8px;
-  text-align: left;
-  font-size: 0.9rem;
-}
-
-.course-table th {
-  background-color: #f3f4f6; /* light gray */
-  font-weight: 600;
-}
-
-
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .popup-close {
-    top: 10px;
-    right: 10px;
-    font-size: 1.3rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .popup-close {
-    top: 8px;
-    right: 8px;
-    font-size: 1.2rem;
-  }
-}
-
-@media (max-width: 360px) {
-  .popup-close {
-    top: 6px;
-    right: 6px;
-    font-size: 1rem;
-  }
-}
-
-/* Scrollable Table Wrapper for Many Programs */
-.table-wrapper.scrollable {
-  max-height: 450px;
-  overflow-y: auto;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-}
-
-/* ===== RESPONSIVE STYLES ===== */
-/* Make Stream & Program filters scrollable on smaller screens */
+/* Make stream & program filters scrollable horizontally on tablet & small screens */
 @media (max-width: 1024px) {
   .filter-section {
-    overflow-x: auto;   /* enable horizontal scroll */
-    white-space: nowrap; /* keep items in one line */
-    padding-bottom: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
   }
-
   .filter-buttons {
-    display: inline-flex;   /* row layout */
-    flex-wrap: nowrap;      /* no wrapping */
-    gap: 10px;
-  }
-
-  .filter-btn {
-    flex: 0 0 auto;         /* don’t shrink */
-    white-space: nowrap;    /* prevent text break */
-  }
-
-  /* scrollbar style (optional) */
-  .filter-section::-webkit-scrollbar {
-    height: 6px;
-  }
-  .filter-section::-webkit-scrollbar-thumb {
-    background-color: rgba(99, 102, 241, 0.5);
-    border-radius: 4px;
-  }
-  .filter-section::-webkit-scrollbar-track {
-    background: transparent;
+    display: inline-flex;
+    flex-wrap: nowrap;
   }
 }
 
-
-/* Tablets (768px and below) */
+/* Tablet adjustments */
 @media (max-width: 768px) {
   .course-module {
-    padding: 20px 15px;
+    padding: 20px;
   }
-  
+
   .title {
     font-size: 1.6rem;
-    margin-bottom: 20px;
   }
-  
-  .filters {
-    flex-direction: column;
-    gap: 15px;
-  }
-  
-  .filter-section {
-    min-width: 100%;
-  }
-  
-  .filter-buttons {
-    gap: 8px;
-  }
-  
-  .filter-btn {
-    padding: 6px 12px;
-    font-size: 0.9rem;
-  }
-  
-  .search-input {
-    padding: 8px 12px;
-    font-size: 0.9rem;
-  }
-  
+
   .course-table th,
   .course-table td {
-    padding: 10px 12px;
-    font-size: 0.9rem;
-  }
-  
-  .course-table th {
-    font-size: 0.85rem;
-  }
-  
-  .apply-btn {
-    padding: 6px 12px;
-    font-size: 0.9rem;
-  }
-  
-  .popup-box {
-    padding: 20px;
-    width: 95%;
-    max-height: 85vh;
-  }
-  
-  .popup-box h2 {
-    font-size: 1.3rem;
-    margin-bottom: 15px;
-  }
-  
-  .table-wrapper.scrollable {
-    max-height: 350px;
-  }
-}
-
-/* Large Mobile Phones (480px and below) */
-@media (max-width: 480px) {
-  .course-module {
-    padding: 15px 10px;
-  }
-  
-  .title {
-    font-size: 1.4rem;
-    margin-bottom: 15px;
-    text-align: center;
-  }
-  
-  .filters {
-    gap: 12px;
-  }
-  
-  .filter-label {
-    font-size: 0.9rem;
-    margin-bottom: 8px;
-  }
-  
-  .filter-buttons {
-    gap: 6px;
-    justify-content: center;
-  }
-  
-  .filter-btn {
-    padding: 5px 10px;
-    font-size: 0.8rem;
-    min-width: 60px;
-    text-align: center;
-  }
-  
-  .search-input {
     padding: 8px 10px;
     font-size: 0.85rem;
   }
-  
-  /* Mobile Table Styles */
-  .table-wrapper {
-    border-radius: 8px;
-    margin: 0 -5px;
-  }
-  
-  .course-table {
-    font-size: 0.8rem;
-  }
-  
-  .course-table th,
-  .course-table td {
-    padding: 8px 6px;
-    min-width: 80px;
-  }
-  
-  .course-table th {
-    font-size: 0.75rem;
-    white-space: nowrap;
-  }
-  
-  .course-table td {
-    word-break: break-word;
-  }
-  
-  .course-count {
-    font-size: 0.75rem;
-  }
-  
-  .apply-btn {
-    padding: 5px 8px;
-    font-size: 0.8rem;
-    min-width: 60px;
-  }
-  
-  /* Mobile Popup Styles */
-  .popup-overlay {
-    padding: 10px;
-  }
-  
-  .popup-box {
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .course-module {
     padding: 15px;
-    width: 100%;
-    max-width: none;
-    max-height: 90vh;
-    border-radius: 12px;
   }
-  
-  .popup-box h2 {
-    font-size: 1.2rem;
-    margin-bottom: 12px;
+
+  .title {
     text-align: center;
+    font-size: 1.5rem;
   }
-  
-  .close-btn {
-    float: none;
-    display: block;
-    margin: 0 auto 15px auto;
-    padding: 8px 16px;
-  }
-  
-  .table-wrapper.scrollable {
-    max-height: 300px;
-  }
-}
 
-/* Extra Small Mobile Phones (360px and below) */
-@media (max-width: 360px) {
-  .course-module {
-    padding: 12px 8px;
+  .filter-buttons {
+    gap: 6px;
   }
-  
-  .title {
-    font-size: 1.2rem;
-  }
-  
+
   .filter-btn {
-    padding: 4px 8px;
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+
+  .course-table th,
+  .course-table td {
+    font-size: 0.8rem;
+    padding: 7px 6px;
+  }
+
+  .table-wrapper.scrollable {
+    max-height: 350px; /* better scrolling space on small screens */
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 360px) {
+  .filter-btn {
     font-size: 0.75rem;
-    min-width: 50px;
+    padding: 5px 8px;
   }
-  
-  .search-input {
-    padding: 6px 8px;
-    font-size: 0.8rem;
-  }
-  
-  .course-table {
-    font-size: 0.7rem;
-  }
-  
   .course-table th,
   .course-table td {
-    padding: 6px 4px;
-    min-width: 70px;
-  }
-  
-  .course-table th {
-    font-size: 0.7rem;
-  }
-  
-  .apply-btn {
-    padding: 4px 6px;
-    font-size: 0.7rem;
-    min-width: 50px;
-  }
-  
-  .popup-box {
-    padding: 12px;
-  }
-  
-  .popup-box h2 {
-    font-size: 1.1rem;
-  }
-  
-  .close-btn {
-    padding: 6px 12px;
-    font-size: 0.8rem;
-  }
-  
-  .table-wrapper.scrollable {
-    max-height: 250px;
-  }
-}
-
-/* Landscape Mobile Orientation */
-@media (max-height: 500px) and (orientation: landscape) {
-  .course-module {
-    padding: 10px 15px;
-  }
-  
-  .title {
-    font-size: 1.3rem;
-    margin-bottom: 10px;
-  }
-  
-  .filters {
-    margin-bottom: 15px;
-  }
-  
-  .popup-box {
-    max-height: 80vh;
-    padding: 15px;
-  }
-  
-  .table-wrapper.scrollable {
-    max-height: 200px;
-  }
-}
-
-/* Touch Device Optimizations */
-@media (hover: none) and (pointer: coarse) {
-  .filter-btn,
-  .apply-btn,
-  .close-btn,
-  .course-count {
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  
-  .search-input {
-    min-height: 44px;
-  }
-  
-  .course-table th,
-  .course-table td {
-    min-height: 44px;
-  }
-}
-
-/* High DPI Displays */
-@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-  .course-table {
-    border-collapse: separate;
-    border-spacing: 0;
-  }
-  
-  .course-table th,
-  .course-table td {
-    border-bottom: 0.5px solid #e5e7eb;
+    font-size: 0.75rem;
   }
 }
