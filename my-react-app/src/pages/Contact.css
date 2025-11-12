@@ -1,82 +1,94 @@
+/* 🌐 Base Layout */
 .contact-container {
   font-family: "Poppins", sans-serif;
-  padding: 50px 20px;
-  background: #fff;
-  color: #000;
-  line-height: 1.6;
-  margin-top: 100px;
+  background: linear-gradient(135deg, #f9fafc, #eef3f7);
+  min-height: 100vh;
+  padding: 60px 5%;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-/* Header */
 .contact-header {
   text-align: center;
-  margin-bottom: 40px;
-  animation: fadeInDown 1s ease;
+  margin-bottom: 60px;
+  max-width: 800px;
 }
 
 .contact-header h1 {
-  font-size: 2.5rem;
-  color: #004aad;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: #222;
   margin-bottom: 10px;
-  text-shadow: 0 2px 8px rgba(0, 74, 173, 0.2);
+}
+
+.contact-header h1 span {
+  color: #0077ff;
 }
 
 .contact-header p {
-  font-size: 1.1rem;
-  color: #333;
+  color: #666;
+  font-size: clamp(1rem, 2vw, 1.1rem);
 }
 
-/* Grid Layout */
+/* 🧩 Grid Section */
 .contact-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 40px;
+  width: 100%;
+  max-width: 1200px;
 }
 
-.contact-form, .contact-info {
-  background-color: white; 
-  backdrop-filter: blur(12px);
-  border-radius: 18px;
-  padding: 30px;
-  box-shadow: 0 8px 25px rgba(0, 74, 173, 0.12);
-  animation: fadeInUp 1s ease;
+/* 📩 Contact Form */
+.contact-form,
+.contact-info {
+  background: #fff;
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 
-/* Form */
-.contact-form h2 {
-  color: #004aad;
+.contact-form h2,
+.contact-info h2 {
+  color: #0077ff;
   margin-bottom: 20px;
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
 }
 
+/* Form Styling */
 .form-group {
   position: relative;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
 }
 
 .form-group input,
 .form-group textarea {
   width: 100%;
   padding: 12px;
-  border: none;
+  border: 2px solid #ddd;
+  border-radius: 8px;
   outline: none;
-  background: transparent;
-  border-bottom: 2px solid #004aad;
   font-size: 1rem;
-  transition: 0.3s ease;
-}
-
-.form-group textarea {
-  min-height: 100px;
-  resize: none;
+  transition: 0.3s;
+  background: #fafafa;
 }
 
 .form-group label {
   position: absolute;
-  left: 12px;
+  left: 15px;
   top: 12px;
-  color: #666;
-  font-size: 1rem;
-  transition: 0.3s ease;
+  color: #999;
+  font-size: 0.9rem;
+  transition: 0.3s;
+  pointer-events: none;
+  background: transparent;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #0077ff;
+  background: #fff;
 }
 
 .form-group input:focus + label,
@@ -84,76 +96,116 @@
 .form-group textarea:focus + label,
 .form-group textarea:valid + label {
   top: -10px;
-  font-size: 0.85rem;
-  color: #004aad;
+  left: 10px;
+  font-size: 0.75rem;
+  color: #0077ff;
+  background: #fff;
+  padding: 0 6px;
 }
 
 /* Button */
 .send-btn {
-  display: inline-block;
-  background: linear-gradient(135deg, #004aad, #007aff);
-  color: #fff;
-  padding: 12px 28px;
+  background: #0077ff;
+  color: white;
+  padding: 12px 25px;
   border: none;
-  border-radius: 30px;
-  font-weight: bold;
+  border-radius: 8px;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 74, 173, 0.25);
-  transition: 0.3s ease;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .send-btn:hover {
-  transform: scale(1.08);
-  background: linear-gradient(135deg, #003080, #0056c9);
-  box-shadow: 0 8px 28px rgba(0, 48, 128, 0.35);
+  background: #005fd1;
+  transform: translateY(-2px);
 }
 
-/* Info Section */
-.contact-info h2 {
-  color: #004aad;
+/* 🏢 Contact Info */
+.info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
   margin-bottom: 20px;
 }
 
-.info-card {
-  background: rgba(255, 255, 255, 0.7);
-  padding: 15px;
-  border-radius: 12px;
-  margin-bottom: 15px;
-  box-shadow: 0 4px 12px rgba(0, 74, 173, 0.12);
-  transition: transform 0.3s ease;
+.info-icon {
+  font-size: 1.5rem;
+  color: #0077ff;
 }
 
-.info-card:hover {
-  transform: translateX(5px);
-  background: rgba(255, 255, 255, 0.85);
+.info-card h4 {
+  margin: 0;
+  font-weight: 600;
+  color: #222;
 }
 
-/* Map */
+.info-card p {
+  color: #555;
+  font-size: 0.95rem;
+}
+
+/* 🗺️ Map */
 .map {
   width: 100%;
-  height: 200px;
+  height: 220px;
   border: none;
-  border-radius: 12px;
-  margin-top: 20px;
+  border-radius: 10px;
+  margin-top: 15px;
 }
 
-/* Animations */
-@keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .contact-grid {
-    grid-template-columns: 1fr;
+/* 💻 Responsive Design */
+/* Small screens (mobile) */
+@media (max-width: 600px) {
+  .contact-container {
+    padding: 70px 8% 80px; /* ✅ Added top/bottom space for breathing room */
   }
+
+  .contact-header {
+    margin-bottom: 50px; /* ✅ More space between header and form */
+  }
+
   .contact-header h1 {
     font-size: 2rem;
+    margin-bottom: 12px;
+  }
+
+  .contact-header p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .contact-form,
+  .contact-info {
+    padding: 30px 22px; /* ✅ More padding inside cards */
+    border-radius: 12px;
+  }
+
+  .contact-form {
+    margin-bottom: 40px; /* ✅ Space between form and info sections */
+  }
+
+  .form-group {
+    margin-bottom: 28px; /* ✅ Increased spacing between inputs */
+  }
+
+  .send-btn {
+    width: 100%;
+    justify-content: center;
+    margin-top: 15px;
+  }
+
+  .info-card {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 25px; /* ✅ More distance between info cards */
+  }
+
+  .map {
+    height: 200px;
+    margin-top: 25px; /* ✅ Gap above map */
   }
 }
