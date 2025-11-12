@@ -75,26 +75,6 @@ const handlePhoneSubmit = async (e) => {
       return;
     }
 
-<<<<<<< HEAD
-    setIsLoading(true);
-    try {
-      // The API call remains the same
-      const { token, student } = await loginWithPhone(phone); 
-
-      // 👇 INSTEAD of localStorage, use the context function
-      login(token, student);
-      
-      console.log("Login Successful!");
-      onClose(); // Just close the modal, no need to reload
-
-    } catch (error) {
-      setApiError(error.message);
-      console.error("Login failed:", error.message);
-    } finally {
-      setIsLoading(false);
-    } 
-  };
-=======
     // ✅ Fixed OTP logic
     if (otp === "000000") {
 // ✅ Login only after OTP verified
@@ -102,7 +82,6 @@ const handlePhoneSubmit = async (e) => {
   onClose();
 }
   }
->>>>>>> 49ae234bc55a7f12059dace35941530aa708b022
 
   useEffect(() => {
     document.body.classList.add("modal-open");
@@ -111,13 +90,8 @@ const handlePhoneSubmit = async (e) => {
 
   return (
     <div className="login-modal">
-<<<<<<< HEAD
-      <div className="login-container">
-          {/* Left panel (no changes) */}
-=======
       <div className="login-container-verify">
 
->>>>>>> 49ae234bc55a7f12059dace35941530aa708b022
         <div className="login-left">
           <div className="logo-section">
             <div className="logo-icon" style={{ marginBottom: "10px" }}>🎓</div>
@@ -134,16 +108,6 @@ const handlePhoneSubmit = async (e) => {
 
         <div className="login-right">
           <button className="close-btn" onClick={onClose}>×</button>
-<<<<<<< HEAD
-          <div className="login-header">  
-            <div className="login-icon">👤</div>
-            <h2>Student Login</h2>
-          </div>
-          <p className="form-subtitle" style={{ marginLeft: "90px" }}>
-            Enter your phone number to continue
-          </p>
-=======
->>>>>>> 49ae234bc55a7f12059dace35941530aa708b022
 
           {/* STEP 1: ENTER PHONE */}
           {step === "phone" && (
