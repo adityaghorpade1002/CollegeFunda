@@ -1,163 +1,165 @@
-/* Container with subtle glass effect */
+/* ========== Container ========== */
 .hostel-container {
-  max-width: 950px;
-  margin: 30px auto;
-  padding: 20px;
-  border-radius: 15px;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 123, 255, 0.2);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  font-family: "Inter", sans-serif;
   color: #222;
-  animation: fadeIn 0.5s ease-in-out;
-  font-family: "Segoe UI", sans-serif;
+  background-color: #f9fafb;
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
-/* Header */
+/* ========== Header ========== */
 .hostel-header {
   text-align: center;
-  margin-bottom: 20px;
-}
-.hostel-header h1 {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 25px;
-  color: #111827;
-}
-.hostel-header p {
-  font-size: 0.95rem;
-  color: #444;
+  margin-bottom: 2.5rem;
 }
 
-/* Toggle tabs */
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: #555;
+}
+
+/* ========== Toggle Tabs ========== */
+.hostel-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
 .toggle-wrapper {
   position: relative;
   display: flex;
-  background: #f1f1f1;
-  border-radius: 40px;
+  background-color: #e5e7eb;
+  border-radius: 9999px;
   overflow: hidden;
-  padding: 3px;
-  margin-bottom: 20px;
+  width: fit-content;
 }
-.toggle-wrapper button {
-  flex: 1;
-  padding: 8px 16px;
-  background: transparent;
-  border: none;
-  color: #333;
-  font-size: 0.95rem;
-  cursor: pointer;
-  z-index: 2;
-  transition: color 0.3s ease;
-}
-.toggle-wrapper button.active {
-  color: #fff;
-  font-weight: 500;
-}
+
 .toggle-bg {
   position: absolute;
-  top: 3px;
-  bottom: 3px;
+  top: 0;
+  bottom: 0;
   width: 50%;
-  border-radius: 40px;
-  background: linear-gradient(135deg, #007bff, #00c6ff);
+  background-color: #3b82f6;
   transition: all 0.3s ease;
-  z-index: 1;
+  z-index: 0;
 }
+
 .toggle-bg.left {
-  left: 3px;
+  left: 0;
 }
+
 .toggle-bg.right {
   left: 50%;
 }
 
-/* Hostel details card */
-.hostel-details {
-  background: #fff;
-  padding: 18px;
-  border-radius: 12px;
-  border: 1px solid #eee;
-  animation: slideUp 0.4s ease-in-out;
-}
-.hostel-details h2 {
-  font-size: 1.3rem;
-  margin-bottom: 8px;
-}
-.hostel-details h3 {
-  font-size: 1.1rem;
-  margin-top: 18px;
-  margin-bottom: 8px;
-  color: #007bff;
-}
-.occupancy {
-  font-weight: 500;
-  margin-bottom: 15px;
-  color: #222;
+.toggle-btn {
+  position: relative;
+  z-index: 1;
+  padding: 0.6rem 1.5rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.3s ease;
 }
 
-/* Room grid */
+.toggle-btn.active {
+  color: #fff;
+}
+
+.toggle-btn:not(.active) {
+  color: #374151;
+}
+
+/* ========== Details ========== */
+.section-title {
+  font-size: 1.5rem;
+  color: #1e3a8a;
+  margin-bottom: 1rem;
+}
+
+.info-grid {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 2rem;
+}
+
+.info-item p {
+  margin: 0;
+  color: #555;
+}
+
+.info-item strong {
+  font-size: 1.1rem;
+  color: #1e40af;
+}
+
+/* ========== Room Grid ========== */
 .room-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 15px;
-  margin-bottom: 20px;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
 }
+
 .room-card {
-  background: rgba(255, 255, 255, 0.85);
-  border-radius: 12px;
-  padding: 15px;
-  text-align: center;
-  border: 1px solid #ddd;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background: #fff;
+  padding: 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
 .room-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
+
 .room-card h4 {
-  margin-bottom: 5px;
-  font-size: 1rem;
-}
-.room-card .fee {
-  font-weight: bold;
-  color: #007bff;
-  margin-bottom: 8px;
+  color: #1e3a8a;
+  margin-bottom: 0.5rem;
 }
 
-/* Amenities */
+.fee {
+  font-weight: 600;
+  color: #2563eb;
+  margin-bottom: 0.5rem;
+}
+
+/* ========== Amenities ========== */
 .amenities-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 10px;
-  margin-bottom: 20px;
-  font-size: 0.95rem;
-}
-.amenities-grid span {
-  background: #f7f9fc;
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 1px solid #e6e6e6;
-  text-align: center;
-  transition: transform 0.25s ease;
-}
-.amenities-grid span:hover {
-  transform: scale(1.05);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
 }
 
-/* Rules */
+.amenity-item {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-weight: 500;
+}
+
+/* ========== Rules ========== */
 .rules-list {
-  padding-left: 18px;
-  font-size: 0.9rem;
-  color: #444;
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  color: #374151;
 }
 
-/* Animations */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+.section-subtitle {
+  font-size: 1.25rem;
+  margin: 1.5rem 0 1rem;
+  color: #1e3a8a;
 }

@@ -9,7 +9,7 @@ import {
   fetchCoursesByProgramme,
 } from "../api/CollegeCourse";
 
-const MAX_VISIBLE_ROWS = 6; // show 5-6 rows, then scroll
+const MAX_VISIBLE_ROWS = 6;
 
 const CourseInfoModule = ({ collegeId }) => {
   const [streams, setStreams] = useState([]);
@@ -19,6 +19,16 @@ const CourseInfoModule = ({ collegeId }) => {
   const [selectedProgram, setSelectedProgram] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
+
+  // Watch for screen resize to toggle between desktop and mobile
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 600);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(() => {
     const loadInitialData = async () => {
@@ -46,8 +56,10 @@ const CourseInfoModule = ({ collegeId }) => {
     setCourses([]);
     setIsLoading(true);
     try {
-      const courseData = await fetchCoursesByStream(collegeId, stream.pid);
-      const programData = await fetchCoursesByProgramme(stream.pid);
+      const [courseData, programData] = await Promise.all([
+        fetchCoursesByStream(collegeId, stream.pid),
+        fetchCoursesByProgramme(stream.pid),
+      ]);
       setCourses(courseData || []);
       setPrograms(programData || []);
     } catch (err) {
@@ -87,45 +99,104 @@ const CourseInfoModule = ({ collegeId }) => {
     <div className="course-module">
       <h1 className="title">Courses & Fees</h1>
 
-      {/* Streams */}
+      {/* ===== STREAMS SECTION ===== */}
       <div className="filter-section">
         <h3 className="filter-label">Select Stream:</h3>
-        <div className="filter-buttons">
-          {streams.map((stream) => (
-            <button
-              key={stream.pid}
-              className={
-                selectedStream?.pid === stream.pid ? "filter-btn active" : "filter-btn"
-              }
-              onClick={() => handleStreamClick(stream)}
-            >
-              {stream.programme_name}
-            </button>
-          ))}
-        </div>
-      </div>
 
-      {/* Programs (only if present) */}
-      {programs.length > 0 && (
-        <div className="filter-section">
-          <h3 className="filter-label">Select Program:</h3>
+        {/* Desktop buttons */}
+        {!isMobile && (
           <div className="filter-buttons">
-            {programs.map((program) => (
+            {streams.map((stream) => (
               <button
-                key={program.crid || program.program_id}
+                key={stream.pid}
                 className={
-                  selectedProgram === program ? "filter-btn active" : "filter-btn"
+                  selectedStream?.pid === stream.pid
+                    ? "filter-btn active"
+                    : "filter-btn"
                 }
-                onClick={() => handleProgramClick(program)}
+                onClick={() => handleStreamClick(stream)}
               >
-                {program.program_name || program.short_course_name}
+                {stream.programme_name}
               </button>
             ))}
           </div>
+        )}
+
+        {/* Mobile dropdown */}
+        {isMobile && (
+          <select
+            className="filter-dropdown"
+            value={selectedStream?.pid || ""}
+            onChange={(e) => {
+              const selected = streams.find(
+                (s) => s.pid === parseInt(e.target.value)
+              );
+              if (selected) handleStreamClick(selected);
+            }}
+          >
+            <option value="">Select Stream</option>
+            {streams.map((stream) => (
+              <option key={stream.pid} value={stream.pid}>
+                {stream.programme_name}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
+
+      {/* ===== PROGRAM SECTION ===== */}
+      {programs.length > 0 && (
+        <div className="filter-section">
+          <h3 className="filter-label">Select Program:</h3>
+
+          {/* Desktop buttons */}
+          {!isMobile && (
+            <div className="filter-buttons">
+              {programs.map((program) => (
+                <button
+                  key={program.crid || program.program_id}
+                  className={
+                    selectedProgram === program
+                      ? "filter-btn active"
+                      : "filter-btn"
+                  }
+                  onClick={() => handleProgramClick(program)}
+                >
+                  {program.program_name || program.short_course_name}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Mobile dropdown */}
+          {isMobile && (
+            <select
+              className="filter-dropdown"
+              value={selectedProgram?.crid || ""}
+              onChange={(e) => {
+                const selected = programs.find(
+                  (p) =>
+                    p.crid?.toString() === e.target.value ||
+                    p.program_id?.toString() === e.target.value
+                );
+                if (selected) handleProgramClick(selected);
+              }}
+            >
+              <option value="">Select Program</option>
+              {programs.map((program) => (
+                <option
+                  key={program.crid || program.program_id}
+                  value={program.crid || program.program_id}
+                >
+                  {program.program_name || program.short_course_name}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
       )}
 
-      {/* Search */}
+      {/* ===== SEARCH INPUT ===== */}
       {!isLoading && (
         <div className="filter-section">
           <input
@@ -138,7 +209,7 @@ const CourseInfoModule = ({ collegeId }) => {
         </div>
       )}
 
-      {/* Table */}
+      {/* ===== TABLE ===== */}
       {isLoading ? (
         <p>Loading courses...</p>
       ) : filteredCourses.length > 0 ? (
@@ -154,8 +225,6 @@ const CourseInfoModule = ({ collegeId }) => {
                 <th>Application End</th>
               </tr>
             </thead>
-
-            {/* We render all rows; the wrapper handles scroll if > 6 */}
             <tbody>
               {filteredCourses.map((course, index) => (
                 <tr key={course.ccid || index}>

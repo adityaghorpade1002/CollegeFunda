@@ -13,93 +13,115 @@ export default function Hostel() {
 
   return (
     <div className="hostel-container">
+      {/* Header Section */}
       <header className="hostel-header">
-        <h1>Hostel Information</h1>
-        <p>Comfortable and secure accommodation with modern amenities</p>
+        <h1 className="title">Hostel Accommodation</h1>
+        <p className="subtitle">
+          Comfortable, secure, and well-equipped hostels for all students
+        </p>
       </header>
 
+      {/* Toggle Tabs */}
       <div className="hostel-tabs">
-  <div className="toggle-wrapper">
-    <div
-      className={`toggle-bg ${selectedHostel === "Boys" ? "left" : "right"}`}
-    ></div>
-    <button
-      className={selectedHostel === "Boys" ? "active" : ""}
-      onClick={() => setSelectedHostel("Boys")}
-    >
-      👨 Boys Hostel
-    </button>
-    <button
-      className={selectedHostel === "Girls" ? "active" : ""}
-      onClick={() => setSelectedHostel("Girls")}
-    >
-      👩 Girls Hostel
-    </button>
-  </div>
-</div>
+        <div className="toggle-wrapper">
+          <div
+            className={`toggle-bg ${
+              selectedHostel === "Boys" ? "left" : "right"
+            }`}
+          ></div>
+          <button
+            className={`toggle-btn ${
+              selectedHostel === "Boys" ? "active" : ""
+            }`}
+            onClick={() => setSelectedHostel("Boys")}
+          >
+            👨 Boys Hostel
+          </button>
+          <button
+            className={`toggle-btn ${
+              selectedHostel === "Girls" ? "active" : ""
+            }`}
+            onClick={() => setSelectedHostel("Girls")}
+          >
+            👩 Girls Hostel
+          </button>
+        </div>
+      </div>
 
-
+      {/* Hostel Info Section */}
       <section className="hostel-details">
-        <h2>{selectedHostel} Hostel</h2>
-        <p>
-          Total Capacity: <strong>{data.capacity}</strong> Students
-        </p>
-        <p>
-          Current Occupancy: <strong>{data.occupied}</strong> Students
-        </p>
-        <p className="occupancy">Occupancy Rate: {occupancyRate}%</p>
+        <h2 className="section-title">{selectedHostel} Hostel Overview</h2>
+        <div className="info-grid">
+          <div className="info-item">
+            <p>Total Capacity</p>
+            <strong>{data.capacity} Students</strong>
+          </div>
+          <div className="info-item">
+            <p>Currently Occupied</p>
+            <strong>{data.occupied} Students</strong>
+          </div>
+          <div className="info-item">
+            <p>Occupancy Rate</p>
+            <strong>{occupancyRate}%</strong>
+          </div>
+        </div>
 
-        <h3>Room Options</h3>
+        {/* Room Options */}
+        <h3 className="section-subtitle">Room Options</h3>
         <div className="room-grid">
-          <div className="room-card">
-            <h4>Single Room</h4>
-            <p className="fee">₹18,000 / year</p>
-            <ul>
-              <li>Private room</li>
-              <li>Attached bathroom</li>
-            </ul>
-          </div>
-          <div className="room-card">
-            <h4>Double Sharing</h4>
-            <p className="fee">₹12,000 / year</p>
-            <ul>
-              <li>Shared with 1 person</li>
-              <li>Common bathroom</li>
-            </ul>
-          </div>
-          <div className="room-card">
-            <h4>Triple Sharing</h4>
-            <p className="fee">₹9,000 / year</p>
-            <ul>
-              <li>Shared with 2 people</li>
-              <li>Common bathroom</li>
-            </ul>
-          </div>
-          <div className="room-card">
-            <h4>Quad Sharing</h4>
-            <p className="fee">₹7,000 / year</p>
-            <ul>
-              <li>Shared with 3 people</li>
-              <li>Common bathroom</li>
-            </ul>
-          </div>
+          {[
+            {
+              title: "Single Room",
+              fee: "₹18,000 / year",
+              features: ["Private room", "Attached bathroom"],
+            },
+            {
+              title: "Double Sharing",
+              fee: "₹12,000 / year",
+              features: ["Shared with 1 person", "Common bathroom"],
+            },
+            {
+              title: "Triple Sharing",
+              fee: "₹9,000 / year",
+              features: ["Shared with 2 people", "Common bathroom"],
+            },
+            {
+              title: "Quad Sharing",
+              fee: "₹7,000 / year",
+              features: ["Shared with 3 people", "Common bathroom"],
+            },
+          ].map((room, index) => (
+            <div key={index} className="room-card">
+              <h4>{room.title}</h4>
+              <p className="fee">{room.fee}</p>
+              <ul>
+                {room.features.map((f, i) => (
+                  <li key={i}>{f}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <h3>Amenities</h3>
+        {/* Amenities */}
+        <h3 className="section-subtitle">Amenities</h3>
         <div className="amenities-grid">
-          <span>📶 Wi-Fi</span>
-          <span>🧺 Laundry</span>
-          <span>🍽 Mess</span>
-          <span>💪 Gym</span>
-          <span>🔒 24/7 Security</span>
+          {["📶 Wi-Fi", "🧺 Laundry", "🍽 Mess", "💪 Gym", "🔒 24/7 Security"].map(
+            (amenity, i) => (
+              <span key={i} className="amenity-item">
+                {amenity}
+              </span>
+            )
+          )}
         </div>
 
-        <h3>Hostel Rules</h3>
+        {/* Rules */}
+        <h3 className="section-subtitle">Hostel Rules</h3>
         <ul className="rules-list">
-          <li>Entry allowed till 10 PM</li>
-          <li>Visitors allowed till 7 PM</li>
-          <li>No smoking or alcohol inside hostel</li>
-          <li>Quiet hours after 10 PM</li>
+          <li>Entry allowed until 10:00 PM</li>
+          <li>Visitors permitted until 7:00 PM</li>
+          <li>Smoking or alcohol consumption is strictly prohibited</li>
+          <li>Maintain quiet hours after 10:00 PM</li>
         </ul>
       </section>
     </div>
