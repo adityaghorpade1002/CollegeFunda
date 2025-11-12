@@ -58,7 +58,7 @@ const AdminPage = () => {
                 <Route path="edit-college/:cid/course/:ccid" element={<CollegeCourseEdit />} />
                  <Route path="push-leads" element={<LeadPage/>}/>
                 <Route path="manage-leads" element={<HandleLead/>}/>
-                <Route path="claim-college" element={<ClaimCollege/>}/>
+                <Route path="claim-colleges" element={<ClaimCollege/>}/>
                 {/* You can add a "Not Found" page for unmatched admin routes */}
                 <Route path="*" element={<PlaceholderPage title="404 - Page Not Found" />} />
             </Route>

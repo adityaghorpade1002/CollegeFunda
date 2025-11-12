@@ -68,6 +68,14 @@ const SidebarAdmin = ({ isSidebarOpen, setIsSidebarOpen }) => {
                         <span className="nav-link-text">Manage Leads</span>
                     </NavLink>
                     <NavLink
+                        to="claim-colleges"
+                        className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                        onClick={handleLinkClick}
+                    >
+                        <Building />
+                        <span className="nav-link-text">Claim Colleges</span>
+                    </NavLink>
+                    <NavLink
                         to="manage-course"
                         className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
                         onClick={handleLinkClick}
