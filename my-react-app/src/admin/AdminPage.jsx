@@ -16,6 +16,7 @@ import CollegeCourseEdit from './component/CollegeCourseEdit';
 import './admin_style.css';
 import './style/adminBase.css';
 import CollegeEdit from './CollegeEdit';
+import ClaimCollege from './ClaimCollege';
 
 
 // This component now acts as the layout for all admin pages
@@ -55,6 +56,7 @@ const AdminPage = () => {
                 <Route path="college-edit/:cid" element={<CollegeEdit />}/>
                 <Route path="edit-college/:cid/course/:ccid" element={<CollegeCourseEdit />} />
                 <Route path="manage-leads" element={<LeadPage/>}/>
+                <Route path="claim-college" element={<ClaimCollege/>}/>
                 {/* You can add a "Not Found" page for unmatched admin routes */}
                 <Route path="*" element={<PlaceholderPage title="404 - Page Not Found" />} />
             </Route>
