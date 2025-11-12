@@ -5,11 +5,11 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(0,0,0,0.25);
+  background: rgba(0, 0, 0, 0.25);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 999;
+  z-index: 9999;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
@@ -19,9 +19,10 @@
   max-width: 50%;
   background: #fff;
   border-radius: 10px;
-  overflow: hidden;
+  overflow: visible;
   align-items: center;
-  box-shadow: 0 6px 30px rgba(0,0,0,0.25);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.25);
+  position: relative;
 }
 
 /* Left panel with gradient */
@@ -50,7 +51,7 @@
   background: rgba(255, 255, 255, 0.3);
   padding: 12px;
   border-radius: 12px;
-  box-shadow: 0 0 10px rgba(255,255,255,0.5);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
 }
 
 .login-left h1 {
@@ -66,17 +67,6 @@
   margin-bottom: 35px;
 }
 
-.login-left h3 {
-  font-size: 22px;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-
-.login-left .description {
-  font-size: 14px;
-  opacity: 0.85;
-}
-
 /* Right panel */
 .login-right {
   flex: 1;
@@ -87,30 +77,33 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  border-radius: 0 10px 10px 0;
 }
 
-/* Close button */
 .close-btn {
   position: absolute;
   top: 15px;
   right: 15px;
-  color: black;
-  background: none;
+  background: #ffffff;
+  color: #000000;
   font-size: 22px;
-  border-radius: 10px;
+  border: none;
+  border-radius: 50%;
   width: 36px;
   height: 36px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 10000; /* ensures it appears above modal content */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
-
-.close-btn:hover{
+.close-btn:hover {
   background-color: red;
+  color: white;
 }
 
-/* Header inside right panel */
+/* Header */
 .login-header {
   display: flex;
   align-items: center;
@@ -124,7 +117,7 @@
   color: white;
   padding: 12px;
   border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(102,126,234,0.5);
+  box-shadow: 0 4px 10px rgba(102, 126, 234, 0.5);
 }
 
 .login-right h2 {
@@ -161,13 +154,12 @@
   border: 1.5px solid #ddd;
   font-size: 16px;
   font-weight: 500;
-  outline-offset: 2px;
   transition: border-color 0.3s ease;
 }
 
 .input-group input:focus {
   border-color: #667eea;
-  box-shadow: 0 0 8px rgba(102,126,234,0.4);
+  box-shadow: 0 0 8px rgba(102, 126, 234, 0.4);
 }
 
 .input-group input.error {
@@ -178,26 +170,21 @@
   color: #ff4d4d;
   font-size: 12px;
   margin-top: 4px;
-  display: block;
 }
 
-/* Register text below inputs */
+/* Register link */
 .register-link {
   color: #667eea;
   cursor: pointer;
   background: transparent;
   border: none;
-  padding: 0;
   font-size: 14px;
   text-decoration: underline;
-  display: inline;
-  line-height: normal;
   transition: color 0.3s ease;
 }
 
 .register-link:hover {
   color: #4a63d2;
-  text-decoration: underline;
 }
 
 /* Login button */
@@ -206,13 +193,12 @@
   background: linear-gradient(135deg, #667eea, #764ba2);
   color: white;
   border: none;
-  padding: 10px;
+  padding: 12px;
   font-weight: 700;
-  justify-content: center;
   font-size: 18px;
   border-radius: 10px;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(102,126,234,0.6);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
   transition: background 0.3s ease;
 }
 
@@ -220,48 +206,38 @@
   background: linear-gradient(135deg, #556bde, #5e3ea5);
 }
 
-
-
+/* OTP section */
 .otp-step {
   width: 100%;
   text-align: center;
   padding-top: 10px;
 }
 
-/* The row of OTP input boxes */
 .otp-container {
   display: flex;
   justify-content: center;
-  align-items: center;
   gap: 10px;
   margin: 18px auto;
 }
 
-/* Each OTP box */
 .otp-box {
   width: 42px;
   height: 48px;
   font-size: 20px;
   font-weight: 600;
-  color: #000 !important;       /* ← ensures digits are visible */
-  caret-color: #000 !important; /* ← ensures caret is visible */
   text-align: center;
-
   border-radius: 8px;
   border: 1.6px solid #c9c9c9;
   background: #fff;
-
   outline: none;
   transition: all 0.25s ease;
 }
 
-/* Focus effect */
 .otp-box:focus {
   border-color: #667eea;
-  box-shadow: 0 0 6px rgba(102,126,234,0.5);
+  box-shadow: 0 0 6px rgba(102, 126, 234, 0.5);
 }
 
-/* Link to go back to phone input */
 .change-number {
   margin-top: 14px;
   font-size: 14px;
@@ -271,14 +247,13 @@
   text-decoration: underline;
 }
 
-/* Optional error message style */
 .api-error {
   color: #ff4d4d;
   margin-top: 8px;
   font-size: 14px;
 }
 
-/* Responsive Fix */
+/* Small OTP boxes on very small devices */
 @media (max-width: 450px) {
   .otp-box {
     width: 35px;
@@ -287,26 +262,30 @@
   }
 }
 
-/* Responsive */
+/* ✅ Responsive layout for mobile */
 @media (max-width: 768px) {
   .login-container-verify {
     flex-direction: column;
     height: auto;
-    width: 100vw;
-    max-width: 100%;
-    border-radius: 0;
-    box-shadow: none;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 12px;
   }
 
-  /* Hide the left panel on small screens */
   .login-left {
     display: none;
   }
 
-  /* Make right panel take full width */
   .login-right {
-    padding: 40px 30px;
     width: 100%;
-    height: auto;
+    padding: 50px 25px 30px;
+    position: relative;
+    text-align: center;
+  }
+
+  /* This :hover rule is fine to keep */
+  .close-btn:hover {
+    background: red;
+    color: white;
   }
 }
