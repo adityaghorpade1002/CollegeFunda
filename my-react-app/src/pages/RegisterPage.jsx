@@ -39,7 +39,6 @@ const RegisterPage = ({ onClose, onOpenLogin }) => {
       ...prev,
       [name]: value,
     }));
-
     setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
@@ -100,14 +99,11 @@ const RegisterPage = ({ onClose, onOpenLogin }) => {
       newErrors.course_interested = "Please enter your interested course.";
     }
 
-    if (!formData.exam_given.trim()) {
-      newErrors.exam_given = "Please enter the exam you have given.";
-    }
-
-    if (!formData.percentile.trim()) {
-      newErrors.percentile = "Please enter your percentile.";
-    } else if (isNaN(formData.percentile) || formData.percentile < 0 || formData.percentile > 100) {
-      newErrors.percentile = "Percentile must be between 0 and 100.";
+    // ✅ Exam Given and Percentile are optional now
+    if (formData.percentile.trim()) {
+      if (isNaN(formData.percentile) || formData.percentile < 0 || formData.percentile > 100) {
+        newErrors.percentile = "Percentile must be between 0 and 100.";
+      }
     }
 
     if (!formData.city.trim()) {
@@ -297,14 +293,14 @@ const RegisterPage = ({ onClose, onOpenLogin }) => {
                   )}
                 </div>
 
-                {/* New Fields Row */}
+                {/* Optional Fields */}
                 <div className="extra-fields">
                   <div className="input-group">
                     <FaGraduationCap className="input-icon" />
                     <input
                       type="text"
                       name="exam_given"
-                      placeholder="Exam Given *"
+                      placeholder="Exam Given (Optional)"
                       value={formData.exam_given}
                       onChange={handleChange}
                       className={errors.exam_given ? "error" : ""}
@@ -317,7 +313,7 @@ const RegisterPage = ({ onClose, onOpenLogin }) => {
                     <input
                       type="number"
                       name="percentile"
-                      placeholder="Percentile *"
+                      placeholder="Percentile (Optional)"
                       value={formData.percentile}
                       onChange={handleChange}
                       className={errors.percentile ? "error" : ""}
