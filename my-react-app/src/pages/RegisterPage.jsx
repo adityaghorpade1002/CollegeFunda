@@ -350,20 +350,15 @@ if (resp.success) {
               >
                 Already have an account?{" "}
                 <a
-                  onClick={onOpenLogin}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    color: "#667eea",
-                    cursor: "pointer",
-                    textDecoration: "underline",
-                    fontWeight: "600",
-                    padding: 0,
-                    fontSize: "14px",
-                  }}
-                >
-                  Login
-                </a>
+  href="#"
+  onClick={(e) => {
+    e.preventDefault();
+    onOpenLogin(e);
+  }}
+>
+  Login
+</a>
+
               </p>
             </div>
           </div>

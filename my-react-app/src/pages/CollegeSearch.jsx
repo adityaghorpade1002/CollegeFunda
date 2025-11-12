@@ -153,7 +153,7 @@ export default function CollegeSearch() {
               <tbody>
                 {colleges.map((college) => (
                   <tr key={college.cid}>
-                    <td>
+                    <td onClick={() => navigate(`/college/${college.cid}`)} style={{cursor: "pointer"}}>
                       <div className="college-cell">
                         <img src={college.college_logo} alt={`${college.college_name} logo`} className="table-logo" />
                         <div className="college-cell-info">
@@ -162,8 +162,8 @@ export default function CollegeSearch() {
                         </div>
                       </div>
                     </td>
-                    <td className="courses-cell">{college.affiliation}</td>
-                    <td>
+                    <td className="courses-cell" onClick={() => navigate(`/college/${college.cid}`)} style={{cursor: "pointer"}}>{college.affiliation}</td>
+                    <td onClick={() => navigate(`/college/${college.cid}`)} style={{cursor: "pointer"}}>
                       <div className="rating-cell">
                         <StarRating rating={college.avg_rating} />
                         <span>{(Number(college.avg_rating) || 0).toFixed(1)}</span>

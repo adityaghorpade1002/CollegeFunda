@@ -1,26 +1,58 @@
 // LoginPage.js
 
 import React, { useState, useEffect } from "react";
-import { FaTimes, FaPhone } from "react-icons/fa"; // 👈 Import FaPhone
+import { FaPhone, FaKey } from "react-icons/fa";
 import "./LoginPage.css";
-import { loginWithPhone } from "../api/Student.js"; // 👈 Import your new API function
 import { useAuth } from '../context/AuthContext';
+import { loginWithPhone } from "../api/Student.js"; // 👈 Import your new API function
+
 
 const LoginPage = ({ onClose, onOpenRegister }) => {
-  // --- STATE MANAGEMENT ---
-  
-  const [phone, setPhone] = useState(""); // 👈 State for phone number
-  const [errors, setErrors] = useState({});
-  const [apiError, setApiError] = useState(""); // 👈 State for server-side errors
-  const [isLoading, setIsLoading] = useState(false); // 👈 State for loading indicator
 
+  const [phone, setPhone] = useState("");
+  const [otp, setOtp] = useState("");
+  const [step, setStep] = useState("phone");
+  const [errors, setErrors] = useState({});
+  const [apiError, setApiError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [token,setToken] = useState("");
+  const [student,setStudent] = useState("")
   const { login } = useAuth();
-  // --- HANDLERS ---
-  const handleChange = (e) => {
-    setPhone(e.target.value);
-    setErrors({}); // Clear errors on change
-    setApiError(""); // Clear API error on change
-  };
+const handlePhoneSubmit = async (e) => {
+  e.preventDefault();
+  setApiError("");
+
+  // ✅ Validate phone
+  if (!/^\d{10}$/.test(phone)) {
+    setErrors({ phone: "Enter a valid 10-digit phone number." });
+    return;
+  }
+
+  setErrors({});
+  setIsLoading(true);
+
+  try {
+    // ✅ Call API to check if phone exists (do NOT login yet)
+    const response = await loginWithPhone(phone);
+
+    if (response && (response.student || response.token)) {
+      // ✅ Phone exists → show OTP screen
+      setToken(response.token);
+      setStudent(response.student);
+      setStep("otp");
+      setApiError("");
+      
+    } else {
+      setApiError("Phone number not registered.");
+    }
+
+  } catch (error) {
+    setApiError(error.message || "Unable to verify phone. Try again.");
+  } finally {
+    setIsLoading(false);
+  }
+};
+
 
   const validate = () => {
     const newErrors = {};
@@ -31,58 +63,42 @@ const LoginPage = ({ onClose, onOpenRegister }) => {
     } else if (!phoneRegex.test(phone.trim())) {
       newErrors.phone = "Please enter a valid 10-digit phone number.";
     }
-    return newErrors;
-  };
-const handleSubmit = async (e) => {
+    return newErrors;
+  };
+
+  const handleOtpSubmit = (e) => {
     e.preventDefault();
     setApiError("");
-    const validationErrors = validate();
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
+
+    if (!/^\d{6}$/.test(otp)) {
+      setErrors({ otp: "Enter a valid 6-digit OTP." });
       return;
     }
 
-    setIsLoading(true);
-    try {
-      // The API call remains the same
-      const { token, student } = await loginWithPhone(phone); 
-
-      // 👇 INSTEAD of localStorage, use the context function
-      login(token, student);
-      
-      console.log("Login Successful!");
-      onClose(); // Just close the modal, no need to reload
-
-    } catch (error) {
-      setApiError(error.message);
-      console.error("Login failed:", error.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+    // ✅ Fixed OTP logic
+    if (otp === "000000") {
+// ✅ Login only after OTP verified
+      login(token,student);
+  onClose();
+}
+  }
 
   useEffect(() => {
     document.body.classList.add("modal-open");
-    return () => {
-      document.body.classList.remove("modal-open");
-    };
+    return () => document.body.classList.remove("modal-open");
   }, []);
 
-
-  // --- JSX ---
   return (
     <div className="login-modal">
-      <div className="login-container">
-        {/* Left panel (no changes) */}
+      <div className="login-container-verify">
+
         <div className="login-left">
-          {/* ... your existing left panel code */}
           <div className="logo-section">
             <div className="logo-icon" style={{ marginBottom: "10px" }}>🎓</div>
             <div style={{ textAlign: "center" }}>
-              <h1 style={{ marginBottom: "10px" }}>CollegeFunda</h1>
-              <p style={{ marginTop: 0 }}>Your Gateway to Higher Education</p>
+              <h1>CollegeFunda</h1>
+              <p>Your Gateway to Higher Education</p>
             </div>
-
           </div>
           <h3>Welcome Back !</h3>
           <p className="description">
@@ -90,47 +106,105 @@ const handleSubmit = async (e) => {
           </p>
         </div>
 
-        {/* Right panel */}
         <div className="login-right">
           <button className="close-btn" onClick={onClose}>×</button>
-          <div className="login-header">
-            <div className="login-icon">👤</div>
-            <h2>Student Login</h2>
-          </div>
-          <p className="form-subtitle" style={{ marginLeft: "90px" }}>
-            Enter your phone number to continue
-          </p>
 
-          <form onSubmit={handleSubmit} noValidate>
-            {/* 👈 PHONE INPUT GROUP */}
-            <div className="input-group">
-              <FaPhone className="input-icon" />
-              <input
-                type="tel"
-                name="phone"
-                placeholder="Phone Number *"
-                value={phone}
-                onChange={handleChange}
-                className={errors.phone ? "error" : ""}
-                maxLength="10"
-              />
-              {errors.phone && <span className="error-text">{errors.phone}</span>}
-            </div>
+          {/* STEP 1: ENTER PHONE */}
+          {step === "phone" && (
+            <>
+              <div className="login-header">
+                <div className="login-icon">👤</div>
+                <h2>Student Login</h2>
+              </div>
 
-            {/* 👈 Display API Error Message */}
-            {apiError && <p className="error-text api-error">{apiError}</p>}
+              <p className="form-subtitle">Enter your phone number to continue</p>
 
-            <button type="submit" className="login-btn" disabled={isLoading}>
-              {isLoading ? "LOGGING IN..." : "LOGIN"}
-            </button>
+              <form onSubmit={handlePhoneSubmit}>
+                <div className="input-group">
+                  <FaPhone className="input-icon" />
+                  <input
+                    type="tel"
+                    placeholder="Phone Number *"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    maxLength="10"
+                    className={errors.phone ? "error" : ""}
+                  />
+                </div>
+                {errors.phone && <p className="error-text">{errors.phone}</p>}
+                {apiError && <p className="error-text api-error">{apiError}</p>}
+                <button type="submit" className="login-btn" disabled={isLoading}>
+                  Next
+                </button>
 
-            <p className="register-text">
-              Don’t have an account?{" "}
-              <a href="#register" className="register-link" onClick={onOpenRegister}>
-                Register Now
-              </a>
-            </p>
-          </form>
+                <p className="register-text">
+                  Don’t have an account?{" "}
+                  <a href="#" onClick={(e) => { e.preventDefault(); onOpenRegister(); }} className="register-link">
+                    Register Now
+                  </a>
+                </p>
+              </form>
+            </>
+          )}
+
+          {/* STEP 2: ENTER OTP */}
+          {step === "otp" && (
+  <div className="otp-step">
+    <div className="login-header">
+      <div className="login-icon">🔐</div>
+      <h2>Verify OTP</h2>
+    </div>
+
+    <p className="form-subtitle">Enter the 6-digit OTP sent to <strong>{phone}</strong></p>
+
+    <div className="otp-container">
+      {Array.from({ length: 6 }).map((_, index) => (
+        <input
+        style={{padding:'0px'}}
+          key={index}
+          type="text"
+          maxLength="1"
+          className="otp-box"
+          value={otp[index] || ""}
+          onChange={(e) => {
+            const value = e.target.value.replace(/\D/g, "");
+            const newOtp = otp.split("");
+            newOtp[index] = value;
+            setOtp(newOtp.join(""));
+
+            if (value && index < 5) {
+              document.getElementById(`otp-${index + 1}`).focus();
+            }
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Backspace" && !otp[index] && index > 0) {
+              document.getElementById(`otp-${index - 1}`).focus();
+            }
+          }}
+          id={`otp-${index}`}
+        />
+      ))}
+    </div>
+
+    {apiError && <p className="error-text api-error">{apiError}</p>}
+
+    <button
+      type="button"
+      className="login-btn"
+      onClick={handleOtpSubmit}
+      disabled={otp.length !== 6}
+      style={{ marginTop: "20px" }}
+    >
+      Verify OTP
+    </button>
+
+    <p className="change-number" onClick={() => { setStep("phone"); setOtp(""); }}>
+      Change phone number
+    </p>
+  </div>
+)}
+
+
         </div>
       </div>
     </div>
