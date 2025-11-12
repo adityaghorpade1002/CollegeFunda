@@ -47,27 +47,27 @@ const LeadsAvailed = () => {
     const [totalCount, setTotalCount] = useState(0);
     const [limit] = useState(10); // 10 leads per page
 
+    // --- (MODIFIED) fetchLeads ---
     const fetchLeads = useCallback(async (collegeId) => {
         setLoading(true);
         try {
-            // --- We will only fetch leads with status "Admission Taken" ---
-            // !! IMPORTANT: If your status is "Admission Taken", change "Admission Taken" here
+            // 1. Params only need page and limit
             const params = {
                 page: currentPage,
                 limit: limit,
-                current_status: "Admission Taken", // <-- HARD-CODED STATUS
-                search: null, // No search bar on this page
             };
             
+            // 2. Body contains the college ID
             const body = { college_id: collegeId };
 
-            // Use the same POST route as StudentLead.jsx to get all the data
+            // 3. Use the NEW backend route
             const response = await axios.post(
-                `http://localhost:3001/api/collegelead`,
+                `http://localhost:3001/api/collegelead/availed`,
                 body,
                 { params }
             );
 
+            // 4. Handle the new data structure
             if (response.data && response.data.data) {
                 setLeads(response.data.data);
                 setTotalCount(response.data.totalCount || 0);
@@ -134,7 +134,7 @@ const LeadsAvailed = () => {
                                     <th style={thStyles}>Phone</th>
                                     <th style={thStyles}>Course Interested</th>
                                     <th style={thStyles}>Status</th>
-                                    <th style={thStyles}>Last Activity</th>
+                                    <th style={thStyles}>Admission Date</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -145,7 +145,7 @@ const LeadsAvailed = () => {
                                     return (
                                         <tr key={lead.lid}>
                                             <td style={tdStyles}>{srNo}</td>
-                                            {/* Use the new fields from the RPC */}
+                                            {/* 3. Use the CORRECT data fields from the RPC */}
                                             <td style={tdStyles}>{lead.student_name || '-'}</td>
                                             <td style={tdStyles}>{lead.student_email || '-'}</td>
                                             <td style={tdStyles}>{lead.student_phone || '-'}</td>
@@ -160,6 +160,7 @@ const LeadsAvailed = () => {
                                                     {lead.current_status}
                                                 </span>
                                             </td>
+                                            {/* 4. Use last_activity_at for the date */}
                                             <td style={tdStyles}>{formatDateOnly(lead.last_activity_at)}</td>
                                         </tr>
                                     );

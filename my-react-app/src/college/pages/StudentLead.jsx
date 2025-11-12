@@ -153,7 +153,8 @@ const StudentLead = () => {
 
     return (
         <div style={{ padding: '20px' }}>
-            <h1>Student Leads ({totalCount})</h1>
+            <h1>Student Leads</h1>
+            <p style={{marginBottom: '16px'}}>Total Admitted: {totalCount}</p>
             
             <div style={filterContainerStyles}>
                 {/* --- (MODIFIED) Search Input --- */}
@@ -173,7 +174,6 @@ const StudentLead = () => {
                     onChange={handleStatusChange} // Use the new handler
                 >
                     <option value="">All Statuses</option>
-                    <option value="Contacted">Contacted</option>
                     <option value="Interested">Interested</option>
                     <option value="Did not Receive  Call">Did not Receive Call</option>
                     <option value="Not Interested">Not Interested</option>

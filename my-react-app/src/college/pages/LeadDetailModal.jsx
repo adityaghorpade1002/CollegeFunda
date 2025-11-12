@@ -242,7 +242,7 @@ const LeadDetailModal = ({ lead, onClose, onActivityAdded }) => {
                             style={inputStyles}
                         >
                             {/* Same options as your file */}
-                            <option value="Contacted">Contacted</option>
+                            {/* <option value="Contacted">Contacted</option> */}
                             <option value="Interested">Interested</option>
                             <option value="Did not Receive Call">Did not Receive Call</option>
                             <option value="Not Interested">Not Interested</option>
