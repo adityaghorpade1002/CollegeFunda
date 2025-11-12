@@ -72,6 +72,7 @@ const LeadPage = () => {
     // const [filterCollegeId, setFilterCollegeId] = useState('all');
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedLeads, setSelectedLeads] = useState(new Set());
+    const [debouncedSearchTerm, setDebouncedSearchTerm] = useState(searchTerm); // <-- ADD THIS
     const [pushCollegeId, setPushCollegeId] = useState(''); // Stores the ID of the selected college
     const [pushCollegeNameInput, setPushCollegeNameInput] = useState(''); // Stores the text in the input field
     const [isPushing, setIsPushing] = useState(false);
@@ -94,8 +95,8 @@ const LeadPage = () => {
 
                 // Set default *only if* no college is selected (on initial load)
                 // if (collegesData && collegesData.length > 0 && !pushCollegeId) {
-                    // setPushCollegeId(collegesData[0].cid);
-                    // setPushCollegeNameInput(collegesData[0].college_name);
+                // setPushCollegeId(collegesData[0].cid);
+                // setPushCollegeNameInput(collegesData[0].college_name);
                 // }
             } catch (err) {
                 console.error("Error fetching colleges:", err);
@@ -115,7 +116,7 @@ const LeadPage = () => {
                 const collegeIdToFilter = pushCollegeId || '';
 
                 const leadsResponse = await getAdminLeads(
-                    currentPage, itemsPerPage, filterStatus, collegeIdToFilter, searchTerm
+                    currentPage, itemsPerPage, filterStatus, collegeIdToFilter, debouncedSearchTerm
                 );
 
                 setLeadsOnPage(leadsResponse.leads || []);
@@ -139,8 +140,24 @@ const LeadPage = () => {
         }
 
         // This effect now correctly re-runs when filters change
-    }, [currentPage, filterStatus, searchTerm, pushCollegeId, colleges]); // Add 'colleges'
+    }, [currentPage, filterStatus, debouncedSearchTerm, pushCollegeId, colleges]); // Add 'colleges'
 
+    // ... (after your pagination useEffect)
+
+    // --- DEBOUNCE EFFECT for Search Term ---
+    useEffect(() => {
+        // Set a timer to update the debounced search term
+        const timerId = setTimeout(() => {
+            setDebouncedSearchTerm(searchTerm);
+            // Reset to page 1 when a new search is triggered
+            setCurrentPage(1);
+        }, 1000); // 500ms delay. Change to 3000 for 3 seconds.
+
+        // Cleanup: Clear the timer if the user types again
+        return () => {
+            clearTimeout(timerId);
+        };
+    }, [searchTerm]); // This effect runs every time the user types
     // --- DERIVED STATE (Sorting) ---
     const sortedLeadsOnPage = useMemo(() => {
         // ... (Sorting logic remains the same)
@@ -174,10 +191,10 @@ const LeadPage = () => {
     const handleSelectAll = (e) => {
         // ... (Select all logic remains the same)
         if (e.target.checked) {
-            const currentPageIds = new Set(sortedLeadsOnPage.map(lead => lead.id));
+            const currentPageIds = new Set(sortedLeadsOnPage.map(lead => lead.lid));
             setSelectedLeads(prev => new Set([...prev, ...currentPageIds]));
         } else {
-            const currentPageIds = sortedLeadsOnPage.map(lead => lead.id);
+            const currentPageIds = sortedLeadsOnPage.map(lead => lead.lid);
             setSelectedLeads(prev => {
                 const newSet = new Set(prev);
                 currentPageIds.forEach(id => newSet.delete(id));
@@ -225,41 +242,60 @@ const LeadPage = () => {
 
 
     const handlePushLeads = async () => {
-        // ... (Push leads logic remains mostly the same, uses pushCollegeId)
-        if (selectedLeads.size === 0 || !pushCollegeId) {
-            alert(!pushCollegeId ? "Please select a valid college from the list." : "Please select at least one lead.");
+        if (selectedLeads.size === 0) {
+            alert("Please select at least one lead.");
             return;
         }
-        const collegeName = colleges.find(c => String(c.cid) === String(pushCollegeId))?.college_name;
-        if (!window.confirm(`Push ${selectedLeads.size} selected leads to ${collegeName}? This only pushes leads not already sent to this college.`)) return;
+
+        // This button will now update leads to 'Follow-up'
+        // It IGNORES the college dropdown, as you requested.
+        const newStatus = 'Follow Up';
+
+        if (!window.confirm(`Update ${selectedLeads.size} selected leads to "${newStatus}"?`)) return;
 
         setIsPushing(true);
         try {
-            const leadIdsToPush = Array.from(selectedLeads);
+            // 1. Get the LIDs directly from state.
+            const leadIdsToUpdate = Array.from(selectedLeads);
+
+            // 2. Call the new bulk update function
             const result = await pushLeadsToCollege({
-                collegeId: pushCollegeId,
-                studentIds: leadIdsToPush
+                leadId: leadIdsToUpdate,
+                newStatus: newStatus
             });
 
-            if (result.success && result.updatedLeads && result.updatedLeads.length > 0) {
-                const newlyPushedMap = new Map(result.updatedLeads.map(l => [l.id, l]));
+            // 3. Update the state on the page
+            if (result.success && result.leads && result.leads.length > 0) {
+
+                const updatedLeadsMap = new Map(result.leads.map(l => [l.lid, l]));
+
+                // This logic updates the leads on your page instantly
                 setLeadsOnPage(prevPageLeads =>
                     prevPageLeads.map(lead => {
-                        if (newlyPushedMap.has(lead.id)) {
-                            const update = newlyPushedMap.get(lead.id);
-                            const newPushedSet = new Set([...lead.pushed_to_colleges, ...update.pushed_to_colleges]);
-                            const newStatus = { ...lead.status_per_college, ...update.status_per_college };
-                            return { ...lead, pushed_to_colleges: Array.from(newPushedSet), status_per_college: newStatus };
+                        if (updatedLeadsMap.has(lead.lid)) {
+                            // Get the update from the map
+                            const update = updatedLeadsMap.get(lead.lid);
+
+                            // Update this lead's status
+                            const newStatusObject = { ...lead.status_per_college, [update.cid]: update.current_status };
+
+                            return {
+                                ...lead,
+                                status_per_college: newStatusObject,
+                                current_status: update.current_status // In case you use this field
+                            };
                         }
                         return lead;
                     })
                 );
             }
+
             setSelectedLeads(new Set());
-            alert(result.message || `${result.updatedLeads.length} new leads pushed successfully!`);
+            alert(result.message || `Successfully updated ${result.leads.length} leads.`);
+
         } catch (err) {
-            console.error("Error pushing leads:", err);
-            alert(err.message || "An error occurred while pushing leads.");
+            console.error("Error updating leads:", err);
+            alert(err.message || "An error occurred while updating leads.");
         } finally {
             setIsPushing(false);
         }
@@ -278,7 +314,7 @@ const LeadPage = () => {
         // This is the function you asked for.
         // The collegeId is passed in.
         console.log("A valid college was selected. ID:", collegeId);
-        
+
         // --- MAKE YOUR NEW API CALL HERE ---
         // Example:
         // try {
@@ -331,7 +367,7 @@ const LeadPage = () => {
     };
 
 
-    const isCurrentPageAllSelected = sortedLeadsOnPage.length > 0 && sortedLeadsOnPage.every(lead => selectedLeads.has(lead.id));
+    const isCurrentPageAllSelected = sortedLeadsOnPage.length > 0 && sortedLeadsOnPage.every(lead => selectedLeads.has(lead.lid));
     const getSortIndicator = (key) => {
         if (sortConfig.key !== key) return null;
         return sortConfig.direction === 'ascending' ? <ChevronUp size={16} /> : <ChevronDown size={16} />;
@@ -347,7 +383,7 @@ const LeadPage = () => {
                     <input
                         id="searchLeads" type="text" placeholder="Name, email, or phone..."
                         value={searchTerm}
-                        onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
+                        onChange={(e) => setSearchTerm(e.target.value)} // <-- SIMPLIFIED
                         style={{ minWidth: '250px' }}
                     />
                 </div>
@@ -435,8 +471,8 @@ const LeadPage = () => {
                                 <tbody>
                                     {sortedLeadsOnPage.length > 0 ? (
                                         sortedLeadsOnPage.map(lead => (
-                                            <tr key={lead.id + '-' + (lead.pushed_to_colleges.join('-') || 'new')}>
-                                                <td><input type="checkbox" checked={selectedLeads.has(lead.id)} onChange={() => handleSelectLead(lead.id)} /></td>
+                                            <tr key={lead.lid + '-' + (lead.pushed_to_colleges.join('-') || 'new')}>
+                                                <td><input type="checkbox" checked={selectedLeads.has(lead.lid)} onChange={() => handleSelectLead(lead.lid)} /></td>
                                                 <td>{lead.name || '-'}</td>
                                                 <td>{lead.email || '-'}</td>
                                                 <td>{lead.phone || '-'}</td>

@@ -34,6 +34,7 @@ export const logCollegeView = async (studentId, collegeId) => {
 // };
 export const getAdminLeads = async (page = 1, limit = 50, filterStatus, filterCollegeId, searchTerm) => {
     try {
+        
         const response = await axios.get(`${BASE_URL}/lead/admin/leads`, {
             params: { 
                 page, 
@@ -62,13 +63,14 @@ export const getAllCollegesBasic = async () => {
 };
 
 
-export const pushLeadsToCollege = async ({ collegeId, studentIds }) => {
-    if (!collegeId || !studentIds || studentIds.length === 0) {
-        return Promise.reject(new Error("College ID and at least one Student ID are required."));
+export const pushLeadsToCollege = async ({ leadId, newStatus }) => {
+    if (!leadId || !newStatus ) {
+        return Promise.reject(new Error("Lead ID or Status has not been provided."));
     }
     try {
-        const response = await axios.post(`${BASE_URL}/lead/admin/push-leads`,
-            { collegeId, studentIds }
+        leadId.map(lid => console.log(lid));
+        const response = await axios.put(`${BASE_URL}/lead/admin/update-status`,
+            { leadId, newStatus }
         );
         // Backend returns { success: true, message: "...", updatedLeads: [...] }
         return response.data;

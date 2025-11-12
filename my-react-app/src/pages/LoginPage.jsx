@@ -58,7 +58,7 @@ const handleSubmit = async (e) => {
       console.error("Login failed:", error.message);
     } finally {
       setIsLoading(false);
-    }
+    } 
   };
 
   useEffect(() => {
@@ -73,7 +73,7 @@ const handleSubmit = async (e) => {
   return (
     <div className="login-modal">
       <div className="login-container">
-        {/* Left panel (no changes) */}
+          {/* Left panel (no changes) */}
         <div className="login-left">
           {/* ... your existing left panel code */}
           <div className="logo-section">
@@ -93,7 +93,7 @@ const handleSubmit = async (e) => {
         {/* Right panel */}
         <div className="login-right">
           <button className="close-btn" onClick={onClose}>×</button>
-          <div className="login-header">
+          <div className="login-header">  
             <div className="login-icon">👤</div>
             <h2>Student Login</h2>
           </div>
