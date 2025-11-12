@@ -5,9 +5,11 @@ import { getProgram } from "../api/Programme";
 import {
   fetchCourseDetails,
   fetchAllCollegeCourses,
-  fetchCoursesByStream, // Assumed new API function
-  fetchCoursesByProgramme
+  fetchCoursesByStream,
+  fetchCoursesByProgramme,
 } from "../api/CollegeCourse";
+
+const MAX_VISIBLE_ROWS = 6; // show 5-6 rows, then scroll
 
 const CourseInfoModule = ({ collegeId }) => {
   const [streams, setStreams] = useState([]);
@@ -18,16 +20,14 @@ const CourseInfoModule = ({ collegeId }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [isLoading, setIsLoading] = useState(true);
 
-  // Fetches initial data (all streams and all courses) on component mount
   useEffect(() => {
     const loadInitialData = async () => {
       setIsLoading(true);
       try {
         const [streamsData, allCoursesData] = await Promise.all([
           getProgram(),
-          fetchAllCollegeCourses(collegeId)
+          fetchAllCollegeCourses(collegeId),
         ]);
-
         setStreams(streamsData || []);
         setCourses(allCoursesData || []);
       } catch (err) {
@@ -36,25 +36,20 @@ const CourseInfoModule = ({ collegeId }) => {
         setIsLoading(false);
       }
     };
-
-    if (collegeId) {
-      loadInitialData();
-    }
+    if (collegeId) loadInitialData();
   }, [collegeId]);
 
-  // ✅ UPDATED: Handles clicking a stream button -> fetches COURSES directly
   const handleStreamClick = async (stream) => {
     setSelectedStream(stream);
-    setSelectedProgram(null); // Reset program selection
-    setPrograms([]);          // Clear programs array, as this step is now bypassed
-    setCourses([]);           // Clear previous course list
+    setSelectedProgram(null);
+    setPrograms([]);
+    setCourses([]);
     setIsLoading(true);
     try {
-      // New logic: Fetch courses directly using collegeId and stream's pid
       const courseData = await fetchCoursesByStream(collegeId, stream.pid);
       const programData = await fetchCoursesByProgramme(stream.pid);
       setCourses(courseData || []);
-      setPrograms(programData);
+      setPrograms(programData || []);
     } catch (err) {
       console.error("❌ Error fetching courses for stream:", err);
     } finally {
@@ -62,8 +57,6 @@ const CourseInfoModule = ({ collegeId }) => {
     }
   };
 
-  // This function remains for any other logic that might use it,
-  // but handleStreamClick no longer leads to it.
   const handleProgramClick = async (program) => {
     setSelectedProgram(program);
     setCourses([]);
@@ -80,26 +73,30 @@ const CourseInfoModule = ({ collegeId }) => {
 
   const filteredCourses = courses.filter((course) => {
     if (!searchTerm) return true;
-    const lowerSearch = searchTerm.toLowerCase();
+    const q = searchTerm.toLowerCase();
     return (
-      course.course?.course_name?.toLowerCase().includes(lowerSearch) ||
-      course.specialization?.toLowerCase().includes(lowerSearch) ||
-      course.fees_details?.toString().toLowerCase().includes(lowerSearch) 
+      course.course?.course_name?.toLowerCase().includes(q) ||
+      course.specialization?.toLowerCase().includes(q) ||
+      course.fees_details?.toString().toLowerCase().includes(q)
     );
   });
+
+  const isScrollable = filteredCourses.length > MAX_VISIBLE_ROWS;
 
   return (
     <div className="course-module">
       <h1 className="title">Courses & Fees</h1>
 
-      {/* Streams Filter */}
+      {/* Streams */}
       <div className="filter-section">
-        <h3>Select Stream:</h3>
+        <h3 className="filter-label">Select Stream:</h3>
         <div className="filter-buttons">
           {streams.map((stream) => (
             <button
               key={stream.pid}
-              className={selectedStream?.pid === stream.pid ? "active" : ""}
+              className={
+                selectedStream?.pid === stream.pid ? "filter-btn active" : "filter-btn"
+              }
               onClick={() => handleStreamClick(stream)}
             >
               {stream.programme_name}
@@ -108,25 +105,27 @@ const CourseInfoModule = ({ collegeId }) => {
         </div>
       </div>
 
-      {/* Programs Filter (This section will no longer appear from a stream click) */}
+      {/* Programs (only if present) */}
       {programs.length > 0 && (
         <div className="filter-section">
-          <h3>Select Program:</h3>
-            <div className="filter-buttons">
-              {programs.map(program => (
-                <button
-                  key={program.crid || program.program_id}
-                  className={selectedProgram === program ? 'active filter-btn' : 'filter-btn'}
-                  onClick={() => handleProgramClick(program)}
-                >
-                  {program.program_name || program.short_course_name}
-                </button>
-              ))}
-            </div>
+          <h3 className="filter-label">Select Program:</h3>
+          <div className="filter-buttons">
+            {programs.map((program) => (
+              <button
+                key={program.crid || program.program_id}
+                className={
+                  selectedProgram === program ? "filter-btn active" : "filter-btn"
+                }
+                onClick={() => handleProgramClick(program)}
+              >
+                {program.program_name || program.short_course_name}
+              </button>
+            ))}
+          </div>
         </div>
       )}
 
-      {/* Search Bar */}
+      {/* Search */}
       {!isLoading && (
         <div className="filter-section">
           <input
@@ -139,11 +138,11 @@ const CourseInfoModule = ({ collegeId }) => {
         </div>
       )}
 
-      {/* Courses Table */}
+      {/* Table */}
       {isLoading ? (
         <p>Loading courses...</p>
       ) : filteredCourses.length > 0 ? (
-        <div className="table-wrapper">
+        <div className={`table-wrapper ${isScrollable ? "scrollable" : ""}`}>
           <table className="course-table">
             <thead>
               <tr>
@@ -155,6 +154,8 @@ const CourseInfoModule = ({ collegeId }) => {
                 <th>Application End</th>
               </tr>
             </thead>
+
+            {/* We render all rows; the wrapper handles scroll if > 6 */}
             <tbody>
               {filteredCourses.map((course, index) => (
                 <tr key={course.ccid || index}>

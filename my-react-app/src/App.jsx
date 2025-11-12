@@ -6,9 +6,10 @@ import AdminPage from "./admin/AdminPage";
 import Navbar from "./pages/Navbar";
 import Home from "./pages/Home";
 import About from "./pages/About";
-import Admissions from "./pages/Admissions"
-import Events from "./pages/Events"
+import Admissions from "./pages/Admissions";
+import Events from "./pages/Events";
 import Contact from "./pages/Contact";
+import FAQPage from "./pages/FAQPage";
 import LoginPage from "./pages/LoginPage";
 import FacultyLogin from "./pages/FacultyLogin";
 import HorizontalTabs from "./pages/studygoal";
@@ -76,6 +77,7 @@ useEffect(() => {
           <Route path="/admissions" element={<Admissions />} />
           <Route path="/events" element={<Events />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/faq" element= {<FAQPage />} />
           <Route path="/faculty-login" element={<FacultyLogin />} />
           <Route path="/horizontal" element={<HorizontalTabs />} />
           <Route path="/btech" element={<TopColleges />} />
