@@ -79,3 +79,23 @@ export const pushLeadsToCollege = async ({ leadId, newStatus }) => {
         throw new Error(error.response?.data?.message || 'Failed to push leads');
     }
 };
+
+
+// ... add this to your frontend Lead.js
+export const getCollegeLeads = async (page = 1, limit = 50, filterStatus, filterCollegeId, searchTerm) => {
+    try {
+        const response = await axios.get(`${BASE_URL}/lead/handle/leads`, {
+            params: { 
+                page, 
+                limit, 
+                filterStatus,
+                filterCollegeId,
+                searchTerm
+            },
+        });
+        return response.data; // { leads: [...], totalLeads: ... }
+    } catch (error) {
+        console.error("API Error fetching college leads:", error.response?.data || error.message);
+        throw new Error(error.response?.data?.message || 'Failed to fetch leads');
+    }
+};

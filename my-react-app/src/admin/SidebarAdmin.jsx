@@ -49,6 +49,17 @@ const SidebarAdmin = ({ isSidebarOpen, setIsSidebarOpen }) => {
 
                     {/* --- 2. NEW LEAD TAB ADDED --- */}
                     <NavLink
+                        to="push-leads"
+                        className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                        onClick={handleLinkClick}
+                    >
+                        <Send /> {/* Using the Send icon */}
+                        <span className="nav-link-text">Push Leads</span>
+                    </NavLink>
+
+
+                    {/* --- END NEW LEAD TAB --- */}
+                    <NavLink
                         to="manage-leads"
                         className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
                         onClick={handleLinkClick}
@@ -56,8 +67,6 @@ const SidebarAdmin = ({ isSidebarOpen, setIsSidebarOpen }) => {
                         <Send /> {/* Using the Send icon */}
                         <span className="nav-link-text">Manage Leads</span>
                     </NavLink>
-                    {/* --- END NEW LEAD TAB --- */}
-
                     <NavLink
                         to="manage-course"
                         className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}

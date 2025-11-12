@@ -128,6 +128,7 @@ const CollegeHeader = ({ cid }) => {
               </a>
             )}
 
+          
             <a href="#" className="claim-link">Claim this college</a>
           </div>
         </div>
