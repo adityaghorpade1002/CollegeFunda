@@ -19,7 +19,7 @@
   .sidebar-overlay { display: block; }
 }
 
-.login-container { display:flex; align-items:center; justify-content:center; min-height:60vh; }
+
 .login-form { display:flex; flex-direction:column; gap:8px; width: 320px; padding:16px; border:1px solid #e5e7eb; border-radius:8px; }
 .login-form input { padding:8px; border:1px solid #d1d5db; border-radius:6px; }
 .login-form button { padding:10px; background:#2563eb; color:#fff; border:none; border-radius:6px; cursor:pointer; }

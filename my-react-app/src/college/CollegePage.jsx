@@ -7,6 +7,7 @@ import CollegeDashboard from './pages/CollegeDashboard';
 import StudentLead from './pages/StudentLead';
 import CollegeLogout from './pages/CollegeLogout';
 import { useCollegeAuth } from './context/CollegeAuthContext';
+import LeadsAvailed from './pages/LeadsAvailed';
 
 const CollegeLayout = () => {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -46,6 +47,7 @@ const CollegePage = () => {
                         </RequireActiveCollege>
                     }
                 />
+                <Route path='collegeAdmin/lead-availed' element={<LeadsAvailed/>} />
                 <Route path="collegeAdmin/logout" element={<CollegeLogout />} />
             </Route>
         </Routes>

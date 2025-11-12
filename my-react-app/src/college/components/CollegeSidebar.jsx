@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Users, LogOut, School } from 'lucide-react';
+import { LayoutDashboard, Users, LogOut, School, ClipboardCheck } from 'lucide-react';
 import { useCollegeAuth } from '../context/CollegeAuthContext';
 
 const CollegeSidebar = ({ isSidebarOpen, setIsSidebarOpen }) => {
@@ -33,6 +33,12 @@ const CollegeSidebar = ({ isSidebarOpen, setIsSidebarOpen }) => {
                             <span className="nav-link-text">Student Lead</span>
                         </NavLink>
                     )}
+
+                    {/* 3. Added the new "Lead Availed" tab */}
+                    <NavLink to="collegeAdmin/lead-availed" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={handleLinkClick}>
+                        <ClipboardCheck />
+                        <span className="nav-link-text">Lead Availed</span>
+                    </NavLink>
 
                     <NavLink to="collegeAdmin/logout" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={handleLinkClick}>
                         <LogOut />

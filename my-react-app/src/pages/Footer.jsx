@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './Footer.css';
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
     const [email, setEmail] = useState('');
@@ -40,16 +41,12 @@ const Footer = () => {
     const quickLinks = [
         { name: 'About Us', href: '#about' },
         { name: 'Find Colleges', href: '#colleges' },
-        { name: 'Admission Help', href: '#admissions' },
-        { name: 'Success Stories', href: '#stories' },
         { name: 'News & Articles', href: '#news' }
     ];
 
     const resources = [
-        { name: 'Exam Calendar', href: '#exams' },
         { name: 'College Reviews', href: '#reviews' },
-        { name: 'Career Counseling', href: '#career' },
-        { name: 'FAQs', href: '#faq' },
+        { name: 'FAQs', href: '/faq' },
         { name: 'Contact Us', href: '#contact' }
     ];
 
@@ -89,15 +86,16 @@ const Footer = () => {
                     <div className="footer-section">
                         <h4 className="footer-title">Quick Links</h4>
                         <ul className="footer-links">
-                            {quickLinks.map((link, index) => (
-                                <li key={index}>
-                                    <a href={link.href} className="footer-link">
-                                        <i className="fas fa-angle-right"></i>
-                                        {link.name}
-                                    </a>
-                                </li>
+                            {resources.map((resource, index) => (
+                            <li key={index}>
+                                <Link to={resource.href} className="footer-link">
+                                    <i className="fas fa-angle-right"></i>
+                                    {resource.name}
+                                </Link>
+                            </li>
                             ))}
                         </ul>
+
                     </div>
 
                     <div className="footer-section">

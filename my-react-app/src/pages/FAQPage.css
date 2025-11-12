@@ -1,0 +1,81 @@
+.faq-container {
+  max-width: 1100px;
+  margin: 80px auto;
+  padding: 0 20px;
+  font-family: 'Segoe UI', sans-serif;
+  color: #1e293b;
+}
+
+/* Title */
+.faq-title {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 35px;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+
+/* Masonry Layout */
+.faq-masonry {
+  column-count: 2;   /* Number of uneven columns */
+  column-gap: 22px;  /* Space between columns */
+}
+
+.faq-item {
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid; /* Prevents item break */
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #d0ddff;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 12px rgba(0,0,80,0.05);
+}
+
+.faq-item:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 6px 18px rgba(59,130,246,0.15);
+}
+
+/* Question Row */
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  color: #1e3a8a;
+  font-size: 1rem;
+}
+
+/* Expandable Answer */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  color: #475569;
+  transition: max-height 0.35s ease;
+  margin-top: 8px;
+}
+
+.faq-item.open .faq-answer {
+  max-height: 350px;
+}
+
+/* Arrow Animation */
+.arrow {
+  font-size: 22px;
+  color: #3b82f6;
+  transition: transform 0.3s ease;
+}
+
+.faq-item.open .arrow {
+  transform: rotate(180deg);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .faq-masonry {
+    column-count: 1; /* Stack on mobile */
+  }
+}

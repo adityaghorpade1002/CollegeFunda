@@ -463,13 +463,13 @@
         }
 
         .footer-section ul li a {
-            color: #a0aec0;
+            color: black;
             text-decoration: none;
             transition: color 0.3s ease;
         }
 
         .footer-section ul li a:hover {
-            color: #667eea;
+            color: #1f3941;
         }
 
         .footer-bottom {
