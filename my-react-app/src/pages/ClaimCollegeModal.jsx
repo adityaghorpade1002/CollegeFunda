@@ -1,24 +1,33 @@
-import React, { useState } from 'react';
-import './ClaimCollegeModal.css'; // Import the CSS file
-import axios from 'axios'; // <-- 1. Import axios to send data to your backend
+import React, { useState, useEffect } from 'react'; // <-- Import useEffect
+import './ClaimCollegeModal.css';
+import axios from 'axios';
 
 const ClaimCollegeModal = ({ collegeName, collegeId, onClose, onSubmit }) => {
     
-    // --- State to manage the form ---
+    // ... (all your useState hooks are unchanged) ...
     const [formData, setFormData] = useState({
         fullName: '',
         collegeEmail: '',
         phone: '',
         jobTitle: '',
     });
-
-    // --- State for file upload ---
     const [proofFile, setProofFile] = useState(null);
     const [uploadError, setUploadError] = useState('');
-    
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    // Update text state on input change
+
+    // --- (NEW) This effect controls the background scroll ---
+    useEffect(() => {
+        // When the modal mounts (opens)
+        document.body.style.overflow = 'hidden';
+
+        // Cleanup function: When the modal unmounts (closes)
+        return () => {
+            document.body.style.overflow = 'auto'; // Re-enable scrolling
+        };
+    }, []); // Empty array means this runs only once when modal opens
+
+    // ... (your handleChange, handleFileChange, and handleSubmit functions are all unchanged) ...
     const handleChange = (e) => {
         const { name, value } = e.target;
         setFormData(prev => ({
@@ -27,66 +36,56 @@ const ClaimCollegeModal = ({ collegeName, collegeId, onClose, onSubmit }) => {
         }));
     };
 
-    // --- Handle the file selection ---
     const handleFileChange = (e) => {
         const file = e.target.files[0];
         if (file) {
             setProofFile(file);
-            setUploadError(''); // Clear previous errors
+            setUploadError('');
         }
     };
-
-    // --- (MODIFIED) Handle the form submission ---
+    
     const handleSubmit = async (e) => {
         e.preventDefault();
         
-        // 1. Check if a file was selected
         if (!proofFile) {
             setUploadError('Please select a file to upload.');
             return;
         }
 
         setIsSubmitting(true);
-        setUploadError(''); // Clear previous errors
+        setUploadError('');
 
         try {
-            // 2. Create a FormData object to bundle the file and text
             const data = new FormData();
-
-            // 3. Append all the text fields
             data.append('fullName', formData.fullName);
             data.append('collegeEmail', formData.collegeEmail);
             data.append('phone', formData.phone);
             data.append('jobTitle', formData.jobTitle);
             data.append('collegeId', collegeId);
             data.append('collegeName', collegeName);
-
-            // 4. Append the file. The key 'proofDocument' MUST match
-            //    the 'upload.single('proofDocument')' in your backend route.
             data.append('proofDocument', proofFile);
 
-            // 5. Send the FormData to your NEW backend endpoint
             await axios.post(
-                'http://localhost:3001/api/claim-college', // Use the new route
+                'http://localhost:3001/api/claim-college', 
                 data, 
                 {
                     headers: {
-                        'Content-Type': 'multipart/form-data', // This header is essential
+                        'Content-Type': 'multipart/form-data',
                     },
                 }
             );
-
-            // 6. Call the parent's onSubmit (which just closes the modal)
+            
             onSubmit(formData); 
             
         } catch (error) {
             console.error('Error in claim submission:', error);
-            // Get error message from backend if it exists
             setUploadError(`Submission failed: ${error.response?.data?.message || error.message}`);
             setIsSubmitting(false);
         }
     };
 
+
+    // --- The JSX is unchanged, but will use the new overlay style ---
     return (
         <div className="claim-modal__overlay" onClick={onClose}>
             <div className="claim-modal__content" onClick={(e) => e.stopPropagation()}>
@@ -103,7 +102,7 @@ const ClaimCollegeModal = ({ collegeName, collegeId, onClose, onSubmit }) => {
                 
                 <form className="claim-modal__form" onSubmit={handleSubmit}>
                     
-                    {/* ... (Full Name, Email, Phone, Job Title fields are unchanged) ... */}
+                    {/* ... (Full Name) ... */}
                     <div className="claim-modal__form-group">
                         <label className="claim-modal__label" htmlFor="fullName">Your Full Name</label>
                         <input
@@ -114,6 +113,7 @@ const ClaimCollegeModal = ({ collegeName, collegeId, onClose, onSubmit }) => {
                         />
                     </div>
                     
+                    {/* ... (Email) ... */}
                     <div className="claim-modal__form-group">
                         <label className="claim-modal__label" htmlFor="collegeEmail">Official College Email</label>
                         <input
@@ -124,6 +124,7 @@ const ClaimCollegeModal = ({ collegeName, collegeId, onClose, onSubmit }) => {
                         />
                     </div>
                     
+                    {/* ... (Phone) ... */}
                     <div className="claim-modal__form-group">
                         <label className="claim-modal__label" htmlFor="phone">Phone Number</label>
                         <input
@@ -134,6 +135,7 @@ const ClaimCollegeModal = ({ collegeName, collegeId, onClose, onSubmit }) => {
                         />
                     </div>
 
+                    {/* ... (Job Title) ... */}
                     <div className="claim-modal__form-group">
                         <label className="claim-modal__label" htmlFor="jobTitle">Your Job Title / Position</label>
                         <input
@@ -144,7 +146,7 @@ const ClaimCollegeModal = ({ collegeName, collegeId, onClose, onSubmit }) => {
                         />
                     </div>
 
-                    {/* --- File Upload Field (JSX is unchanged) --- */}
+                    {/* --- File Upload Field --- */}
                     <div className="claim-modal__form-group">
                         <label className="claim-modal__label" htmlFor="proofDocument">
                             Proof of Affiliation (e.g., College ID)
@@ -157,7 +159,6 @@ const ClaimCollegeModal = ({ collegeName, collegeId, onClose, onSubmit }) => {
                             className="claim-modal__file-input"
                             accept="image/png, image/jpeg, application/pdf"
                         />
-                        {/* Show file name or submitting status */}
                         {isSubmitting && (
                             <div className="claim-modal__upload-status">Submitting...</div>
                         )}
@@ -172,7 +173,6 @@ const ClaimCollegeModal = ({ collegeName, collegeId, onClose, onSubmit }) => {
                             </div>
                         )}
                     </div>
-                    {/* --- End of File Upload Field --- */}
 
                     <button 
                         type="submit" 

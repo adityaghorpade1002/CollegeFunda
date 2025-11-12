@@ -10,8 +10,13 @@
     background-color: rgba(0, 0, 0, 0.6);
     display: flex;
     justify-content: center;
-    align-items: center;
+    
+    /* --- MODIFIED --- */
+    align-items: flex-start;  /* Align to the top */
+    padding-top: 10vh;        /* Push it 10% down from the top */
     z-index: 1000;
+    overflow-y: auto;       /* Make the overlay scrollable if content is too tall */
+    /* --- END MODIFICATION --- */
 }
 
 /* The modal content box */
@@ -28,6 +33,10 @@
     overflow-y: auto;
     position: relative;
     box-sizing: border-box;
+    
+    /* --- ADDED --- */
+    margin-bottom: 5vh; /* Adds breathing room when scrolling */
+    /* --- END ADDITION --- */
 }
 
 /* The 'X' close button */
@@ -125,9 +134,7 @@
 }
 
 
-/* --- Add these new styles to your ClaimCollegeModal.css --- */
-
-/* Style for the file input */
+/* --- Styles for the file input --- */
 .claim-modal__file-input {
     width: 100%;
     padding: 8px;
