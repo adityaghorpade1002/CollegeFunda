@@ -65,11 +65,11 @@
 }
 
 .claims-button--view {
-    background-color: #2563eb;
-    color: white;
+   
+    color: #1d4ed8;
 }
 .claims-button--view:hover {
-    background-color: #1d4ed8;
+    /* background-color: #1d4ed8; */
 }
 
 .claims-button--approve {

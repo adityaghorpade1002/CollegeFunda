@@ -74,7 +74,7 @@ const ClaimCollege = () => {
                     <tbody>
                         {claims.map((claim) => (
                             <tr key={claim.id}>
-                                <td>{claim.college_name} (ID: {claim.college_id})</td>
+                                <td>{claim.college_name} </td>
                                 <td>{claim.full_name}</td>
                                 <td>
                                     <div>{claim.email}</div>

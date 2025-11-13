@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 // 1. Import the 'Send' icon for the new Leads tab
-import { LayoutDashboard, Building, Users, School, Send, Book } from 'lucide-react'; 
+import { LayoutDashboard, Building, Users, School, Send, Book , ArrowUpFromLine, BadgeCheck} from 'lucide-react'; 
 
 const SidebarAdmin = ({ isSidebarOpen, setIsSidebarOpen }) => {
 
@@ -53,7 +53,7 @@ const SidebarAdmin = ({ isSidebarOpen, setIsSidebarOpen }) => {
                         className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
                         onClick={handleLinkClick}
                     >
-                        <Send /> {/* Using the Send icon */}
+                        <ArrowUpFromLine/>
                         <span className="nav-link-text">Push Leads</span>
                     </NavLink>
 
@@ -72,7 +72,7 @@ const SidebarAdmin = ({ isSidebarOpen, setIsSidebarOpen }) => {
                         className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
                         onClick={handleLinkClick}
                     >
-                        <Building />
+                        <BadgeCheck />
                         <span className="nav-link-text">Claim Colleges</span>
                     </NavLink>
                     <NavLink
