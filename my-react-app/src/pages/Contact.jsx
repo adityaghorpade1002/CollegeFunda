@@ -21,9 +21,9 @@ export default function Contact() {
         </p>
       </header>
 
-      {/* Grid */}
+      {/* Grid Section (Form + Info) */}
       <div className="contact-grid">
-        {/* LEFT: Form */}
+        {/* LEFT: Contact Form */}
         <section className="contact-form">
           <h2>Send Us a Message</h2>
           <form>
@@ -53,7 +53,7 @@ export default function Contact() {
           </form>
         </section>
 
-        {/* RIGHT: Info */}
+        {/* RIGHT: Contact Info */}
         <section className="contact-info">
           <h2>Get In Touch</h2>
           <p>
@@ -63,7 +63,7 @@ export default function Contact() {
 
           <div className="info-card">
             <FaMapMarkerAlt className="info-icon" />
-            <div>
+            <div className="info-card-detail">
               <h4>Address</h4>
               <p>Pune, Maharashtra, India</p>
             </div>
@@ -71,7 +71,7 @@ export default function Contact() {
 
           <div className="info-card">
             <FaPhoneAlt className="info-icon" />
-            <div>
+            <div className="info-card-detail">
               <h4>Phone</h4>
               <p>+91 98765 43210</p>
             </div>
@@ -79,7 +79,7 @@ export default function Contact() {
 
           <div className="info-card">
             <FaEnvelope className="info-icon" />
-            <div>
+            <div className="info-card-detail">
               <h4>Email</h4>
               <p>info@collegefunda.com</p>
             </div>

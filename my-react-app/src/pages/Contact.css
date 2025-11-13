@@ -3,7 +3,7 @@
   font-family: "Poppins", sans-serif;
   background: linear-gradient(135deg, #f9fafc, #eef3f7);
   min-height: 100vh;
-  padding: 60px 5%;
+  padding: 80px 5% 0px;
   color: #333;
   display: flex;
   flex-direction: column;
@@ -12,7 +12,7 @@
 
 .contact-header {
   text-align: center;
-  margin-bottom: 60px;
+  /* margin-bottom: 60px; */
   max-width: 800px;
 }
 
@@ -40,20 +40,29 @@
   max-width: 1200px;
 }
 
+
 /* 📩 Contact Form */
+.contact-form {
+  width: 100%;
+}
 .contact-form,
 .contact-info {
   background: #fff;
   border-radius: 15px;
   padding: 40px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  margin-bottom: 0px
 }
-
 .contact-form h2,
 .contact-info h2 {
   color: #0077ff;
   margin-bottom: 20px;
   font-size: clamp(1.3rem, 2vw, 1.8rem);
+}
+
+
+.contact-form h2{
+  margin-bottom : 60px;
 }
 
 /* Form Styling */
@@ -72,6 +81,7 @@
   font-size: 1rem;
   transition: 0.3s;
   background: #fafafa;
+  margin-bottom : 20px;
 }
 
 .form-group label {
@@ -165,7 +175,7 @@
   }
 
   .contact-header {
-    margin-bottom: 50px; /* ✅ More space between header and form */
+    margin-bottom: 30px; /* ✅ More space between header and form */
   }
 
   .contact-header h1 {
@@ -177,6 +187,9 @@
     font-size: 1rem;
     line-height: 1.5;
   }
+  .contact-grid {
+    grid-template-columns: 1fr; /* Stack items vertically */
+  }
 
   .contact-form,
   .contact-info {
@@ -185,7 +198,7 @@
   }
 
   .contact-form {
-    margin-bottom: 40px; /* ✅ Space between form and info sections */
+    margin-bottom: 10px; /* ✅ Space between form and info sections */
   }
 
   .form-group {
@@ -208,4 +221,26 @@
     height: 200px;
     margin-top: 25px; /* ✅ Gap above map */
   }
+
+  /* ✅ Make page scrollable on small screens */
+  html, body {
+    height: auto;
+    overflow-y: auto; /* Enables vertical scrolling */
+    scroll-behavior: smooth; /* Smooth scrolling */
+  }
+
+  .contact-container {
+    min-height: auto; /* Allow content to extend naturally */
+    overflow-y: auto;
+  }
+}
+
+
+.info-card-detail{
+  display: flex;
+}
+.info-card-detail h4{
+  width: 100px;
+  display: flex;
+  justify-content: left;
 }
