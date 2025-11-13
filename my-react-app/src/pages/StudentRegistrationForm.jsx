@@ -48,8 +48,14 @@ export default function StudentRegistrationForm() {
             <FormGroup label="Gender" name="gender" type="select" required value={formData.gender || ""} onChange={handleChange} options={["Male", "Female", "Other", "Prefer not to say"]} />
             <FormGroup label="Program of Interest" name="program" type="select" required value={formData.program || ""} onChange={handleChange} options={["Computer Science", "Business Administration", "Engineering", "Medicine", "Liberal Arts", "Psychology", "Education", "Other"]} />
             <FormGroup label="Student ID (if applicable)" name="studentId" value={formData.studentId || ""} onChange={handleChange} />
-            <FormGroup label="Address" name="address" type="textarea" required value={formData.address || ""} onChange={handleChange} fullWidth />
+
+            {/* ✅ New Fields Added Below */}
+            <FormGroup label="Exam Given" name="exam_given" type="select" required value={formData.exam_given || ""} onChange={handleChange} options={["JEE", "NEET", "CAT", "GATE", "GRE", "SAT", "Other"]} />
+            <FormGroup label="Percentile / Score" name="percentile" type="number" required value={formData.percentile || ""} onChange={handleChange} />
             <FormGroup label="City" name="city" required value={formData.city || ""} onChange={handleChange} />
+            {/* ✅ End of new fields */}
+
+            <FormGroup label="Address" name="address" type="textarea" required value={formData.address || ""} onChange={handleChange} fullWidth />
             <FormGroup label="ZIP Code" name="zipCode" required value={formData.zipCode || ""} onChange={handleChange} />
             <FormGroup label="Emergency Contact Name" name="emergencyContact" required value={formData.emergencyContact || ""} onChange={handleChange} />
             <FormGroup label="Emergency Contact Phone" name="emergencyPhone" type="tel" required value={formData.emergencyPhone || ""} onChange={handleChange} />

@@ -8,43 +8,46 @@ export default function About() {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-          }
+          if (entry.isIntersecting) entry.target.classList.add("in-view");
         });
       },
-      { threshold: 0.15 }
+      { threshold: 0.2 }
     );
 
     sectionsRef.current.forEach((el) => el && io.observe(el));
     return () => io.disconnect();
   }, []);
 
-  const setRef = (el, idx) => {
-    sectionsRef.current[idx] = el;
-  };
+  const setRef = (el, idx) => (sectionsRef.current[idx] = el);
 
   return (
     <main className="about-page">
-      {/* Floating gradient orbs for glassmorphism depth */}
-      <div className="orb orb-1" aria-hidden />
-      <div className="orb orb-2" aria-hidden />
-      <div className="orb orb-3" aria-hidden />
+      {/* Floating gradient orbs */}
+      <div className="orb orb-1"></div>
+      <div className="orb orb-2"></div>
 
-      {/* HERO */}
-      <section className="hero glass" ref={(el) => setRef(el, 0)}>
-        <div className="hero-badge">All‑in‑One College Discovery & Admissions</div>
+      {/* HERO SECTION */}
+      <section className="hero fade-up" ref={(el) => setRef(el, 0)}>
+        <span className="hero-badge">
+          All-in-One College Discovery & Admissions
+        </span>
         <h1>
-          We make choosing the <span className="highlight">right college </span> 
-          simple, transparent & fast.
+          Simplifying your <span className="highlight">college journey</span>{" "}
+          with trust & clarity.
         </h1>
         <p className="subtitle">
-          Explore verified college profiles, courses, fees, placements, hostels, exams, reviews, and apply in one place.
+          Explore verified college profiles, placements, hostels, exams,
+          reviews, and apply — all in one place.
         </p>
-        <div className="hero-new">
-          <a className="btn btn-primary" href="#why">Why Choose Us</a>
-          <a className="btn btn-ghost" href="#contact" >Contact Us</a>
+        <div className="hero-actions">
+          <a href="#why" className="btn btn-primary">
+            Why Choose Us
+          </a>
+          <a href="#contact" className="btn btn-outline">
+            Contact Us
+          </a>
         </div>
+
         <div className="hero-stats">
           <div className="stat">
             <span className="stat-value">2,500+</span>
@@ -56,52 +59,48 @@ export default function About() {
           </div>
           <div className="stat">
             <span className="stat-value">100%</span>
-            <span className="stat-label">Profile Verification</span>
+            <span className="stat-label">Verified Profiles</span>
           </div>
         </div>
       </section>
 
       {/* WHY CHOOSE US */}
-      <section id="why" className="why glass" ref={(el) => setRef(el, 1)}>
-        <h2>Why students & colleges trust us</h2>
+      <section id="why" className="why fade-up" ref={(el) => setRef(el, 1)}>
+        <h2>Why Students & Colleges Trust Us</h2>
         <p className="section-intro">
-          A single platform to research colleges, compare courses, track admissions, and connect directly with institutes.
+          A single platform to research, compare, and apply — built on verified
+          data and transparency.
         </p>
+
         <div className="features-grid">
           {[
             {
               title: "Verified College Profiles",
-              desc:
-                "Fees, courses, cut‑offs, syllabus, accreditations, facilities—kept accurate with our verification workflow.",
+              desc: "Fees, courses, and accreditations — updated regularly for accuracy.",
             },
             {
               title: "Admission Assistance",
-              desc:
-                "One‑click enquiry & application support with automated follow‑ups and status updates.",
+              desc: "Instant applications with guided follow-ups and status tracking.",
             },
             {
-              title: "Placements Insights",
-              desc:
-                "Year‑wise placement %, average & highest packages, top recruiters, and alumni outcomes.",
+              title: "Placement Insights",
+              desc: "Placement stats, recruiters, and alumni success stories.",
             },
             {
               title: "Genuine Reviews",
-              desc:
-                "Student‑written, admin‑verified reviews with category ratings for Faculty, Infra, ROI, and more.",
+              desc: "Verified student reviews with ratings on faculty and infrastructure.",
             },
             {
-              title: "Entrance Exam Hub",
-              desc:
-                "Syllabus, eligibility, dates, cutoffs, and colleges accepting CAT, JEE, CUET, NEET, etc.",
+              title: "Exam Hub",
+              desc: "Updated syllabus, eligibility, and cutoffs for top exams.",
             },
             {
-              title: "Smart Search & Filters",
-              desc:
-                "Find colleges by course, city, fees, ranking, exams accepted, or distance from you.",
+              title: "Smart Search",
+              desc: "Filter colleges by course, location, fees, and ranking.",
             },
           ].map((f, i) => (
-            <article key={i} className="feature-card hover-rise">
-              <div className="feature-icon" aria-hidden>🎓</div>
+            <article key={i} className="feature-card">
+              <div className="feature-icon">🎓</div>
               <h3>{f.title}</h3>
               <p>{f.desc}</p>
             </article>
@@ -109,82 +108,87 @@ export default function About() {
         </div>
       </section>
 
-      {/* MODULE SHOWCASE */}
-      <section className="modules" ref={(el) => setRef(el, 2)}>
-        <h2>Everything you need—beautifully organized</h2>
-        <div className="module-grid">
-          {[/* modules content same as before */].map((m, idx) => (
-            <article className="module-card glass hover-pop" key={idx}>
-              <header>
-                <div className="bullet" aria-hidden />
-                <h3>{m.name}</h3>
-              </header>
-              <ul className="module-points">
-                {m.points.map((p, i) => (
-                  <li key={i}>{p}</li>
-                ))}
-              </ul>
-            </article>
+      {/* VALUES */}
+      <section className="values fade-up" ref={(el) => setRef(el, 2)}>
+        <h2>Our Promise</h2>
+        <div className="values-grid">
+          {[
+            {
+              title: "Accuracy",
+              desc: "Every profile is verified and updated regularly.",
+            },
+            {
+              title: "Transparency",
+              desc: "We ensure clarity on fees, cutoffs, and placements.",
+            },
+            {
+              title: "Student-First",
+              desc: "Designed for student success and usability.",
+            },
+            {
+              title: "Security",
+              desc: "Your data is encrypted and securely managed.",
+            },
+          ].map((v, i) => (
+            <div key={i} className="value-card">
+              <h3>{v.title}</h3>
+              <p>{v.desc}</p>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* VALUES & GUARANTEES */}
-      <section className="values glass" ref={(el) => setRef(el, 3)}>
-        <h2>Our promise</h2>
-        <div className="values-grid">
-          {["Accuracy", "Transparency", "Student‑First", "Security"].map(
-            (v, i) => (
-              <div key={i} className="value-card">
-                <h3>{v}</h3>
-                <p>
-                  {v === "Accuracy" &&
-                    "Every profile is curated and periodically validated to keep facts current."}
-                  {v === "Transparency" &&
-                    "Clarity on fees, cutoffs, placements, and admissions—no hidden claims."}
-                  {v === "Student‑First" &&
-                    "Design and decisions revolve around student outcomes and usability."}
-                  {v === "Security" &&
-                    "We safeguard your data with encryption and strict access controls."}
-                </p>
-              </div>
-            )
-          )}
+      {/* CTA */}
+      <section className="cta fade-up" ref={(el) => setRef(el, 3)}>
+        <h2>Ready to Discover Your Perfect College?</h2>
+        <p>
+          Compare, apply, and track — all from one trusted platform made for
+          students.
+        </p>
+        <div className="cta-buttons">
+          <a href="#explore" className="btn btn-primary">
+            Explore Colleges
+          </a>
+          <a href="#contact" className="btn btn-outline">
+            Talk to Us
+          </a>
         </div>
       </section>
 
-      {/* CTA BAND */}
-      <section className="cta-band" ref={(el) => setRef(el, 4)}>
-        <div className="cta glass">
-          <h2>Ready to discover your perfect college?</h2>
-          <p>
-            Compare courses, track admissions, and send enquiries—everything in one place.
-          </p>
-            <a className="btn btn-primary" href="#explore">Explore Colleges</a>
-            <a className="btn btn-ghost" href="#contact">Talk to Us</a>
-        </div>
-      </section>
-
-      {/* CONTACT PREVIEW */}
-      <section id="contact" className="contact glass" ref={(el) => setRef(el, 5)}>
+      {/* CONTACT */}
+      <section
+        id="contact"
+        className="contact fade-up"
+        ref={(el) => setRef(el, 4)}
+      >
         <h2>Contact Us</h2>
         <p className="section-intro">
-          Have questions or want to partner? We’d love to hear from you.
+          Have questions or want to collaborate? We’d love to hear from you.
         </p>
+
         <div className="contact-grid">
           <div className="contact-card">
             <h3>Students & Parents</h3>
-            <p>Get guidance on courses, colleges, exams, and scholarships.</p>
-            <a href="/contact" className="link">Send a message →</a>
+            <p>
+              Get personalized guidance on courses, colleges, and scholarships.
+            </p>
+            <a href="/contact" className="link">
+              Send a Message →
+            </a>
           </div>
+
           <div className="contact-card">
             <h3>Colleges & Universities</h3>
-            <p>List your institute, update data, or run verified admission campaigns.</p>
-            <a href="/contact" className="link">Partner with us →</a>
+            <p>
+              List your institute, manage profiles, and run verified admission
+              campaigns.
+            </p>
+            <a href="/contact" className="link">
+              Partner with Us →
+            </a>
           </div>
         </div>
       </section>
-
     </main>
   );
 }

@@ -8,6 +8,9 @@ import {
   FaClipboardList,
   FaCheckCircle,
   FaClock,
+  FaCity,
+  FaChartBar,
+  FaGraduationCap,
 } from "react-icons/fa";
 
 import "./RegisterPage.css";
@@ -21,7 +24,10 @@ const RegisterPage = ({ onClose, onOpenLogin }) => {
     email: "",
     phone: "",
     gender: "",
-    course_interested: ""
+    course_interested: "",
+    exam_given: "",
+    percentile: "",
+    city: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -31,31 +37,29 @@ const RegisterPage = ({ onClose, onOpenLogin }) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name] : value,
+      [name]: value,
     }));
-
-    // Clear error for this field as user types
     setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
-  const resp = await register(formData);
-  setApiResponse(resp);
+    e.preventDefault();
 
-if (resp.success) {
-  setShowPopup(true);
-} else {
-  console.error("Registration failed:", resp.message);
-}
-
-   const validationErrors = validate();
+    const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
-      setErrors({});
     }
-};
+
+    const resp = await register(formData);
+    setApiResponse(resp);
+
+    if (resp.success) {
+      setShowPopup(true);
+    } else {
+      console.error("Registration failed:", resp.message);
+    }
+  };
 
   const validate = () => {
     const newErrors = {};
@@ -66,15 +70,13 @@ if (resp.success) {
     if (!formData.firstname.trim()) {
       newErrors.firstname = "First name is required.";
     } else if (!nameRegex.test(formData.firstname.trim())) {
-      newErrors.firstname =
-        "First name must be 2-30 letters without spaces or special chars.";
+      newErrors.firstname = "First name must be 2-30 letters.";
     }
 
     if (!formData.lastname.trim()) {
       newErrors.lastname = "Last name is required.";
     } else if (!nameRegex.test(formData.lastname.trim())) {
-      newErrors.lastname =
-        "Last name must be 2-30 letters without spaces or special chars.";
+      newErrors.lastname = "Last name must be 2-30 letters.";
     }
 
     if (!formData.email.trim()) {
@@ -95,15 +97,21 @@ if (resp.success) {
 
     if (!formData.course_interested.trim()) {
       newErrors.course_interested = "Please enter your interested course.";
-    } else if (formData.course_interested.trim().length < 3) {
-      newErrors.course_interested = "Course name must be at least 3 characters.";
     }
 
-    
+    // ✅ Exam Given and Percentile are optional now
+    if (formData.percentile.trim()) {
+      if (isNaN(formData.percentile) || formData.percentile < 0 || formData.percentile > 100) {
+        newErrors.percentile = "Percentile must be between 0 and 100.";
+      }
+    }
+
+    if (!formData.city.trim()) {
+      newErrors.city = "Please enter your city.";
+    }
 
     return newErrors;
   };
-
 
   useEffect(() => {
     document.body.classList.add("modal-open");
@@ -121,6 +129,9 @@ if (resp.success) {
       phone: "",
       gender: "",
       course_interested: "",
+      exam_given: "",
+      percentile: "",
+      city: "",
     });
     setErrors({});
     onClose();
@@ -131,17 +142,17 @@ if (resp.success) {
       {!showPopup && (
         <div className="modal-overlay">
           <div className="register-container">
-            {/* Left Side */}
+            {/* Left Panel */}
             <div className="left-panel">
               <div className="logo-section">
                 <div className="logo-icon">🎓</div>
-                 <div style={{ display: "flex", flexDirection: "column", marginTop: "17px"}}>
-                    <h1>CollegeFunda</h1>
-                    <p>Your Gateway to Higher Education</p>
+                <div style={{ display: "flex", flexDirection: "column", marginTop: "17px" }}>
+                  <h1>CollegeFunda</h1>
+                  <p>Your Gateway to Higher Education</p>
                 </div>
               </div>
 
-              <h3 style={{marginTop: "-34px"}}>Why Choose CollegeFunda?</h3>
+              <h3 style={{ marginTop: "-34px" }}>Why Choose CollegeFunda?</h3>
               <div className="info-box">
                 <FaClipboardList className="info-icon" />
                 <div>
@@ -165,7 +176,7 @@ if (resp.success) {
               </div>
             </div>
 
-            {/* Right Side */}
+            {/* Right Panel */}
             <div className="right-panel">
               <button
                 className="close-btn"
@@ -174,13 +185,14 @@ if (resp.success) {
               >
                 ×
               </button>
+
               <h2>Register Now To Apply</h2>
               <p className="subheading">Get details and latest updates</p>
 
               <form onSubmit={handleSubmit} className="register-form" noValidate>
                 <div className="row">
                   <div className="input-group half-width">
-                    <FaUser className="input-icon" style={{marginLeft: "10px"}}/>
+                    <FaUser className="input-icon" style={{ marginLeft: "10px" }} />
                     <input
                       className={errors.firstname ? "error" : ""}
                       type="text"
@@ -188,17 +200,12 @@ if (resp.success) {
                       placeholder="First Name *"
                       value={formData.firstname}
                       onChange={handleChange}
-                      aria-describedby="firstNameError"
                     />
-                    {errors.firstname && (
-                      <span id="firstNameError" className="error-text">
-                        {errors.firstname}
-                      </span>
-                    )}
+                    {errors.firstname && <span className="error-text">{errors.firstname}</span>}
                   </div>
 
                   <div className="input-group half-width">
-                    <FaUser className="input-icon" style={{marginLeft: "10px"}}/>
+                    <FaUser className="input-icon" style={{ marginLeft: "10px" }} />
                     <input
                       className={errors.lastname ? "error" : ""}
                       type="text"
@@ -206,13 +213,8 @@ if (resp.success) {
                       placeholder="Last Name *"
                       value={formData.lastname}
                       onChange={handleChange}
-                      aria-describedby="lastNameError"
                     />
-                    {errors.lastname && (
-                      <span id="lastNameError" className="error-text">
-                        {errors.lastname}
-                      </span>
-                    )}
+                    {errors.lastname && <span className="error-text">{errors.lastname}</span>}
                   </div>
                 </div>
 
@@ -225,13 +227,8 @@ if (resp.success) {
                     placeholder="Email Address *"
                     value={formData.email}
                     onChange={handleChange}
-                    aria-describedby="emailError"
                   />
-                  {errors.email && (
-                    <span id="emailError" className="error-text">
-                      {errors.email}
-                    </span>
-                  )}
+                  {errors.email && <span className="error-text">{errors.email}</span>}
                 </div>
 
                 <div className="input-group">
@@ -243,19 +240,11 @@ if (resp.success) {
                     placeholder="Mobile Number *"
                     value={formData.phone}
                     onChange={handleChange}
-                    aria-describedby="mobileError"
                   />
-                  {errors.phone && (
-                    <span id="mobileError" className="error-text">
-                      {errors.phone}
-                    </span>
-                  )}
+                  {errors.phone && <span className="error-text">{errors.phone}</span>}
                 </div>
 
-                <div
-                  className={`gender-group ${errors.gender ? "error" : ""}`}
-                  aria-describedby="genderError"
-                >
+                <div className={`gender-group ${errors.gender ? "error" : ""}`}>
                   <label>
                     <input
                       type="radio"
@@ -286,53 +275,74 @@ if (resp.success) {
                     />
                     Other
                   </label>
-                  {errors.gender && (
-                    <span id="genderError" className="error-text">
-                      {errors.gender}
-                    </span>
-                  )}
+                  {errors.gender && <span className="error-text">{errors.gender}</span>}
                 </div>
 
                 <div className="input-group">
                   <FaBook className="input-icon" />
                   <input
-                    className={errors.course ? "error" : ""}
+                    className={errors.course_interested ? "error" : ""}
                     type="text"
                     name="course_interested"
-                    placeholder="   Course Interested In *"
+                    placeholder="Course Interested In *"
                     value={formData.course_interested}
                     onChange={handleChange}
-                    aria-describedby="courseError"
                   />
                   {errors.course_interested && (
-                    <span id="courseError" className="error-text">
-                      {errors.course_interested}
-                    </span>
+                    <span className="error-text">{errors.course_interested}</span>
                   )}
                 </div>
 
-                <div className={`terms-checkbox ${errors.acceptedTerms ? "error" : ""}`} style={{display: "flex"}}>
-                  <input
-                    type="checkbox"
-                    name="acceptedTerms"
-                    // checked={formData.acceptedTerms}
-                    // onChange={handleChange}
-                    id="terms"
-                    aria-describedby="termsError"
-                    style={{marginTop: "5px"}}
-                  />
-                  <label htmlFor="terms" style={{marginLeft: "5px"}}>
-                    By submitting this form, you accept and agree to our{" "}
+                {/* Optional Fields */}
+                <div className="extra-fields">
+                  <div className="input-group">
+                    <FaGraduationCap className="input-icon" />
+                    <input
+                      type="text"
+                      name="exam_given"
+                      placeholder="Exam Given (Optional)"
+                      value={formData.exam_given}
+                      onChange={handleChange}
+                      className={errors.exam_given ? "error" : ""}
+                    />
+                    {errors.exam_given && <span className="error-text">{errors.exam_given}</span>}
+                  </div>
+
+                  <div className="input-group">
+                    <FaChartBar className="input-icon" />
+                    <input
+                      type="number"
+                      name="percentile"
+                      placeholder="Percentile (Optional)"
+                      value={formData.percentile}
+                      onChange={handleChange}
+                      className={errors.percentile ? "error" : ""}
+                    />
+                    {errors.percentile && <span className="error-text">{errors.percentile}</span>}
+                  </div>
+
+                  <div className="input-group">
+                    <FaCity className="input-icon" />
+                    <input
+                      type="text"
+                      name="city"
+                      placeholder="City *"
+                      value={formData.city}
+                      onChange={handleChange}
+                      className={errors.city ? "error" : ""}
+                    />
+                    {errors.city && <span className="error-text">{errors.city}</span>}
+                  </div>
+                </div>
+
+                <div className="terms-checkbox" style={{ display: "flex" }}>
+                  <input type="checkbox" id="terms" style={{ marginTop: "5px" }} />
+                  <label htmlFor="terms" style={{ marginLeft: "5px" }}>
+                    By submitting this form, you accept our{" "}
                     <a href="/terms" target="_blank" rel="noopener noreferrer">
                       Terms of Use
-                    </a>
-                    .
+                    </a>.
                   </label>
-                  {errors.acceptedTerms && (
-                    <span id="termsError" className="error-text">
-                      {errors.acceptedTerms}
-                    </span>
-                  )}
                 </div>
 
                 <button type="submit" className="register-btn">
@@ -340,7 +350,6 @@ if (resp.success) {
                 </button>
               </form>
 
-              {/* LOGIN LINK */}
               <p
                 style={{
                   marginTop: "15px",
@@ -350,15 +359,14 @@ if (resp.success) {
               >
                 Already have an account?{" "}
                 <a
-  href="#"
-  onClick={(e) => {
-    e.preventDefault();
-    onOpenLogin(e);
-  }}
->
-  Login
-</a>
-
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenLogin(e);
+                  }}
+                >
+                  Login
+                </a>
               </p>
             </div>
           </div>
@@ -370,8 +378,7 @@ if (resp.success) {
           <div className="popup-content">
             <h2>✅ Thank You!</h2>
             <p>
-              Thank you <strong>{formData.email}</strong> for registering with
-              CollegeFunda!
+              Thank you <strong>{formData.email}</strong> for registering with CollegeFunda!
             </p>
             <button className="popup-close-btn" onClick={handlePopupClose}>
               OK
