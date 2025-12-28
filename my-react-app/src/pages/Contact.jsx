@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react"; // --- ADDED useState ---
+
 import {
   FaMapMarkerAlt,
   FaPhoneAlt,
@@ -6,8 +7,68 @@ import {
   FaPaperPlane,
 } from "react-icons/fa";
 import "./Contact.css";
+import {contactData} from "../api/Contact";
+
+// --- ADDED ---
+// This is a mock API function. In a real app, this would be in its own file
+// (e.g., 'src/api/contact.js') and would use 'axios' or 'fetch' to
+// send the data to your backend.
+const submitContactForm = async (data) => {
+  
+  const response = await contactData(data);
+
+  // If successful, log the data and return
+  console.log("Form data submitted:", data);
+  return { success: true, message: "Message sent successfully!"};
+};
+
+
 
 export default function Contact() {
+  // --- ADDED: State for form fields ---
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+
+  // --- ADDED: State for loading and form status (success/error) ---
+  const [isLoading, setIsLoading] = useState(false);
+  const [formStatus, setFormStatus] = useState(null); // e.g., { type: 'success', msg: '...' }
+
+  // --- ADDED: A single handler for all inputs ---
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  // --- ADDED: Handler for the form submission ---
+  const handleSubmit = async (e) => {
+    e.preventDefault(); // Prevent the page from reloading
+    setIsLoading(true);
+    setFormStatus(null); // Clear any old messages
+
+    try {
+      // Call the (mock) API
+      const result = await submitContactForm(formData);
+      
+      // On Success
+      setFormStatus({ type: 'success', msg: result.message });
+      setIsLoading(false);
+      // Clear the form
+      setFormData({ name: "", email: "", subject: "", message: "" }); 
+
+    } catch (error) {
+      // On Error
+      setFormStatus({ type: 'error', msg: 'Something went wrong. Please try again.' });
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="contact-container">
       {/* Header */}
@@ -26,34 +87,69 @@ export default function Contact() {
         {/* LEFT: Contact Form */}
         <section className="contact-form">
           <h2>Send Us a Message</h2>
-          <form>
+          
+          {/* --- MODIFIED: Added onSubmit handler --- */}
+          <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <input type="text" required />
+              <input
+                type="text"
+                name="name" // --- ADDED ---
+                value={formData.name} // --- ADDED ---
+                onChange={handleChange} // --- ADDED ---
+                required
+              />
               <label>Name</label>
             </div>
 
             <div className="form-group">
-              <input type="email" required />
+              <input
+                type="email"
+                name="email" // --- ADDED ---
+                value={formData.email} // --- ADDED ---
+                onChange={handleChange} // --- ADDED ---
+                required
+              />
               <label>Email</label>
             </div>
 
             <div className="form-group">
-              <input type="text" required />
+              <input
+                type="text"
+                name="subject" // --- ADDED ---
+                value={formData.subject} // --- ADDED ---
+                onChange={handleChange} // --- ADDED ---
+                required
+              />
               <label>Subject</label>
             </div>
 
             <div className="form-group">
-              <textarea rows="4" required></textarea>
+              <textarea
+                name="message" // --- ADDED ---
+                value={formData.message} // --- ADDED ---
+                onChange={handleChange} // --- ADDED ---
+                rows="4"
+                required
+              ></textarea>
               <label>Message</label>
             </div>
 
-            <button type="submit" className="send-btn">
-              <FaPaperPlane className="send-icon" /> Send Message
+            {/* --- ADDED: Form Status Message --- */}
+            {formStatus && (
+              <div className={`form-status ${formStatus.type}`}>
+                {formStatus.msg}
+              </div>
+            )}
+
+            {/* --- MODIFIED: Added loading state --- */}
+            <button type="submit" className="send-btn" disabled={isLoading}>
+              <FaPaperPlane className="send-icon" />
+              {isLoading ? "Sending..." : "Send Message"}
             </button>
           </form>
         </section>
 
-        {/* RIGHT: Contact Info */}
+        {/* RIGHT: Contact Info (No changes) */}
         <section className="contact-info">
           <h2>Get In Touch</h2>
           <p>

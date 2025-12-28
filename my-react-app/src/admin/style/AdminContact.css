@@ -1,0 +1,131 @@
+/* File: src/style/AdminContacts.css */
+
+.admin-contacts-list {
+    background: #fff;
+    border-radius: 8px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.contact-message-item {
+    border-bottom: 1px solid #eee;
+}
+.contact-message-item:last-child {
+    border-bottom: none;
+}
+
+.contact-header {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.contact-header:hover {
+    background-color: #f9f9f9;
+}
+
+/* Style for unread messages */
+.contact-header.is-unread {
+    font-weight: 700;
+    background-color: #fdfdfd;
+}
+.contact-header.is-unread .contact-icon {
+    color: var(--primary-color, #007bff);
+}
+
+/* Style for read messages */
+.contact-header.is-read {
+    font-weight: 400;
+    color: #555;
+    background-color: #f1f1f1;
+}
+.contact-header.is-read .contact-icon {
+    color: #777;
+}
+
+
+.contact-icon {
+    margin-right: 16px;
+}
+
+.contact-sender {
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+    min-width: 150px;
+}
+.contact-sender span {
+    font-size: 0.85em;
+    font-weight: 400;
+    color: #666;
+}
+
+.contact-subject {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 16px;
+}
+
+.contact-date {
+    width: 100px;
+    text-align: right;
+    font-size: 0.9em;
+    font-weight: 500;
+    color: #333;
+}
+
+.contact-chevron {
+    width: 30px;
+    text-align: right;
+    color: #aaa;
+}
+.contact-chevron svg {
+    transition: transform 0.2s ease;
+}
+
+/* Collapsible body */
+.contact-body {
+    padding: 20px 24px 20px 56px; /* Aligns with sender text */
+    background: #fafafa;
+    border-top: 1px solid #eee;
+}
+.contact-body p {
+    white-space: pre-wrap; /* Preserves line breaks from the textarea */
+    line-height: 1.6;
+    color: #333;
+    margin: 0;
+}
+.contact-body hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 20px 0;
+}
+
+.mark-as-read-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s ease;
+}
+.mark-as-read-btn:hover {
+    background-color: #0056b3;
+}
+
+.no-messages-notice {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-style: italic;
+    background: #fff;
+}
